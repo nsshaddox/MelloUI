@@ -177,33 +177,31 @@ local DEFAULT_ICON = ICON .. "INV_Misc_QuestionMark"
 -- new version in, the oldest out. Tools/lint/check_whats_new.py checks it (the
 -- suite and release.py).
 local CHANGELOG = {
-	{ version = "2.1.84", lines = {
-		"Configurator: a frame's tab now shows all of its parts' settings in one scroll. Click a part to jump to its settings.",
-		"Configurator: the Parts are a list beside the preview, with a Show switch on the parts you can hide.",
-		"Unit frames: PvP badge, Status glow and Combat glow are shown and hidden with their Show switch in the Parts list.",
-		"Configurator: each feature's switch is now a bar on top of its tab, with its name and what it does.",
-		"Configurator: the side list shows every page at once, with a dot for on, partly on or off. Home, Edit Layout, Profiles, Addons and Supporters are icon buttons above it.",
-		"Home: a What's new line with an arrow opens the setting it is about. Back to Home brings you back.",
-		"Quality of Life: four tabs in place of twelve, each helper under its own switch. Jump to takes you to one.",
-		"Profiles: four cards. Import says what a string holds and the screen it was made for before you take it.",
-		"Configurator: a frame's and a part's own line is the strong one now, its sections small labels under it.",
-		"Mail Recipients: redone. Groups of your own, your characters' professions, Recent, and a search as you type in To.",
-		"Mail Recipients: deleted characters leave the list by themselves, and an unknown class is a ? you can click, not a white name.",
+	{ version = "2.1.103", lines = {
+		"DoesItDiePlus: its damage and healing numbers now show on MelloUI's action bars, the controller's too.",
+		"DoesItDiePlus: its Trigger Glow and range dimming work there as well. It has its own switch on the Addons page.",
+		"Other addons can now find MelloUI's action bars, unit frames, group frames and bags themselves, through MelloUI_API.",
+		"DoesItDiePlus: its cast prediction, DoT marks, shields and heal prediction now show on MelloUI's unit and group frames.",
+		"Can I Mog It?: its transmog marks now show on the items in MelloUI's bag window and bank.",
 	} },
-	{ version = "2.1.83", lines = {
-		"Nameplates: Friendly NPCs and Friendly players have their own preview, places and sizes. What you set under Enemies no longer changes friendly plates.",
-		"Friendly nameplates: Hide At Full Health shows only the name until they are hurt.",
+	{ version = "2.1.102", lines = {
+		"Nameplates: With Your Pet shows the threat line and colours in solo fights while your pet is out.",
+		"Logging out with Route on is quicker: what you walked is kept and added to Route's roads next time.",
+		"Quest log: shift-click a reward to link it in chat, ctrl-click to try it on.",
 	} },
-	{ version = "2.1.82", lines = {
-		"Nearest Turn In no longer takes the navigation back from your own map pin, a guide's step or the way to your corpse.",
+	{ version = "2.1.101", lines = {
+		"Fight History: Taken and Deaths tabs, and More for absorbs, interrupts, dispels, avoidable damage and damage to enemies.",
+		"Fight History: click anyone for their spells, and see who died, to what, and what hit them.",
+		"Quest Tracker: quest items can be used in a fight. The list holds still until the fight ends.",
+		"Nameplates: names you hide for friendly NPCs, your pet's too, stay hidden after a fight or a revive.",
 	} },
-	{ version = "2.1.81", lines = {
-		"Controller: links and names in MelloUI's chat no longer open the game's windows, which blocked the controller's buttons.",
-		"Controller: MelloUI's buttons on the game's loot, split and mail windows stay out of the controller's cursor.",
+	{ version = "2.1.100", lines = {
+		"Bags: the currencies you tick Show on Backpack show at the bottom left of the bag window, with their counts.",
+		"Bags: point at a currency for its tooltip. Windows > Look > Currencies turns them off.",
 	} },
-	{ version = "2.1.80", lines = {
-		"Without Questie: quests that had no mark or area on the map and the minimap show now.",
-		"MelloUI keeps the game's option Show Quest POIs & Blobs on while its quest marks are on: the game gives all quest places only with it.",
+	{ version = "2.1.99", lines = {
+		"Map: boat and zeppelin times get more accurate the more people ride, and a measured loop is kept for good.",
+		"Map: a boat's tooltip says how far off its time may be. A less sure time no longer replaces a better one.",
 	} },
 }
 
@@ -215,11 +213,11 @@ local CHANGELOG = {
 -- setup does not have (a feature addon not loaded) leaves the line plain. Kept in step with CHANGELOG above, line by
 -- line (Tools/lint/check_whats_new.py: no version and no line here that is not there)
 local NEWS_GO = {
-	["2.1.84"] = { "=unit frames", "=nameplates", "UnitFrames.hidePvPBadge", "UIModifications.qol_Tooltip", false, false,
-		"=qol", "=profiles", "=unit frames", "MailRecipients.recent", "MailRecipients.bnet" },
-	["2.1.83"] = { "Nameplates.npcPlateSize", "Nameplates.npcHideFull" },
-	["2.1.82"] = { "QuestTracker.nearestTurnIn" },
-	["2.1.80"] = { "QuestList.objectiveMarks", "QuestList.objectiveMarks" },
+	["2.1.103"] = { "=compatibility", "=compatibility", "=compatibility", "=compatibility", "=compatibility" },
+	["2.1.102"] = { "Nameplates.threatPet", false, "=map" },
+	["2.1.101"] = { "Meter.history", "Meter.history", "QuestTracker.itemButtons", "=nameplates" },
+	["2.1.100"] = { "BagWindow.currencies", "BagWindow.currencies" },
+	["2.1.99"] = { "=map", "=map" },
 }
 local LINKS = {
 	{ "GitHub", "https://github.com/MelloCro/MelloUI" },
@@ -272,6 +270,9 @@ local COMMANDS = {
 	{ "/vo reset", "the Voice Over window back to its place" },
 	{ "/route status", "the route, its road data and your flight points" },
 	{ "/route clear", "stop the route" },
+	-- (2.1.97; the user: "type the coordinates in chat and get navigated to them") Route.lua's M.Way; TomTom's /way wins
+	{ "/way 45.2 63.8", "the way to that point of your zone's map" },
+	{ "/way <zone> 45.2 63.8", "the same in another zone (with TomTom: /route)" },
 	{ "/services", "the list of the nearest services" },
 	{ "/services <service>", "route to the nearest one, e.g. /services repair" },
 	{ "/restock", "your Restock List: what to keep in your bags" },
@@ -8297,7 +8298,7 @@ function BuildProfilesPage(width)
 	sec.shareMine:SetPoint("TOPLEFT", CARD_PAD, -(sy + 2))
 	sec.shareMine:SetText(W.Tr("Copy the string"))
 	W.FlatButton(sec.shareMine)
-	W.ButtonTag(sec.shareMine, "2.1.84")
+	W.ButtonTag(sec.shareMine)
 	Perf.SetScript(sec.shareMine, "OnClick", function()
 		-- (its settings as they are now: saved into it first, as a logout does)
 		if MelloUI.SaveCharacterProfile then
@@ -8324,7 +8325,7 @@ function BuildProfilesPage(width)
 	sec.paste:SetPoint("TOPLEFT", CARD_PAD, -(iy + 2))
 	sec.paste:SetText(W.Tr("Paste a string…"))
 	W.FlatButton(sec.paste)
-	W.ButtonTag(sec.paste, "2.1.84")
+	W.ButtonTag(sec.paste)
 	iy = iy + 26 + 6
 	sec.holds = Text(import, "GameFontHighlight", nil, C.accent)
 	sec.holds:SetPoint("TOPLEFT", CARD_PAD, -iy)
