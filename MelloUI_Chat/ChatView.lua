@@ -52,6 +52,10 @@ MelloUI.ChatView = View   -- (ChatPanel's no-fade and the Fader's chat fade ask 
 
 -- UI units
 local RAIL_W, ROW_H, ICON, LETTER, PAD = 112, 34, 24, 24, 6
+-- (fork) the bottom row's height: none while Channel Buttons (buttonRow) is off
+local function RowH()
+	return (M.db and M.db.buttonRow == false) and 0 or ROW_H
+end
 -- (1.2.4, the user's pick B of BuildData/output/chat_room_sketch, 2026-10-27: "the messages window looks a bit too
 -- clamped togther" -- a little more air between speakers, inside a run and round the lines: the area 16 off the rail,
 -- 12 off the top and the right, 10 over the buttons; a wrapped line's own lines 1 apart)
@@ -2301,7 +2305,7 @@ function View.Fit()
 			end
 		end)
 	end
-	area:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -12, ROW_H + 10 + lift)
+	area:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -12, RowH() + 10 + lift)
 end
 
 -- (2.1.37) the fold handle: its arrow pointing the way a click folds the rail, its tooltip saying so
@@ -2342,6 +2346,29 @@ function View.SetFolded()
 	end
 end
 
+-- (fork) Channel Buttons (buttonRow) switched: the row shown or away, the frame, the lines and the line you type in
+-- laid again. In a fight once it is over (the buttons' secure stand-ins cannot follow there)
+function View.SetButtonRow()
+	if not View.frame or WhenCalm(View.SetButtonRow, "Chat view: the button row") then
+		return
+	end
+	View.LayFrame()
+	View.PlaceRail()
+	View.Fit()
+	if View.on then
+		View.PlaceEditBoxes(true)
+	end
+	View.PlaceStands()
+end
+
+-- (fork) Border Opacity (rimAlpha): the gold rim's alpha (MelloUI.Rims) and the panel's own 1 px edge under it
+function View.RimAlpha()
+	local Rims = rawget(MelloUI, "Rims")
+	if View.frame and type(Rims) == "table" and Rims.SetAlpha then
+		Rims:SetAlpha(View.frame, M.db and M.db.rimAlpha)
+	end
+end
+
 -- (lk-12, stage 5) the frame's parts as the skin has them: the rail down the left (Modern, Oldschool), or the game's
 -- chat tabs along the view's top over it (Default: View.topLaid) with the lines across the whole width, no divider and
 -- no mark, the box's edges down (the game's chat box has none; its gold rim stands down there too: Rims:OwnEdge)
@@ -2360,17 +2387,26 @@ function View.LayFrame()
 		rail:SetHeight(Skin.CHAT_TAB.height)
 	else
 		rail:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -4)
-		rail:SetPoint("BOTTOMRIGHT", frame, "BOTTOMLEFT", RailW() - 2, ROW_H + 4)
+		rail:SetPoint("BOTTOMRIGHT", frame, "BOTTOMLEFT", RailW() - 2, RowH() + 4)
+	end
+	-- (fork) the frame's foot: under the button row, or snug under the lines while the row is off
+	frame:SetPoint("BOTTOMRIGHT", ChatFrame1, "BOTTOMRIGHT", PAD, -(RowH() + PAD))
+	local rowOn = RowH() > 0
+	for _, b in ipairs(View.buttons or {}) do
+		b:SetShown(rowOn)
+	end
+	if View.rowHair then
+		View.rowHair:SetShown(rowOn)
 	end
 	local rw = RailW()
 	area:SetPoint("TOPLEFT", frame, "TOPLEFT", top and View.TOP.inset or (rw + 16), -(12 + View.Log.Inset()))
 	View.divider:ClearAllPoints()
 	View.divider:SetPoint("TOPLEFT", frame, "TOPLEFT", rw, -8)
-	View.divider:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", rw, ROW_H + 4)
+	View.divider:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", rw, RowH() + 4)
 	if View.bar then
 		View.bar:ClearAllPoints()
 		View.bar:SetPoint("TOPLEFT", frame, "TOPLEFT", rw - 5, -8)
-		View.bar:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", rw - 5, ROW_H + 4)
+		View.bar:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", rw - 5, RowH() + 4)
 	end
 	if View.fold then
 		View.fold:SetShown(not top)
@@ -2674,7 +2710,7 @@ local function Build()
 	frame:SetFrameStrata(ChatFrame1:GetFrameStrata())
 	frame:SetFrameLevel(ChatFrame1:GetFrameLevel() + 5)
 	frame:SetPoint("TOPLEFT", ChatFrame1, "TOPLEFT", -PAD, PAD + 2)
-	frame:SetPoint("BOTTOMRIGHT", ChatFrame1, "BOTTOMRIGHT", PAD, -(ROW_H + PAD))
+	frame:SetPoint("BOTTOMRIGHT", ChatFrame1, "BOTTOMRIGHT", PAD, -(RowH() + PAD))
 	W.Panel(frame, { on = true, alpha = 0.82, rim = "chat" })   -- (1.2.0: the gold rim, MelloUI.Rims)
 	-- its empty parts take the click: nothing reaches the game's hidden chat under it (the user, 2026-10-15: a click
 	-- on the rail "randomly selects somebody from chat for me to whisper him" -- a hidden line's player link)
@@ -2758,10 +2794,11 @@ local function Build()
 	hair:SetHeight(1)
 	hair:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 8, ROW_H)
 	hair:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -8, ROW_H)
+	View.rowHair = hair
 	-- the lines' holder: clips, takes the wheel and the links
 	local area = CreateFrame("Frame", nil, frame)
 	area:SetPoint("TOPLEFT", frame, "TOPLEFT", RailW() + 16, -12)
-	area:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -12, ROW_H + 10)
+	area:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -12, RowH() + 10)
 	area:SetClipsChildren(true)
 	area:EnableMouseWheel(true)
 	area:SetScript("OnMouseWheel", function(_, delta)
@@ -2780,6 +2817,7 @@ local function Build()
 	if type(Rims) == "table" and Rims.OwnEdge then
 		Rims:OwnEdge(frame)
 	end
+	View.RimAlpha()
 	View.LayFrame()
 	local Skin = rawget(MelloUI, "Skin")
 	if type(Skin) == "table" and Skin.Follow then
@@ -2990,8 +3028,8 @@ local function PlaceEditBoxes(on)
 			end
 			box:SetFrameLevel(View.frame:GetFrameLevel() + 20)
 			box:ClearAllPoints()
-			box:SetPoint("BOTTOMLEFT", View.frame, "BOTTOMLEFT", (View.topLaid and 0 or RailW()) + 4, ROW_H + 2)
-			box:SetPoint("BOTTOMRIGHT", View.frame, "BOTTOMRIGHT", -4, ROW_H + 2)
+			box:SetPoint("BOTTOMLEFT", View.frame, "BOTTOMLEFT", (View.topLaid and 0 or RailW()) + 4, RowH() + 2)
+			box:SetPoint("BOTTOMRIGHT", View.frame, "BOTTOMRIGHT", -4, RowH() + 2)
 			if not boxHooked[box] then
 				boxHooked[box] = true
 				Perf.HookScript(box, "OnShow", FitBox)

@@ -66,6 +66,8 @@ local M = MelloUI:RegisterModule("Chat", {
 		copyButton = true,
 		view = "game",
 		railIcons = false,
+		buttonRow = true,
+		rimAlpha = 1,
 		oneLine = false,
 		fakeLinks = true,
 		tabSwitch = false,
@@ -82,6 +84,12 @@ local M = MelloUI:RegisterModule("Chat", {
 		-- (2.1.37; NiceGuyBadGamer in feature-requests: the Minimal view's channel list as icons only, room for the lines)
 		{ type = "toggle", key = "railIcons", name = "Channel List As Icons",
 		  desc = "The Minimal Chat View's channel list shows only its icons, leaving more room for the messages. Point at an icon for its name. The small handle on the list's edge does the same." },
+		-- (fork: the Minimal view's bottom row of round buttons, on or off)
+		{ type = "toggle", key = "buttonRow", name = "Channel Buttons",
+		  desc = "The row of round buttons under the Minimal Chat View's messages: Say, Party, Raid and the other channels, then Channels, Friends, Fight History and Chat Settings." },
+		-- (fork: the Minimal view's gold rim, see-through)
+		{ type = "slider", key = "rimAlpha", name = "Border Opacity", min = 0, max = 1, step = 0.05, percent = true,
+		  desc = "How solid the gold border around the Minimal Chat View is." },
 		-- (0.16.0: the chat windows' look in one: Dark Mode's, the game's or
 		-- none; the settings it sets keep their own keys -- Dark Mode's chat,
 		-- hideBackground -- read by `get`, written by OnSettingChanged. One
@@ -4618,6 +4626,14 @@ function M:OnSettingChanged(key, value, db)
 	elseif key == "railIcons" then
 		if M.View and M.View.SetFolded then
 			M.View.SetFolded()
+		end
+	elseif key == "buttonRow" then
+		if M.View and M.View.SetButtonRow then
+			M.View.SetButtonRow()
+		end
+	elseif key == "rimAlpha" then
+		if M.View and M.View.RimAlpha then
+			M.View.RimAlpha()
 		end
 	elseif key == "tabSwitch" then
 		M.TabSwitch.Apply()   -- (2.1.75: hooked the first time it is on; each press reads the switch)

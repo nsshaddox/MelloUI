@@ -118,6 +118,7 @@ local function Round(e, first, last)
 	elseif rim.game then
 		rim.game:Hide()
 	end
+	rim:SetAlpha(e.alpha or 1)   -- (fork: Rims:SetAlpha)
 	rim:SetShown(true)
 end
 
@@ -293,6 +294,22 @@ function Rims:Add(frame, opts)
 	Perf.SetScript(watch, "OnSizeChanged", OnWindow)
 	e.watch = watch
 	Rims:Lay()
+	return e
+end
+
+-- (fork) a rimmed window's border see-through: the gold rim and the panel's own 1 px edge under it (W.Panel's
+-- panelEdges). `alpha` 0 to 1 (1: solid), clamped; `frame` is one Rims:Add took (W.Panel's `rim`); laid again at once
+function Rims:SetAlpha(frame, alpha)
+	alpha = Num(alpha) or 1
+	alpha = alpha < 0 and 0 or alpha > 1 and 1 or alpha
+	for _, edge in ipairs(frame.panelEdges or {}) do
+		edge:SetAlpha(alpha)
+	end
+	local e = Rims.byFrame[frame]
+	if e then
+		e.alpha = alpha
+		Rims:Lay()
+	end
 	return e
 end
 

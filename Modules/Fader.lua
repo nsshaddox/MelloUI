@@ -693,8 +693,10 @@ local function Register()
 		-- on one is still on the map's rect)
 		mouse = function() return Mice(Add({}, G("Minimap")), G("MinimapCluster"), 1) end })
 	F:Register({ key = "tracker",
-		frames = function() return Add({}, G("MelloUIQuestTracker")) end,
-		mouse = function() return Mice({}, G("MelloUIQuestTracker"), 4) end })
+		-- (fork) Questie's tracker too, dressed in MelloUI's Quest Tracker's place (Core/QuestieLook.lua; nothing of
+		-- Questie's changed: its frame's alpha only, as the game's tracker's); laid again once Questie makes it
+		frames = function() return Add(Add({}, G("MelloUIQuestTracker")), G("Questie_BaseFrame")) end,
+		mouse = function() return Mice(Mice({}, G("MelloUIQuestTracker"), 4), G("Questie_BaseFrame"), 4) end })
 	F:Register({ key = "objectives",
 		frames = function() return Add({}, G("ObjectiveTrackerFrame")) end,
 		mouse = function() return Mice({}, G("ObjectiveTrackerFrame"), 3) end })

@@ -1252,6 +1252,11 @@ function L.Define(R, Link)
 	-- (2.1.37) the Minimal view's channel list folded to its icons (its handle on the list's edge does the same)
 	R("Chat", "Chat Frame", "Look", "Chat.railIcons", { when = { key = "Chat.view", value = "minimal",
 		line = "Only with the Minimal Chat View" } })
+	-- (fork) the Minimal view's bottom button row and its gold rim's opacity
+	R("Chat", "Chat Frame", "Look", "Chat.buttonRow", { when = { key = "Chat.view", value = "minimal",
+		line = "Only with the Minimal Chat View" } })
+	R("Chat", "Chat Frame", "Look", "Chat.rimAlpha", { when = { key = "Chat.view", value = "minimal",
+		line = "Only with the Minimal Chat View" } })
 	-- (the game's windows' ground, asleep under the painted chat, which lays its own; the Minimal Chat View's panel)
 	Link("Chat", "Chat Frame", "Look", "Chat.background", "Background")
 	R("Look", "Textures", "Look", "Chat.background", { name = "Chat Background", card = "Backgrounds", when = { any = { { key = "UIModifications.reskin", value = false },
@@ -1512,6 +1517,7 @@ function L.Define(R, Link)
 	-- (el-07, the user, 2026-10-29: "the objective tracker by either clicking on it in edit mode or edit layout does
 	-- not have the opacity slider") the tracker's backing, also in its Edit Layout box with Height and Text Size
 	R("QuestTracker", "Quest Tracker", "Look", "QuestTracker.opacity")
+	R("QuestTracker", "Quest Tracker", "Look", "QuestTracker.rimAlpha")   -- (fork: Border Opacity)
 	-- (0.19.4: Match Minimap needs MelloUI's minimap -- onelook D7: the core
 	-- module MinimapPanel, painted or not; Width is live while it is off)
 	R("QuestTracker", "Quest Tracker", "Layout", "QuestTracker.matchMinimap",

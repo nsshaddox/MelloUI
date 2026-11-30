@@ -354,6 +354,15 @@ local function HangUnder(base)
 	S.followed = true
 end
 
+-- (fork) the Quest Tracker's Border Opacity on the panel's gold rim and edge (MelloUI.Rims:SetAlpha)
+local function RimAlpha(panel)
+	local m = Tracker()
+	local Rims = rawget(MelloUI, "Rims")
+	if type(Rims) == "table" and Rims.SetAlpha then
+		Rims:SetAlpha(panel, m and m.db and m.db.rimAlpha)
+	end
+end
+
 -- the Quest Tracker's Background Opacity on the panel's fill and its shade (Default: the backing band's strength)
 local function Opacity(panel)
 	local m = Tracker()
@@ -1202,6 +1211,15 @@ function QL.Dress()
 	HangUnder(base)   -- (2.1.52: under MelloUI's minimap column where nobody placed it; then its rim, at that place)
 	Seat(base, panel)
 	Opacity(panel)
+	RimAlpha(panel)   -- (fork: the Quest Tracker's Border Opacity)
+	-- (fork) the Fader's Quest Tracker part takes Questie's frame once it is there (Questie makes it after the login)
+	if not S.faderJoined then
+		local Fader = rawget(MelloUI, "Fader")
+		if type(Fader) == "table" and Fader.Regather then
+			S.faderJoined = true
+			Fader:Regather("tracker")
+		end
+	end
 	-- (2.1.53) the Quest Tracker's sizes, text and sort written into Questie's: laid by its next Update (S.redo)
 	if Apply(base) then
 		S.redo = true
@@ -2107,6 +2125,8 @@ Perf.SetScript(login, "OnEvent", function(self)
 		end
 		if key == "opacity" and S.panel then
 			Opacity(S.panel)
+		elseif key == "rimAlpha" and S.panel then
+			RimAlpha(S.panel)   -- (fork)
 		elseif QL.SET_BY[key] then
 			Settle()   -- (2.1.53: written into Questie's)
 		elseif key == "pos" and value == nil then

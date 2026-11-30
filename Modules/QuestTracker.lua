@@ -77,6 +77,7 @@ local M = MelloUI:RegisterModule("QuestTracker", {
 		headerSize = 16,
 		-- (1.2.4, el-07) its background as the skin lays it (Art.Opacity)
 		opacity = 1,
+		rimAlpha = 1,   -- (fork: Border Opacity)
 		scrollStep = 25,
 		itemButtons = true,
 		collapsed = false,
@@ -112,6 +113,9 @@ local M = MelloUI:RegisterModule("QuestTracker", {
 		-- much of its background shows (Art.Opacity); also in its Edit Layout box
 		{ type = "slider", key = "opacity", name = "Background Opacity", min = 0, max = 1, step = 0.05, percent = true,
 		  desc = "How solid the tracker's background is. At 0% its lines stand on the world, as the game's tracker's do." },
+		-- (fork) the gold rim and the panel's edge, see-through (MelloUI.Rims:SetAlpha); Questie's tracker follows it
+		{ type = "slider", key = "rimAlpha", name = "Border Opacity", min = 0, max = 1, step = 0.05, percent = true,
+		  desc = "How solid the gold border around the tracker is. Questie's tracker follows it too." },
 		{ type = "slider", key = "scrollStep", name = "Scroll Step", min = 10, max = 120, step = 5,
 		  format = function(v) return tostring(math.floor(v + 0.5)) end,
 		  desc = "How far one turn of the mouse wheel scrolls." },
@@ -948,6 +952,9 @@ local function BuildKitLook()
 	local Rims = rawget(MelloUI, "Rims")
 	if type(Rims) == "table" and Rims.OwnEdge then
 		Rims:OwnEdge(holder)
+	end
+	if type(Rims) == "table" and Rims.SetAlpha then
+		Rims:SetAlpha(holder, M.db and M.db.rimAlpha)   -- (fork: Border Opacity)
 	end
 	local Skin = rawget(MelloUI, "Skin")
 	if type(Skin) == "table" and Skin.Follow then
@@ -5770,6 +5777,14 @@ function M:OnSettingChanged(key, value, db)
 	if key == "opacity" then
 		if looks.kit then
 			Art.Opacity(looks.kit)
+		end
+		return
+	end
+	-- (fork) Border Opacity: the rim and the panel's edge alone (Questie's tracker hears it on the bus: QuestieLook)
+	if key == "rimAlpha" then
+		local Rims = rawget(MelloUI, "Rims")
+		if looks.kit and type(Rims) == "table" and Rims.SetAlpha then
+			Rims:SetAlpha(looks.kit.holder, value)
 		end
 		return
 	end
