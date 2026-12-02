@@ -619,6 +619,8 @@ Lang:Add("zhCN", {
 	["In the split box (Shift-click a stack), the mouse wheel changes the amount; hold Shift for steps of ten."] = "在拆分框中（Shift 点击堆叠），鼠标滚轮改变数量；按住 Shift 每次十个。", -- draft
 	["Half Button"] = "一半按钮", -- draft
 	["A ½ button in the split box that sets half the stack."] = "拆分框中的 ½ 按钮，设为半堆。", -- draft
+	["Create Several"] = "制作多个", -- draft
+	["A recipe that needs no reagents, such as a poison with the Legacy talent Reagent Economy, gets a count and a second Create button in the professions window. The game itself offers no Create All for it."] = "不需要材料的配方（例如拥有传承天赋 Reagent Economy 时的毒药）会在专业窗口中多出一个数量和第二个制作按钮。游戏本身不为这类配方提供全部制作。", -- draft
 	["Item Slots"] = "物品栏位", -- draft
 	["Quality Gems"] = "品质宝石", -- draft
 	["A small gem on each item in your bags and bank, in the item's quality colour."] = "背包和银行中每个物品上的小宝石，显示物品品质颜色。", -- draft
@@ -684,7 +686,7 @@ Lang:Add("zhCN", {
 	["A round button on the minimap's edge that opens the list of the nearest services. /services does the same."] = "微缩地图边缘的圆形按钮，打开最近服务的列表。/services 效果相同。", -- draft
 	-- Reminders
 	["Reminders"] = "提醒", -- draft
-	["A round button by your portrait for errands: restock, mail, repairs and trainers. Click it for a route there."] = "头像旁的圆形按钮，用于杂事：补货、邮件、修理和训练师。点击规划路线。", -- draft
+	["A round button by your portrait: errands, buffs, weapon buffs and tracking to keep up. Click it to go there or put it back on."] = "头像旁的圆形按钮：跑腿、增益、武器增益和追踪。点击前往或重新施加。", -- draft
 	["Supplies, mail, repairs and training: a gentle nudge beside your portrait, never a nag."] = "补给、邮件、修理和训练：头像旁轻轻一点，从不唠叨。", -- draft
 	["New Mail"] = "新邮件", -- draft
 	["Reminds you when mail is waiting."] = "有邮件时提醒你。", -- draft
@@ -776,14 +778,23 @@ Lang:Add("zhCN", {
 	["You have talent points to spend."] = "你有天赋点可用。", -- draft
 	["Well Fed Ending"] = "进食充分即将结束", -- draft
 	["Well Fed has two minutes left."] = "进食充分还剩两分钟。", -- draft
-	["Weapon Poisons & Oils"] = "武器毒药和油", -- draft
-	["A poison, oil or sharpening stone on your weapon has run out or is ending. Click to put it back on."] = "武器上的毒药、油或磨刀石已用完或即将结束。点击重新施加。", -- draft
+	["Weapon Buffs"] = "武器增益", -- draft
+	["A sharpening stone, weightstone, oil, poison or a shaman's weapon imbue on your weapon has run out or is ending. Click to put it back on."] = "你武器上的磨刀石、平衡石、油、毒药或萨满的武器强化已消失或即将结束。点击重新施加。", -- draft
 	["Your Buffs"] = "你的增益效果", -- draft
 	["One of your own buffs is missing on you. Click to cast it."] = "你身上缺少一个你自己的增益。点击施放。", -- draft
 	["Your Buffs On The Group"] = "队伍上的你的增益", -- draft
 	["Group members are missing a buff you can cast. Click to cast it on them."] = "小队成员缺少你能施放的增益。点击为他们施放。", -- draft
 	["Which Buffs"] = "哪些增益", -- draft
 	["Your class's buffs, each with a switch for its reminder on you and one for the group. All on at first."] = "你职业的增益效果，每个都有一个针对你自己的提醒开关和一个针对队伍的开关。初始全部开启。", -- draft
+	["Buffs By Name"] = "按名称添加增益", -- draft
+	["Type a buff, or an item that gives one such as a scroll, an elixir or food, for Your Buffs to watch too. Every rank counts. An item is reminded while you carry one, and a click uses it. For a weapon's oil, stone or poison, pick the hand it goes on. Up to 50."] = "输入一个增益，或能提供增益的物品，例如卷轴、药剂或食物，让“你的增益效果”一并监视。任何等级都算。物品只在你带着时提醒，点击即可使用。武器的油、磨刀石或毒药可选择用在哪只手上。最多 50 个。", -- draft
+	["Which Tracking"] = "选择追踪", -- draft
+	["Track By Name"] = "按名称追踪", -- draft
+	["Type a tracking's name (or its spell ID) for the reminder to watch with the ones picked above, such as one the list does not show."] = "输入追踪的名称（或其法术ID），提醒会与上面选中的一起监视它，例如列表中没有的追踪。", -- draft
+	["Gear Enchants"] = "装备附魔", -- draft
+	["An item you wear is missing the enchant you set for its slot in Which Enchants."] = "你穿戴的物品缺少你在选择附魔中为该部位设定的附魔。", -- draft
+	["Which Enchants"] = "选择附魔", -- draft
+	["Each gear slot with the enchant it should have: any enchant, or one you pick. Not checked at first."] = "每个装备部位应有的附魔：任意附魔，或你选的附魔。默认不检查。", -- draft
 	-- Discard
 	["Discard"] = "丢弃", -- draft
 	["A button on the bag and loot windows that throws away your cheapest grey or white junk to free a slot (sells it at a vendor)."] = "背包和拾取窗口上的一个按钮，丢掉你最便宜的灰色或白色垃圾以腾出一个栏位（在商人处则出售）。", -- draft
@@ -855,32 +866,7 @@ Lang:Add("zhCN", {
 	["Fight Summary"] = "战斗总结", -- draft
 	["After a fight, a short summary in the widget column: your damage, DPS and rank. Click it for the full fight."] = "战斗后在小部件栏中显示简短总结：你的伤害、DPS 和排名。点击查看完整战斗。", -- draft
 	["Fight History"] = "战斗历史", -- draft
-	["Taken"] = "承受", -- draft
-	["Deaths"] = "死亡", -- draft
-	["Absorbs"] = "吸收", -- draft
-	["Interrupts"] = "打断", -- draft
-	["Dispels"] = "驱散", -- draft
-	["Avoidable"] = "可避免", -- draft
-	["Avoidable Damage Taken"] = "可避免的承受伤害", -- draft
-	["Enemy Damage Taken"] = "敌人承受的伤害", -- draft
-	["«  Everyone"] = "«  所有人", -- draft
-	["Back to everyone"] = "返回所有人", -- draft
-	["Click: their spells"] = "点击：其法术", -- draft
-	["Click: what hit them"] = "点击：受到的攻击", -- draft
-	["%s  ·  %s  ·  #%d of %d"] = "%s  ·  %s  ·  #%d / %d", -- draft
-	["died at %s"] = "于 %s 死亡", -- draft
-	["died %d times"] = "死亡 %d 次", -- draft
-	["Killed by %s"] = "被 %s 击杀", -- draft
-	["What hit %s"] = "%s 受到的攻击", -- draft
-	["%s over"] = "溢出 %s", -- draft
-	["No one died in this fight."] = "这场战斗中没有人死亡。", -- draft
-	["Nothing of this kind in this fight."] = "这场战斗中没有此类数据。", -- draft
-	["No spells of this kind."] = "没有此类法术。", -- draft
-	["Not recorded for this fight: the fights from now on keep it."] = "此战斗未记录：今后的战斗会保存。", -- draft
-	["Everyone's spells are kept for the newest %d fights."] = "所有人的法术仅保留最近 %d 场战斗。", -- draft
 	["A window with every fight of this session: damage, healing, damage taken, deaths, interrupts and more, and anyone's spells. Opens from the chat's buttons."] = "显示本次会话每场战斗的窗口：伤害、治疗、承受伤害、死亡、打断等，以及任何人的法术。从聊天按钮打开。", -- draft
-	["Fight History: Taken and Deaths tabs, and More for absorbs, interrupts, dispels, avoidable damage and damage to enemies."] = "战斗历史：承受和死亡标签，“更多”里有吸收、打断、驱散、可避免伤害和对敌人的伤害。", -- draft
-	["Fight History: click anyone for their spells, and see who died, to what, and what hit them."] = "战斗历史：点击任何人查看其法术，并查看谁死了、死于什么、受到了什么攻击。", -- draft
 	["Fights Kept"] = "保留战斗数", -- draft
 	["How many fights the history keeps. It starts empty at each login."] = "历史保留多少场战斗。每次登录时清空。", -- draft
 	-- SwingTimers
@@ -1160,6 +1146,8 @@ Lang:Add("zhCN", {
 	["The whole plate's width: the health bar and the level badge's room beside it."] = "整个姓名板的宽度：血条和旁边等级徽章的位置。", -- draft
 	["Plate Height"] = "姓名板高度", -- draft
 	["The health bar's height."] = "血条的高度。", -- draft
+	["Cast Timer"] = "施法计时", -- draft
+	["The seconds left on a cast, at the right end of the cast bar on enemy nameplates."] = "施法剩余的秒数，显示在敌方姓名板施法条的右端。", -- draft
 	["Health Text Size"] = "生命值文字大小", -- draft
 	["The size of the health numbers on the nameplates. Game's: the size the game gives them, the name's."] = "姓名板上生命值数字的大小。游戏：游戏给定的大小，与名字相同。", -- draft
 	["Percent Beside The Bar"] = "百分比在条旁", -- draft
@@ -1183,6 +1171,8 @@ Lang:Add("zhCN", {
 	["The size of the quest marker."] = "任务标记的大小。", -- draft
 	["Threat Line"] = "仇恨线", -- draft
 	["In group fights, a thin line on an enemy's bar showing how close it is to turning on you. For tanks, it turns red when you lose a mob."] = "小队战斗中，敌人条上的一条细线显示它离转向你有多近。坦克失去怪物时它会变红。", -- draft
+	["With Your Pet"] = "带着宠物", -- draft
+	["Your pet counts as a group: the threat line and the threat colours show in your fights while your pet is out, solo too. You see the mobs about to leave your pet for you, and the ones that have."] = "你的宠物算作队伍：宠物在场时，你的战斗中会显示仇恨线和仇恨颜色，单人也一样。你能看到即将离开宠物转向你的敌人，以及已经转向你的敌人。", -- draft
 	["Combo Points"] = "连击点数", -- draft
 	["Rogues and cat druids: your combo points on your target's nameplate."] = "盗贼和猎豹形态的德鲁伊：你的连击点显示在目标姓名板上。", -- draft
 	["Combo Point Size"] = "连击点数大小", -- draft
@@ -1192,6 +1182,7 @@ Lang:Add("zhCN", {
 	["Swing Badge"] = "挥击徽章", -- draft
 	["Swing Badge Size"] = "攻击徽章大小", -- draft
 	["The size of your swing timer's weapon badge on your target's nameplate, or over the Personal Display."] = "目标姓名板上或个人显示上方你的攻击计时器武器徽章的大小。", -- draft
+	["The seconds left on a cast, at the right end of the cast bar on these nameplates."] = "施法剩余的秒数，显示在这些姓名板施法条的右端。", -- draft
 	-- PlateImpact
 	["Impact Effects"] = "打击效果", -- draft
 	["Your target's nameplate reacts to the fight: hits flash, crits glow, interrupted casts shatter."] = "目标姓名板对战斗作出反应：命中闪光、暴击发光、被打断的施法碎裂。", -- draft
@@ -1257,6 +1248,8 @@ Lang:Add("zhCN", {
 	["Mirrors the party frames for a party on the right of the screen: portraits on the right."] = "为位于屏幕右侧的小队镜像小队框体：头像在右。", -- draft
 	["Druid Forms"] = "德鲁伊形态", -- draft
 	["For a druid: one more row under your power bar, split in two, shows the two powers it does not show right now. Energy and rage in caster form, mana and rage in cat form, mana and energy in bear form. Their numbers follow Bar Values."] = "德鲁伊专用：你的能量条下方多出一行，分成两半，显示它当前没有显示的两种能量。施法者形态显示能量和怒气，猎豹形态显示法力和怒气，熊形态显示法力和能量。数值跟随条数值设置。", -- draft
+	["Detach Cast Bar"] = "分离施法条", -- draft
+	["Your target's cast bar on its own, away from the target frame. Move it in Edit Layout (Target Cast Bar)."] = "让目标的施法条脱离目标框体，单独显示。在“编辑布局”中移动它（目标施法条）。", -- draft
 	["Names"] = "名字", -- draft
 	["Name Font"] = "名字字体", -- draft
 	["The font of names on the unit frames and party portraits. Shared: the interface font."] = "单位框体和小队头像上名字的字体。共享：界面字体。", -- draft
@@ -1410,6 +1403,8 @@ Lang:Add("zhCN", {
 	["Forget"] = "忘记", -- draft
 	["Bank by Kind"] = "银行分类", -- draft
 	["Your bank sorted by the same kinds as your bags. Off: the game's grid."] = "银行按与背包相同的类别排序。关闭：游戏的网格。", -- draft
+	["Deposit By Kind"] = "按种类存入", -- draft
+	["Two buttons in the bank and the guild bank. Deposit moves every stack of the kinds you ticked from your bags in, Take Out moves its own ticked kinds out. The arrow next to a button picks its kinds."] = "银行和公会银行里的两个按钮。存入会把已勾选种类的每一组物品从背包移入，取出会把它自己勾选的种类移出。按钮旁的箭头用来选择它的种类。", -- draft
 	["Recent Lasts"] = "“最近”保留时长", -- draft
 	["How long new items stay under Recent: until you close your bags, until you point at them, or 5 minutes."] = "新物品在“最近”中停留多久：直到关闭背包、直到你指向它们，或 5 分钟。", -- draft
 	["Until The Bags Close"] = "直到关闭背包", -- draft
@@ -1474,18 +1469,6 @@ Lang:Add("zhCN", {
 	["Scroll Step"] = "滚动步长", -- draft
 	["How far one turn of the mouse wheel scrolls."] = "鼠标滚轮滚一格滚动多远。", -- draft
 	["A quest's usable item beside it. Click to use it, in a fight too: then the list holds still, so the items stay under your mouse."] = "任务的可用物品显示在旁边。点击即可使用，战斗中也可以：此时列表保持不动，物品会停留在鼠标下方。", -- draft
-	["Quest Tracker: quest items can be used in a fight. The list holds still until the fight ends."] = "任务追踪：战斗中也能使用任务物品。战斗结束前列表保持不动。", -- draft
-	["Nameplates: names you hide for friendly NPCs, your pet's too, stay hidden after a fight or a revive."] = "姓名板：为友方NPC隐藏的名字（包括你的宠物）在战斗或复活后仍保持隐藏。", -- draft
-	["Nameplates: With Your Pet shows the threat line and colours in solo fights while your pet is out."] = "姓名板：开启“带着宠物”后，宠物在场时单人战斗也显示仇恨线和仇恨颜色。", -- draft
-	["Logging out with Route on is quicker: what you walked is kept and added to Route's roads next time."] = "开启 Route 时登出更快：你走过的路会保留，下次再并入 Route 的道路。", -- draft
-	["Quest log: shift-click a reward to link it in chat, ctrl-click to try it on."] = "任务日志：Shift-点击奖励可在聊天中链接，Ctrl-点击可试穿。", -- draft
-	["DoesItDiePlus: its damage and healing numbers now show on MelloUI's action bars, the controller's too."] = "DoesItDiePlus：它的伤害和治疗数字现在会显示在 MelloUI 的动作条上，手柄的也一样。", -- draft
-	["DoesItDiePlus: its Trigger Glow and range dimming work there as well. It has its own switch on the Addons page."] = "DoesItDiePlus：它的 Trigger Glow 和超出范围变暗在那里同样有效。插件页面上有它自己的开关。", -- draft
-	["Other addons can now find MelloUI's action bars, unit frames, group frames and bags themselves, through MelloUI_API."] = "其他插件现在可以通过 MelloUI_API 自行找到 MelloUI 的动作条、单位框体、团队框体和背包。", -- draft
-	["DoesItDiePlus: its cast prediction, DoT marks, shields and heal prediction now show on MelloUI's unit and group frames."] = "DoesItDiePlus：它的施法预测、持续伤害标记、护盾和治疗预测现在会显示在 MelloUI 的单位框体和团队框体上。", -- draft
-	["Can I Mog It?: its transmog marks now show on the items in MelloUI's bag window and bank."] = "Can I Mog It?：它的幻化标记现在会显示在 MelloUI 背包窗口和银行中的物品上。", -- draft
-	["With Your Pet"] = "带着宠物", -- draft
-	["Your pet counts as a group: the threat line and the threat colours show in your fights while your pet is out, solo too. You see the mobs about to leave your pet for you, and the ones that have."] = "你的宠物算作队伍：宠物在场时，你的战斗中会显示仇恨线和仇恨颜色，单人也一样。你能看到即将离开宠物转向你的敌人，以及已经转向你的敌人。", -- draft
 	["Progress Motion"] = "进度动画", -- draft
 	["Counts roll to their new number, finished objectives get a tick, and a finished quest lights up."] = "计数滚动到新数字，完成的目标打勾，完成的任务会亮起。", -- draft
 	["Nearest First"] = "最近的在前", -- draft
@@ -1495,6 +1478,8 @@ Lang:Add("zhCN", {
 	["How far each quest is, beside its name. Needs Route."] = "每个任务名字旁显示距离。需要 Route。", -- draft
 	["Quest XP"] = "任务经验", -- draft
 	["The XP each quest gives at your level, beside its name (the game's own figure; none at the top level)."] = "每个任务在你当前等级可获得的经验值，显示在任务名称旁（游戏自身的数值；满级时不显示）。", -- draft
+	["Quest Kind"] = "任务类型", -- draft
+	["A quest's kind after its name, as the game's quest log writes it: (Dungeon), (Elite), (Raid) or (PvP)."] = "在任务名称后显示任务类型，写法与游戏任务日志相同：（地下城）、（精英）、（团队）或（PvP）。", -- draft
 	["Turn-in Line"] = "交任务行", -- draft
 	["A finished quest says who takes it and where."] = "完成的任务显示由谁接收、在哪里。", -- draft
 	["Reset Position"] = "重置位置", -- draft
@@ -1566,7 +1551,19 @@ Lang:Add("zhCN", {
 	["Map Coordinates"] = "地图坐标", -- draft
 	["Your coordinates in the line under the map, and the mouse's while it is over the map."] = "在地图下方的一行显示你的坐标，鼠标在地图上时还显示鼠标所在位置的坐标。", -- draft
 	["Fog Of War"] = "战争迷雾", -- draft
-	["Places you haven't explored stay hidden on the map, as on the game's own world map, until you walk there. Off: they show faintly."] = "你尚未探索的地方会在地图上保持隐藏，就像游戏自带的世界地图一样，直到你走到那里。关闭：它们以淡色显示。", -- draft
+	["Places you haven't explored lie under dark fog on the map until you walk there. Off: the whole map shows."] = "你尚未探索的地点在地图上被黑暗的迷雾覆盖，直到你走到那里。关闭：显示整张地图。", -- draft
+	["Animated Fog"] = "动态迷雾", -- draft
+	["With Fog Of War on, the fog on the map drifts, and it blows away from a place when you discover it. Off: it stays still and fades out."] = "开启战争迷雾时，地图上的迷雾会飘动，当你发现一个地点时，那里的迷雾会被吹散。关闭：迷雾静止并淡出。", -- draft
+	["Map Clouds"] = "地图云层", -- draft
+	["With the map zoomed all the way out, a few clouds drift over it and lie along its edges. They leave as you zoom in."] = "地图缩到最小时，会有几朵云飘过地图，并停在地图边缘。放大后云会消失。", -- draft
+	["Animated Clouds"] = "云层动画", -- draft
+	["The clouds on the map drift slowly. Off: they stay still."] = "地图上的云缓慢飘动。关闭：云保持不动。", -- draft
+	["Animated Waves"] = "动态海浪", -- draft
+	["On the painted map, close in, the waves along the coasts roll in toward the shore. Off: they stay still."] = "在绘制地图上放大时，海岸边的波浪会涌向岸边。关闭：波浪保持静止。", -- draft
+	["Share Boat Times"] = "共享船只时间", -- draft
+	["The boat and zeppelin times you learn by riding go to your party and guild, and theirs come to you, so the map can show boats you haven't ridden yet."] = "你乘坐时得知的船只和飞艇时间会发给你的队伍和公会，他们的也会发给你，这样地图也能显示你还没乘坐过的船。", -- draft
+	["Boat Times From Every MelloUI Player"] = "来自所有 MelloUI 玩家的船只时间", -- draft
+	["MelloUI joins a chat channel named MelloUI in the background to swap boat and zeppelin times with every MelloUI player. It shows in your channel list. Off: MelloUI leaves it."] = "MelloUI 会在后台加入名为 MelloUI 的聊天频道，与所有 MelloUI 玩家交换船只和飞艇时间。它会显示在你的频道列表中。关闭：MelloUI 会离开该频道。", -- draft
 	-- CharacterPanel
 	["Character Panel"] = "角色面板", -- draft
 	["The character window dressed in the painted kit: stone frame, slot rims, framed panes and stats, all on the game's own layout."] = "角色窗口穿上手绘套件：石框、栏位边缘、带框的窗格和属性，全部在游戏自己的布局上。", -- draft
@@ -1843,6 +1840,8 @@ Lang:Add("zhCN", {
 	["Arrival"] = "到达", -- draft
 	["Arrived Within (yards)"] = "到达范围（码）", -- draft
 	["How close you must get for the route to end."] = "离目的地多近时路线结束。", -- draft
+	["Clickable Coordinates In Chat"] = "聊天坐标可点击", -- draft
+	["Coordinates in chat, such as 45.2 63.8 or 45, 63, become a link: a click shows the way there. You can also type /way 45.2 63.8."] = "聊天中的坐标（如 45.2 63.8 或 45, 63）会变成链接：点击即可显示前往该处的路线。也可以输入 /way 45.2 63.8。", -- draft
 	["Flights"] = "飞行", -- draft
 	["Flight Map Help"] = "飞行地图帮助", -- draft
 	["At a flight master, shows where your route flies to and how long the flight takes."] = "在飞行管理员处，显示路线飞往哪里及飞行时间。", -- draft
@@ -2096,7 +2095,6 @@ Lang:Add("zhCN", {
 	["Your big defensive cooldowns (Shield Wall, Evasion, Ice Block...) as icons above the health bar."] = "你的重要防御冷却（盾墙、闪避、寒冰屏障……）以图标显示在生命条上方。", -- draft
 	["Tracked Spells"] = "追踪法术", -- draft
 	["Tick your class's spells to see them in a row under the bars while they last on you, each with its seconds. Nothing is ticked at first."] = "勾选你职业的法术，在它们作用于你时显示在血条下方的一行中，并带有剩余秒数。默认不勾选任何法术。", -- draft
-	["Track By Name"] = "按名称追踪", -- draft
 	["Type a buff or debuff's name (or its spell ID) to see it in the Tracked Spells row while it lasts on you, like a talent's proc. In a fight the game tells only some spells; those it keeps hidden show out of a fight."] = "输入增益或减益效果的名称（或法术ID），在它作用于你期间显示在追踪法术一行中，例如天赋触发的效果。战斗中游戏只告知部分法术；被隐藏的会在脱离战斗后显示。", -- draft
 	["Percent And Spell Text"] = "百分比和法术文字", -- draft
 	["Health and power percent, spell names and times."] = "生命值和能量百分比、法术名称和时间。", -- draft
@@ -2495,93 +2493,31 @@ Lang:Add("zhCN", {
 	["The people who help keep MelloUI going."] = "帮助 MelloUI 持续发展的人们。", -- draft
 	["Addons"] = "插件", -- draft
 	["The addons MelloUI works with: what it does with each one, and where their settings are."] = "与 MelloUI 配合的插件：它对每个插件做什么，以及它们的设置在哪里。", -- draft
-	["Buffs & Debuffs: fixed an error at login since 2.1.90 that left the nameplates' auras and the target's rows half set up."] = "增益和减益效果：修复了自 2.1.90 起登录时的一个错误，该错误会让姓名板上的光环和目标的光环行只设置了一半。", -- draft
-	["Chat: clicking the language's name on the line you type in opens the chat menu now."] = "聊天：点击输入行上的语言名称现在会打开聊天菜单。", -- draft
-	["Map: spirit healers on the map and the minimap (Map Layers > Travel)."] = "地图：地图和小地图上显示灵魂医者（地图图层 > 旅行）。", -- draft
-	["Map: a Rares switch in Map Layers for the rares of HandyNotes plugins."] = "地图：地图图层中新增“稀有”开关，用于 HandyNotes 插件的稀有怪。", -- draft
-	["Chat: the Minimal view's scroll bar can be dragged now."] = "聊天：极简视图的滚动条现在可以拖动了。", -- draft
-	["Map: chests show MelloUI's chest icon alone, like the rares, from HandyNotes plugins too."] = "地图：宝箱像稀有怪一样只显示 MelloUI 的宝箱图标，HandyNotes 插件的宝箱也是如此。", -- draft
-	["Map: flight masters no longer show twice with HandyNotes: WoW Forever."] = "地图：使用 HandyNotes: WoW Forever 时，飞行管理员不再重复显示。", -- draft
-	["Quest log: a quest found with its search opens on click again (Oldschool)."] = "任务日志：通过搜索找到的任务再次可以点击打开（Oldschool）。", -- draft
-	["Fixed a Lua error from the game's party frames at login (mask textures)."] = "修复了登录时游戏小队框体的一个 Lua 错误（遮罩纹理）。", -- draft
-	["Quests: the button that abandons a quest says Abandon Quest now. In German it said the same as Cancel."] = "任务：放弃任务的按钮现在显示“放弃任务”。德语里它和“取消”按钮写的一样。", -- draft
-	["Action Bars: items in the game's bags can be used again after opening the bags with MelloUI's bag bar."] = "动作条：用 MelloUI 的背包栏打开背包后，游戏背包里的物品又可以正常使用了。", -- draft
-	["Target of Target: move it on its own in Edit Layout."] = "目标的目标：现在可以在“编辑布局”中单独移动。", -- draft
-	["Target: Detach Cast Bar puts your target's cast bar on its own, to move anywhere in Edit Layout."] = "目标：开启“分离施法条”后，目标的施法条独立出来，可在“编辑布局”中随意移动。", -- draft
-	["Detach Cast Bar"] = "分离施法条", -- draft
-	["Your target's cast bar on its own, away from the target frame. Move it in Edit Layout (Target Cast Bar)."] = "让目标的施法条脱离目标框体，单独显示。在“编辑布局”中移动它（目标施法条）。", -- draft
-	["Target Cast Bar"] = "目标施法条", -- draft
-	["Story"] = "故事", -- draft
-	["Play Voice-Over"] = "播放配音", -- draft
-	["Stop Voice-Over"] = "停止配音", -- draft
-	["Play Spoken's recording of this quest. Again: stop."] = "播放 Spoken 对这个任务的录音。再点一次：停止。", -- draft
-	["Spoken tells this dungeon's story. Again: stop."] = "Spoken 讲述这个地下城的故事。再点一次：停止。", -- draft
-	["Spoken tells this boss's story. Again: stop."] = "Spoken 讲述这个首领的故事。再点一次：停止。", -- draft
-	["Spoken speaks first: MelloUI's Voice Over stays quiet for quests and NPC greetings while Spoken's quests are on, and for books while its readables are on."] = "Spoken 优先发声：Spoken 任务模块开启时，任务和 NPC 问候不再由 MelloUI 配音朗读；其读物模块开启时，书籍也一样。", -- draft
-	["Read on the quest log plays Spoken's recording of the quest where it has one. The Quest Tracker's right-click menu and Dungeon Info's dungeon and boss pages play its stories too."] = "任务日志里的“朗读”在 Spoken 有录音时播放它的录音。任务追踪的右键菜单和地下城信息的地下城、首领页面也能播放它的故事。", -- draft
-	["Its voices first; its stories from the quest log, tracker and Dungeon Info"] = "声音以它为先；故事可从任务日志、追踪和地下城信息播放", -- draft
-	["its API"] = "它的接口", -- draft
-	["its stories"] = "它的故事", -- draft
-	["Spoken offers MelloUI as its narrator style once (also in its settings): picked, its lines show in MelloUI's Voice Over widget."] = "Spoken 会提供一次 MelloUI 作为旁白样式（也可在其设置中选择）：选中后，它的台词显示在 MelloUI 的配音小组件里。", -- draft
-	["Spoken's lines in MelloUI's Voice Over widget: the speaker's face, name and words, a ring as the line plays, and its buttons. Move it with Edit Layout."] = "Spoken 的台词显示在 MelloUI 的配音小组件里：说话者的脸、名字和台词，播放时转动的圆环，以及它的按钮。可在“编辑布局”中移动。", -- draft
-	["Spoken: MelloUI works with it. While it reads quests, MelloUI's Voice Over stays quiet."] = "Spoken：MelloUI 与它配合。它朗读任务时，MelloUI 的配音保持安静。", -- draft
-	["Spoken: pick MelloUI as its narrator style to see its lines in the Voice Over widget."] = "Spoken：把 MelloUI 选为它的旁白样式，即可在配音小组件里看到它的台词。", -- draft
-	["Spoken: play its recordings from the quest log, the tracker's menu and Dungeon Info."] = "Spoken：可从任务日志、追踪菜单和地下城信息播放它的录音。", -- draft
-	["Quest log: Read reads a quest with no recording again, with Read Unvoiced Lines off too."] = "任务日志：没有录音的任务，点“朗读”也会重新朗读，即使关闭了“朗读无配音台词”。", -- draft
-	["the way to that point of your zone's map"] = "前往你所在区域地图上该点的路线", -- draft
-	["the same in another zone (with TomTom: /route)"] = "其他区域同理（装有 TomTom 时用 /route）", -- draft
-	["Route: no zone called \"%s\". Type its name as the map shows it, or leave it out for the zone you are in."] = "Route：没有叫 \"%s\" 的区域。请按地图上显示的名字输入，或省略它以使用你所在的区域。", -- draft
-	["Route: those coordinates are not a place Route can go to."] = "Route：这个坐标不是 Route 能去的地方。", -- draft
-	["Route: type /way 45.2 63.8 for a place on your zone's map, or /way Elwynn Forest 45.2 63.8."] = "Route：输入 /way 45.2 63.8 前往你所在区域地图上的位置，或 /way Elwynn Forest 45.2 63.8。", -- draft
-	["Route: type /way 45.2 63.8 to be shown the way there."] = "Route：输入 /way 45.2 63.8 即可显示前往该处的路线。", -- draft
-	["Route: coordinates in chat become a link. Click one for the way there."] = "Route：聊天中的坐标会变成链接，点击即可显示前往该处的路线。", -- draft
-	["Map: every entrance of a dungeon shows, such as Uldaman's side entrance."] = "地图：地下城的每个入口都会显示，比如奥达曼的侧门。", -- draft
-	["Clickable Coordinates In Chat"] = "聊天坐标可点击", -- draft
-	["Map: Kalimdor, the Eastern Kingdoms and Zephras Isle painted anew from the game's own world, sharp at every zoom."] = "地图：卡利姆多、东部王国和泽弗拉斯岛依照游戏本身的世界重新绘制，任何缩放下都清晰。", -- draft
-	["Map: Painted map on the map's layers page brings back the game's map art."] = "地图：地图图层页上的“手绘地图”可切换回游戏自带的地图美术。", -- draft
-	["Painted map"] = "手绘地图", -- draft
-	["Cave entrance"] = "洞穴入口", -- draft
-	["Map: water in its true colours, waves rolling in, cave entrances marked."] = "地图：水呈现真实的颜色，海浪涌向岸边，标出洞穴入口。", -- draft
-	["Animated Waves"] = "动态海浪", -- draft
-	["On the painted map, close in, the waves along the coasts roll in toward the shore. Off: they stay still."] = "在绘制地图上放大时，海岸边的波浪会涌向岸边。关闭：波浪保持静止。", -- draft
-	["Map: fewer marks when zoomed out, no marks piled on each other, a town's services gathered into one."] = "地图：缩小时标记更少，标记不再堆叠，城镇的服务合并为一个。", -- draft
-	["Map: zone names in small capitals with a soft glow, their levels small underneath."] = "地图：区域名称更小巧，带柔和光晕，等级以小字显示在下方。", -- draft
-	["Town services"] = "城镇服务", -- draft
-	["Boats and zeppelins (estimated)"] = "船只和飞艇（估算）", -- draft
-	["Share Boat Times"] = "共享船只时间", -- draft
-	["The boat and zeppelin times you learn by riding go to your party and guild, and theirs come to you, so the map can show boats you haven't ridden yet."] = "你乘坐时得知的船只和飞艇时间会发给你的队伍和公会，他们的也会发给你，这样地图也能显示你还没乘坐过的船。", -- draft
-	["Boat Times From Every MelloUI Player"] = "来自所有 MelloUI 玩家的船只时间", -- draft
-	["MelloUI joins a chat channel named MelloUI in the background to swap boat and zeppelin times with every MelloUI player. It shows in your channel list. Off: MelloUI leaves it."] = "MelloUI 会在后台加入名为 MelloUI 的聊天频道，与所有 MelloUI 玩家交换船只和飞艇时间。它会显示在你的频道列表中。关闭：MelloUI 会离开该频道。", -- draft
-	["%s (estimate)"] = "%s（估算）", -- draft
-	["Arrives in %s in about %s"] = "抵达%s，约 %s 后", -- draft
-	["In the dock, leaves in about %s"] = "在码头，约 %s 后出发", -- draft
-	["Next one in about %s"] = "下一班约 %s 后", -- draft
-	["leaves %s"] = "%s 后出发", -- draft
-	["in %s"] = "%s 后", -- draft
-	["Estimated from your ride %s ago."] = "根据你 %s前的乘坐估算。", -- draft
-	["Estimated from the zeppelin master's call %s ago."] = "根据飞艇管理员 %s前的广播估算。", -- draft
-	["Estimated from %s's time, %s ago."] = "根据 %s 的时间估算，%s前。", -- draft
-	["It may be off by up to %s."] = "可能偏差最多 %s。", -- draft
-	["a moment"] = "片刻", -- draft
-	["%d min"] = "%d 分钟", -- draft
-	["%d h"] = "%d 小时", -- draft
-	["Map: boats and zeppelins shown where they should be now, learned from your rides and other MelloUI players, with times at the docks."] = "地图：船只和飞艇显示在它们此刻应在的位置，依据你的乘坐和其他 MelloUI 玩家的数据，码头显示时间。", -- draft
-	["Map: boat and zeppelin times get more accurate the more people ride, and a measured loop is kept for good."] = "地图：乘坐的人越多，船只和飞艇的时间就越准确，测得的航线周期会一直保留。", -- draft
-	["Map: a boat's tooltip says how far off its time may be. A less sure time no longer replaces a better one."] = "地图：船只的提示会显示其时间可能偏差多少。不太可靠的时间不再取代更好的时间。", -- draft
-	["Bags: the currencies you tick Show on Backpack show at the bottom left of the bag window, with their counts."] = "背包：勾选“在背包中显示”的货币会显示在背包窗口左下角，并带有数量。", -- draft
-	["Bags: point at a currency for its tooltip. Windows > Look > Currencies turns them off."] = "背包：指向货币可查看其提示。窗口 > 外观 > 货币可将其关闭。", -- draft
-	["Map: boat lines are short starts out of each dock. Point at a dock for its whole routes."] = "地图：船只航线只显示从各码头出发的一小段。指向码头可看到完整航线。", -- draft
-	["Coordinates in chat, such as 45.2 63.8 or 45, 63, become a link: a click shows the way there. You can also type /way 45.2 63.8."] = "聊天中的坐标（如 45.2 63.8 或 45, 63）会变成链接：点击即可显示前往该处的路线。也可以输入 /way 45.2 63.8。", -- draft
-	["Chat: in the Minimal view, click the language's name on the line you type in to switch the language you speak."] = "聊天：在极简视图中，点击输入行上的语言名称即可切换你说的语言。", -- draft
-	["Buffs & Debuffs: hovering a target's buff or debuff shows that aura's own tooltip again, not another one's."] = "增益和减益效果：将鼠标悬停在目标的增益或减益上时，会重新显示它自己的鼠标提示，而不是别的效果的。", -- draft
-	["Controller: MelloUI's copy window no longer takes the keyboard from the game's chat line. Click its text to select it."] = "手柄：MelloUI 的复制窗口不再从游戏的聊天输入行抢走键盘。点击其中的文本即可选中。", -- draft
-	["Map: on a battleground's map, hover a group member's dot to see their name."] = "地图：在战场地图上，将鼠标悬停在队伍成员的圆点上即可看到其名字。", -- draft
-	["Quest Tracker: its scroll bar works with the mouse now. Drag it or click it to scroll the list."] = "任务追踪：滚动条现在可以用鼠标操作了。拖动或点击它即可滚动列表。", -- draft
-	["Chat: the Minimal chat view has a scroll bar while a tab holds more lines than fit."] = "聊天：当标签页中的行数超出可显示范围时，简洁聊天视图会显示滚动条。", -- draft
-	["Discard: hold Shift at a vendor to sell the cheapest stack of everything, also what the auction pays more for."] = "丢弃：在商人处按住 Shift，可出售所有物品中最便宜的一组，包括拍卖行出价更高的物品。", -- draft
-	["Nameplates: Class Coloured Player Names. Players' names in their class colour, a switch each for enemy and friendly players."] = "姓名板：职业颜色玩家名字。玩家的名字以职业颜色显示，敌方玩家和友方玩家各有一个开关。", -- draft
-	["Nameplates: a targeted enemy player's name no longer shows twice over itself (first name over full name)."] = "姓名板：选中的敌方玩家的名字不再重叠显示两次（名字叠在全名上）。", -- draft
-	["Nameplates: a name hidden in the Nameplate Designer stays hidden on players shown by a short name too."] = "姓名板：在姓名板设计器中隐藏的名字，对以短名显示的玩家同样保持隐藏。", -- draft
+	["Map: the open sea is drawn by its depths, lighter round the coasts and darker far out. The box round each continent is gone."] = "地图：远海按深度绘制，近岸较浅，远处较深。每块大陆周围的方框不见了。", -- draft
+	["Map: zoomed all the way out, a few clouds drift over the map and lie along its edges. They leave as you zoom in."] = "地图：缩到最小时，会有几朵云飘过地图，并停在地图边缘。放大后云会消失。", -- draft
+	["Fixed: a game window with a saved place no longer lands on top of a second open one, like the Character window over the trade window or the dressing room."] = "修复：保存了位置的游戏窗口不再盖在第二个打开的窗口上，例如角色窗口盖住交易窗口或试衣间。", -- draft
+	["Restock: with the Legacy talent Reagent Economy your class reagents are no longer counted or asked for."] = "Restock：拥有传承天赋 Reagent Economy 时，不再统计或提醒你的职业施法材料。", -- draft
+	["Professions: a recipe that needs no reagents, like a poison with Reagent Economy, gets a count and a second Create button."] = "专业：不需要材料的配方（例如拥有 Reagent Economy 时的毒药）会多出一个数量和第二个制作按钮。", -- draft
+	["Quest Tracker: Quest Kind shows (Dungeon), (Elite), (Raid) or (PvP) after a quest's name."] = "任务追踪：任务类型会在任务名称后显示（地下城）、（精英）、（团队）或（PvP）。", -- draft
+	["Fixed (Oldschool): a nameplate's level badge moves and resizes as the Nameplate Designer places it."] = "修复（Oldschool）：姓名板的等级徽章会按姓名板设计器中的位置移动和缩放。", -- draft
+	["Nameplates: Cast Timer shows the seconds left on a cast at the end of the nameplate's cast bar (off at first, on the Cast bar tab)."] = "姓名板：“施法计时”在姓名板施法条的末端显示施法剩余秒数（默认关闭，在“施法条”标签页）。", -- draft
+	["Controller: a Lua error from any addon no longer ends in blocked buttons. In the controller UI MelloUI keeps errors out of the game's error window and lists them in /mellobug."] = "手柄：任何插件的 Lua 错误都不会再导致手柄按键被阻止。手柄界面开启时，MelloUI 会把错误挡在游戏的错误窗口之外，并在 /mellobug 中列出。", -- draft
+	["Map: the quest log shows a quest's kind after its name, as the game's own log does: (Dungeon), (Elite), (Raid) or (PvP)."] = "地图：任务日志在任务名称后显示任务类型，与游戏自带日志一致：（地下城）、（精英）、（团队）或（PvP）。", -- draft
+	["Map: Fog Of War works on the painted map. Unexplored places lie under dark, drifting fog that blows away when you discover them."] = "地图：战争迷雾可在手绘地图上使用。未探索的地点被飘动的黑暗迷雾覆盖，发现后迷雾会被吹散。", -- draft
+	["Map: the areas inside a zone are named again, dimmer where you haven't been, and never on top of a mark."] = "地图：区域内的子区域重新显示名称，未到过的地方颜色较淡，并且不会盖在标记上。", -- draft
+	["Action Bars: an experience or reputation bar fitted to the action bars ends where the buttons end, frame included."] = "动作条：与动作条对齐的经验条或声望条，连同边框一起，与按钮的两端齐平。", -- draft
+	["Mello's layout: a new arrangement (unit frames top left, buffs and debuffs above the bars, bars 3 and 4 beside the main bars) that fits more screens. Yours stays until you fit it again."] = "Mello 的布局：全新排列（单位框体在左上角，增益和减益在动作条上方，动作条 3 和 4 在主动作条两侧），适配更多屏幕。在你重新适配之前，你现在的布局保持不变。", -- draft
+	["Fixed: an error at quest progress lines in some languages."] = "修复：某些语言下任务进度提示会出现的一个错误。", -- draft
+	["Reminders: Buffs By Name. Type a buff, or an item that gives one such as a scroll, an elixir or food, and Your Buffs tells you when it is missing."] = "提醒：按名称添加增益。输入一个增益，或能提供增益的物品，例如卷轴、药剂或食物，缺少时“你的增益效果”会提醒你。", -- draft
+	["Every rank of it counts, an item is reminded while you carry one, and a click uses it."] = "任何等级都算，物品只在你带着时提醒，点击即可使用。", -- draft
+	["Weapon oils, stones and poisons can be typed there too, each with the hand it goes on: main hand, off hand or both."] = "武器的油、磨刀石和毒药也可以在那里输入，并各自选择用在主手、副手或双手。", -- draft
+	["Your Buffs no longer asks for a buff that cannot go on with one you have: one intellect, stamina, spirit, strength or agility buff stays on at a time."] = "“你的增益效果”不再提醒无法与现有增益共存的增益：智力、耐力、精神、力量或敏捷的增益同一时间只保留一个。", -- draft
+	["Fixed: an error when your target cast a spell with Oldschool's Frame Set on."] = "修复：开启 Oldschool 的框架套装时，目标施法会出现一个错误。", -- draft
+	["Reminders: every reminder by your portrait now sits under Quality of Life > Reminders: buffs, weapon, Well Fed, bags, talents and tracking."] = "提醒：头像旁的所有提醒现在都在便捷功能 > 提醒中：增益、武器、进食充分、背包、天赋和追踪。", -- draft
+	["Reminders: Track By Name adds any tracking by its name or spell ID."] = "提醒：按名称追踪可用名称或法术ID添加任何追踪。", -- draft
+	["Reminders: Gear Enchants (off at first) tells you when an item you wear misses the enchant you set for its slot."] = "提醒：装备附魔（默认关闭）会在你穿戴的物品缺少你为该部位设定的附魔时提示。", -- draft
+	["Weapon Buffs: a shaman's weapon imbues too, as well as sharpening stones, weightstones, oils and poisons."] = "武器增益：除磨刀石、平衡石、油和毒药外，也提醒萨满的武器强化。", -- draft
+	["Fixed: Find Treasure was missing from Which Tracking."] = "修复：选择追踪中缺少寻找财宝。", -- draft
 	["Report a problem"] = "报告问题", -- draft
 	["Voice pack"] = "语音包", -- draft
 	["open or close this window"] = "打开或关闭此窗口", -- draft
@@ -2626,6 +2562,8 @@ Lang:Add("zhCN", {
 	["the Voice Over window back to its place"] = "把Voice Over窗口放回原处", -- draft
 	["the route, its road data and your flight points"] = "路线、道路数据和你的飞行点", -- draft
 	["stop the route"] = "停止路线", -- draft
+	["the way to that point of your zone's map"] = "前往你所在区域地图上该点的路线", -- draft
+	["the same in another zone (with TomTom: /route)"] = "其他区域同理（装有 TomTom 时用 /route）", -- draft
 	["the list of the nearest services"] = "最近服务的列表", -- draft
 	["route to the nearest one, e.g. /services repair"] = "前往最近的一处，例如/services repair", -- draft
 	["your Restock List: what to keep in your bags"] = "你的补货列表：背包里要常备什么", -- draft
@@ -3032,6 +2970,12 @@ Lang:Add("zhCN", {
 	["Click-casting on MelloUI's frames"] = "在 MelloUI 框体上点击施法", -- draft
 	["its click-casting"] = "它的点击施法", -- draft
 	["its bags"] = "它的背包", -- draft
+	["Spoken speaks first: MelloUI's Voice Over stays quiet for quests and NPC greetings while Spoken's quests are on, and for books while its readables are on."] = "Spoken 优先发声：Spoken 任务模块开启时，任务和 NPC 问候不再由 MelloUI 配音朗读；其读物模块开启时，书籍也一样。", -- draft
+	["Read on the quest log plays Spoken's recording of the quest where it has one. The Quest Tracker's right-click menu and Dungeon Info's dungeon and boss pages play its stories too."] = "任务日志里的“朗读”在 Spoken 有录音时播放它的录音。任务追踪的右键菜单和地下城信息的地下城、首领页面也能播放它的故事。", -- draft
+	["Spoken offers MelloUI as its narrator style once (also in its settings): picked, its lines show in MelloUI's Voice Over widget."] = "Spoken 会提供一次 MelloUI 作为旁白样式（也可在其设置中选择）：选中后，它的台词显示在 MelloUI 的配音小组件里。", -- draft
+	["Its voices first; its stories from the quest log, tracker and Dungeon Info"] = "声音以它为先；故事可从任务日志、追踪和地下城信息播放", -- draft
+	["its API"] = "它的接口", -- draft
+	["its stories"] = "它的故事", -- draft
 	["Its fonts, bar textures, backgrounds and borders in MelloUI's lists, and those of any pack that shares them."] = "它的字体、条材质、背景和边框出现在 MelloUI 的列表中，任何共享它们的资源包也一样。", -- draft
 	["Its sounds in Custom Sounds' Your Sounds lists, your own files too (the MelloUI_MySounds guide)."] = "它的音效出现在自定义音效的“我的音效”列表中，也包括你自己的文件（MelloUI_MySounds 指南）。", -- draft
 	["Its fonts, textures and sounds in MelloUI's lists"] = "它的字体、材质和音效出现在 MelloUI 的列表中", -- draft
@@ -3127,11 +3071,72 @@ Lang:Add("zhCN", {
 	["Both"] = "两者", -- draft
 	["Show its own arrow too"] = "同时显示它自己的箭头", -- draft
 	["Its arrow stays on screen beside MelloUI's World Marker while Route follows it. Off: only the World Marker points the way."] = "Route 跟随它时，它的箭头会和 MelloUI 的世界标记一起留在屏幕上。关闭：只有世界标记指路。", -- draft
+	-- Modules/Tweaks.lua
+	["Makes this recipe as many times as the number beside it says. The game offers no Create All for a recipe that needs no reagents."] = "按旁边的数字制作这个配方相应的次数。游戏不为无需材料的配方提供全部制作。", -- draft
+	["How Many"] = "数量", -- draft
+	["From %d to %d. The mouse wheel changes it."] = "从 %d 到 %d。鼠标滚轮可以更改。", -- draft
 	-- Modules/Widgets.lua
+	["Main hand"] = "主手", -- draft
+	["%s: %s is missing"] = "%s：缺少%s", -- draft
 	["%s and %d more"] = "%s等%d项", -- draft
+	["Add by name"] = "按名称添加", -- draft
+	["a tracking spell you know"] = "你已学会的追踪法术", -- draft
+	["Spell name or ID"] = "法术名称或ID", -- draft
+	["+ Add"] = "+ 添加", -- draft
+	["by its name"] = "按名称", -- draft
+	["not a tracking you know. For a buff, use Buffs By Name."] = "不是你已学会的追踪。要添加增益，请用“按名称添加增益”。", -- draft
+	["a buff, or an item you carry that gives one"] = "一个增益，或你携带的能提供增益的物品", -- draft
+	["Buff, item or spell ID"] = "增益、物品或法术ID", -- draft
+	["the buff %s, any rank, while you carry one"] = "增益“%s”，任何等级，仅在你带着时", -- draft
+	["the buff %s, any rank"] = "增益“%s”，任何等级", -- draft
+	["the buff %s, any rank, while you carry one and no other %s buff is on"] = "增益“%s”，任何等级，仅在你带着且没有其他%s增益时", -- draft
+	["the buff %s, any rank, while no other %s buff is on"] = "增益“%s”，任何等级，仅在没有其他%s增益时", -- draft
+	["no item of this name in your bags: watched as a buff's name"] = "背包里没有这个名称的物品：按增益名称监视", -- draft
+	["on your weapon, while you carry one (Weapon Buffs)"] = "在你的武器上，仅在你带着时（武器增益）", -- draft
+	["Both hands"] = "双手", -- draft
+	["That one is in the list already."] = "这个已在列表中。", -- draft
+	["The list is full: %d at most."] = "列表已满：最多 %d 个。", -- draft
+	["That item puts no buff on you."] = "这个物品不会给你增益。", -- draft
+	["No spell has that ID."] = "没有这个ID的法术。", -- draft
+	["Enchants"] = "附魔", -- draft
+	["%s: no enchant"] = "%s：没有附魔", -- draft
+	["%s: %s missing"] = "%s：缺少%s", -- draft
+	["%d items miss their enchant"] = "%d件物品缺少附魔", -- draft
+	["Put the enchant back on, or ask an enchanter."] = "重新附魔，或请附魔师帮忙。", -- draft
+	["Not checked"] = "不检查", -- draft
+	["Any enchant"] = "任意附魔", -- draft
+	["Now: %s"] = "当前：%s", -- draft
+	["Now: no enchant"] = "当前：没有附魔", -- draft
+	["Nothing worn there"] = "该部位没有装备", -- draft
+	["The one on it now"] = "当前的附魔", -- draft
+	["an enchant"] = "一个附魔", -- draft
 	-- Modules/MeterBar.lua
 	["Current DPS"] = "当前每秒伤害", -- draft
 	["Current HPS"] = "当前每秒治疗", -- draft
+	-- Modules/MeterHistory.lua
+	["Taken"] = "承受", -- draft
+	["Deaths"] = "死亡", -- draft
+	["Absorbs"] = "吸收", -- draft
+	["Interrupts"] = "打断", -- draft
+	["Dispels"] = "驱散", -- draft
+	["Avoidable"] = "可避免", -- draft
+	["Avoidable Damage Taken"] = "可避免的承受伤害", -- draft
+	["Enemy Damage Taken"] = "敌人承受的伤害", -- draft
+	["«  Everyone"] = "«  所有人", -- draft
+	["Back to everyone"] = "返回所有人", -- draft
+	["Click: their spells"] = "点击：其法术", -- draft
+	["Click: what hit them"] = "点击：受到的攻击", -- draft
+	["%s  ·  %s  ·  #%d of %d"] = "%s  ·  %s  ·  #%d / %d", -- draft
+	["died at %s"] = "于 %s 死亡", -- draft
+	["died %d times"] = "死亡 %d 次", -- draft
+	["Killed by %s"] = "被 %s 击杀", -- draft
+	["What hit %s"] = "%s 受到的攻击", -- draft
+	["%s over"] = "溢出 %s", -- draft
+	["No one died in this fight."] = "这场战斗中没有人死亡。", -- draft
+	["Nothing of this kind in this fight."] = "这场战斗中没有此类数据。", -- draft
+	["No spells of this kind."] = "没有此类法术。", -- draft
+	["Not recorded for this fight: the fights from now on keep it."] = "此战斗未记录：今后的战斗会保存。", -- draft
+	["Everyone's spells are kept for the newest %d fights."] = "所有人的法术仅保留最近 %d 场战斗。", -- draft
 	-- Modules/DemonGrimoires.lua
 	["Demon Grimoires: nothing noted yet. Summon each demon once."] = "恶魔魔典：还没有记录。请把每个恶魔各召唤一次。", -- draft
 	["Known"] = "已会", -- draft
@@ -3144,17 +3149,71 @@ Lang:Add("zhCN", {
 	["Every sound Custom Sounds plays, yours to change: MelloUI's sound, the game's own, none, or any sound from SharedMedia, your own files included. A pick plays in every skin. Add your own files with the guide:"] = "自定义音效播放的每个音效都可以更改：MelloUI 的音效、游戏原声、无，或 SharedMedia 中的任何音效，包括你自己的文件。所选音效在所有外观风格中都会播放。按照指南添加你自己的文件：", -- draft
 	-- Modules/BagWindow.lua
 	["The bag window's options: its kinds and its layout (Windows > Bags)."] = "背包窗口的选项：它的类别和布局（窗口 > 背包）。", -- draft
+	["Deposit"] = "存入", -- draft
+	["Take Out"] = "取出", -- draft
+	["Deposit Items"] = "存入物品", -- draft
+	["Take Out Items"] = "取出物品", -- draft
+	["Deposit moves these kinds"] = "存入会移动这些种类", -- draft
+	["Take Out moves these kinds"] = "取出会移动这些种类", -- draft
+	["Moves every stack of the ticked kinds from your bags into this bank."] = "把已勾选种类的每一组物品从背包移入此银行。", -- draft
+	["Moves every stack of the ticked kinds from this bank into your bags."] = "把已勾选种类的每一组物品从此银行移入背包。", -- draft
+	["Right-click: pick the kinds."] = "右键点击：选择种类。", -- draft
+	["Other Kinds"] = "其他种类", -- draft
+	["Other Trade Goods"] = "其他商品", -- draft
+	["No kind is ticked. Click the arrow next to the button to pick the kinds."] = "没有勾选任何种类。点击按钮旁的箭头来选择种类。", -- draft
+	["Click to pick the kinds."] = "点击选择种类。", -- draft
+	["Nothing of the ticked kinds to move."] = "没有可移动的已勾选种类物品。", -- draft
+	["Deposited %d stacks."] = "已存入 %d 组。", -- draft
+	["Took out %d stacks."] = "已取出 %d 组。", -- draft
+	["%d stacks stayed: no room."] = "%d 组留下：没有空间。", -- draft
 	-- Modules/QuestTracker.lua
+	["Stop Voice-Over"] = "停止配音", -- draft
+	["Play Voice-Over"] = "播放配音", -- draft
 	["Back a step"] = "后退一步", -- draft
+	-- MelloUI_Map/MapLayers.lua
+	["Cave entrance"] = "洞穴入口", -- draft
+	-- MelloUI_Map/MapBoats.lua
+	["%s (estimate)"] = "%s（估算）", -- draft
+	["Arrives in %s in about %s"] = "抵达%s，约 %s 后", -- draft
+	["In the dock, leaves in about %s"] = "在码头，约 %s 后出发", -- draft
+	["Next one in about %s"] = "下一班约 %s 后", -- draft
+	["leaves %s"] = "%s 后出发", -- draft
+	["in %s"] = "%s 后", -- draft
+	["Estimated from your ride %s ago."] = "根据你 %s前的乘坐估算。", -- draft
+	["Estimated from the zeppelin master's call %s ago."] = "根据飞艇管理员 %s前的广播估算。", -- draft
+	["Estimated from %s's time, %s ago."] = "根据 %s 的时间估算，%s前。", -- draft
+	["It may be off by up to %s."] = "可能偏差最多 %s。", -- draft
+	["a moment"] = "片刻", -- draft
+	["%d min"] = "%d 分钟", -- draft
+	["%d h"] = "%d 小时", -- draft
+	-- MelloUI_Map/MapTownMarks.lua
+	["Town services"] = "城镇服务", -- draft
 	-- MelloUI_Map/MapQuestLog.lua
 	["All quests"] = "所有任务", -- draft
+	["Level %d"] = "等级 %d", -- draft
+	["Play Spoken's recording of this quest. Again: stop."] = "播放 Spoken 对这个任务的录音。再点一次：停止。", -- draft
 	["This quest has no place on the map."] = "此任务在地图上没有位置。", -- draft
 	["All quests of this zone in the Quest Tracker: click to show them all there, or to take them all off"] = "将此区域的所有任务显示在任务追踪器中：点击可全部显示，或全部移除", -- draft
 	["All your quests in the Quest Tracker: click to show them all there, or to take them all off"] = "将你的所有任务显示在任务追踪器中：点击可全部显示，或全部移除", -- draft
+	-- MelloUI_QuestList/QuestListObjectives.lua
+	["Hold Shift for details."] = "按住 Shift 查看详情。", -- draft
+	["Inside %s"] = "位于 %s", -- draft
+	["Turn in to %s, %s"] = "交给 %s，%s", -- draft
+	["Turn in to %s"] = "交给 %s", -- draft
+	["Part %d of %d of its chain"] = "系列任务第 %d/%d 步", -- draft
+	["Next: %s"] = "下一个：%s", -- draft
+	-- MelloUI_Route/Route.lua
+	["Route: no zone called \"%s\". Type its name as the map shows it, or leave it out for the zone you are in."] = "Route：没有叫 \"%s\" 的区域。请按地图上显示的名字输入，或省略它以使用你所在的区域。", -- draft
+	["Route: those coordinates are not a place Route can go to."] = "Route：这个坐标不是 Route 能去的地方。", -- draft
+	["Route: type /way 45.2 63.8 for a place on your zone's map, or /way Elwynn Forest 45.2 63.8."] = "Route：输入 /way 45.2 63.8 前往你所在区域地图上的位置，或 /way Elwynn Forest 45.2 63.8。", -- draft
 	-- MelloUI_Route/Guides.lua
 	["%s - step %s"] = "%s - 第 %s 步", -- draft
 	-- MelloUI_Chat/ChatView.lua
 	["Click for the game's chat menu: the languages you speak, emotes and macros."] = "点击打开游戏的聊天菜单：你会说的语言、表情和宏。", -- draft
+	-- MelloUI_DungeonInfo/DungeonInfoPanel.lua
+	["Story"] = "故事", -- draft
+	["Spoken tells this dungeon's story. Again: stop."] = "Spoken 讲述这个地下城的故事。再点一次：停止。", -- draft
+	["Spoken tells this boss's story. Again: stop."] = "Spoken 讲述这个首领的故事。再点一次：停止。", -- draft
 	-- MelloUI_GroupFrames/GroupSpellGroupsPage.lua
 	["X / Y"] = "X / Y", -- draft
 	["Which"] = "哪些", -- draft
@@ -3170,7 +3229,6 @@ Lang:Add("zhCN", {
 	["Its type's colour"] = "其类型的颜色", -- draft
 	["My colour"] = "我的颜色", -- draft
 	-- MelloUI_PersonalDisplay/PersonalDisplay.lua
-	["Spell name or ID"] = "法术名称或ID", -- draft
 	["The Personal Display is off: switch it on to see it here."] = "个人显示已关闭：开启后即可在此查看。", -- draft
 	-- Kept: English still in the addon's code that the collector does not list (data drawn at run time, a chat line)
 	-- kept: Core/Config.lua
@@ -3188,6 +3246,8 @@ Lang:Add("zhCN", {
 	["Back to the game's place"] = "恢复到游戏的位置", -- draft
 	["The game's scores, timers and objectives at the top of the screen (battlegrounds, world events)."] = "屏幕顶部游戏的比分、计时和目标（战场、世界事件）。", -- draft
 	["Totem & minion timers"] = "图腾与仆从计时", -- draft
+	-- kept: Modules/CastBars.lua
+	["Target Cast Bar"] = "目标施法条", -- draft
 	-- kept: Modules/Sparkles.lua
 	["Mine"] = "我的", -- draft
 	-- kept: Modules/CustomSounds.lua
@@ -3198,6 +3258,9 @@ Lang:Add("zhCN", {
 	["Forward a step"] = "前进一步", -- draft
 	["Skip this step"] = "跳过此步骤", -- draft
 	["No earlier step to show here."] = "这里没有可显示的上一步。", -- draft
+	-- kept: MelloUI_Map/Map.lua
+	["Boats and zeppelins (estimated)"] = "船只和飞艇（估算）", -- draft
+	["Painted map"] = "手绘地图", -- draft
 	-- kept: MelloUI_Oldschool/Modules/KitPainted.lua
 	["Ornate"] = "华丽", -- draft
 	["Nameplate Border"] = "姓名板边框", -- draft
@@ -3216,6 +3279,8 @@ Lang:Add("zhCN", {
 	["Shows the next step here, back up to RestedXP's own step."] = "在这里显示下一步，直到回到 RestedXP 自己的步骤。", -- draft
 	-- kept: MelloUI_Chat/ChatView.lua
 	["The game's combat log filter: what the Combat Log tab shows."] = "游戏的战斗记录过滤器：战斗记录标签页显示的内容。", -- draft
+	-- kept: MelloUI_VoiceOver/VoiceOver.lua
+	["Spoken's lines in MelloUI's Voice Over widget: the speaker's face, name and words, a ring as the line plays, and its buttons. Move it with Edit Layout."] = "Spoken 的台词显示在 MelloUI 的配音小组件里：说话者的脸、名字和台词，播放时转动的圆环，以及它的按钮。可在“编辑布局”中移动。", -- draft
 })
 
 -- No longer in the addon (kept for a line that comes back; never loaded):
@@ -3319,6 +3384,7 @@ Lang:Add("zhCN", {
 -- stale: ["Action Bar 1 without the game's bar art (its frame, dividers and the art of empty slots), like the other bars: MelloUI ticks Edit Mode's own Hide Bar Art for it. Only on your own Edit Mode layouts: a preset such as Modern can't be changed. Shows after a /reload. Off: the art back on the layouts MelloUI changed (or set it yourself in Edit Mode)."] = "让动作条1像其他动作条一样不带游戏的动作条美术（框、分隔线和空栏位美术）：MelloUI为它勾选编辑模式自己的“隐藏动作条美术”。仅限你自己的编辑模式布局：“现代”这样的预设布局无法更改。/reload后显示。关闭：MelloUI改过的布局恢复美术（或在编辑模式中自己设置）。", -- draft
 -- stale: ["Action Bar 1. Its keys work while it is faded. Always: never faded. In Combat: faded out of combat, back in a fight. On Mouseover: faded all the time, shown while you point at it."] = "动作条1。淡出时它的按键照常可用。总是：从不淡出。战斗中：脱离战斗时淡出，战斗时回来。鼠标悬停：一直淡出，指向时显示。", -- draft
 -- stale: ["Action Bars: class flyouts such as the hunter's Aspects, the warrior's stances and the druid's forms open on MelloUI's action bars, and their spells cast."] = "动作条：职业弹出菜单（如猎人的守护、战士的姿态和德鲁伊的形态）可在MelloUI的动作条上打开，其法术可以施放。", -- draft
+-- stale: ["Action Bars: items in the game's bags can be used again after opening the bags with MelloUI's bag bar."] = "动作条：用 MelloUI 的背包栏打开背包后，游戏背包里的物品又可以正常使用了。", -- draft
 -- stale: ["Action Bars: the game's hidden stance, pet and possess bars no longer take clicks where they stood once MelloUI's bars are moved (thanks, Baine)."] = "动作条：移动MelloUI的动作条后，游戏隐藏的姿态条、宠物条和控制条不再在原位置拦截点击（感谢Baine）。", -- draft
 -- stale: ["Action bars and minimap: backdrops and MelloUI's square minimap for everyone, no painted skin needed; the round painted map is Oldschool's."] = "动作条和小地图：所有人都能用底板和MelloUI的方形小地图，无需手绘皮肤；圆形手绘地图属于Oldschool。", -- draft
 -- stale: ["Action bars, stance and pet bars, micro menu, bag bar, experience and reputation bars in the kit."] = "动作条、姿态条和宠物条、微型菜单、背包栏、经验条和声望条使用套件外观。", -- draft
@@ -3370,7 +3436,9 @@ Lang:Add("zhCN", {
 -- stale: ["Bags, Fight History and the Restock list: drag the title bar to move them and the grip in a corner to size them (the bags: the columns), like the map."] = "背包、战斗历史和补货列表：拖动标题栏即可移动，拖动角落的手柄即可调整大小（背包：列数），与地图相同。", -- draft
 -- stale: ["Bags: items in MelloUI's bag window no longer get blocked with \"MelloUI took an action reserved for the Blizzard UI\": its item buttons are never made during a fight."] = "背包：MelloUI 背包窗口中的物品不再被“MelloUI took an action reserved for the Blizzard UI”阻止：其物品按钮绝不会在战斗中创建。", -- draft
 -- stale: ["Bags: items in a special bag (a mining bag, an herb bag, an ammo pouch, a quiver ...) wear that bag's colour, and the window's foot lists those bags with how full they are."] = "背包：特殊背包（矿石袋、草药包、弹药袋、箭袋……）中的物品带有该背包的颜色，窗口底部列出这些背包及其装满程度。", -- draft
+-- stale: ["Bags: point at a currency for its tooltip. Windows > Look > Currencies turns them off."] = "背包：指向货币可查看其提示。窗口 > 外观 > 货币可将其关闭。", -- draft
 -- stale: ["Bags: the Bags by Kind switch is now called MelloUI Bag Window, which is what it turns on and off."] = "背包：“按类别的背包”开关现在叫“MelloUI 背包窗口”，这正是它开启和关闭的内容。", -- draft
+-- stale: ["Bags: the currencies you tick Show on Backpack show at the bottom left of the bag window, with their counts."] = "背包：勾选“在背包中显示”的货币会显示在背包窗口左下角，并带有数量。", -- draft
 -- stale: ["Bags: the new Reagent Bag With The Bags option shows the Reagent Bag's items in your bags' one view, its slots in lime and its free slots counted in an Empty slot of their own."] = "背包：新的“材料包与背包一起显示”选项在背包的统一视图中显示材料包的物品，其格子显示为青柠色，空格子单独计入一个“空”格子。", -- draft
 -- stale: ["Bags: with Baganator, Bagnon, ArkInventory or BetterBags installed, MelloUI's bag window steps aside, so B opens one bag window. The Addons page lists them, each with its switch."] = "背包：安装了 Baganator、Bagnon、ArkInventory 或 BetterBags 时，MelloUI 的背包窗口会让位，因此 B 只打开一个背包窗口。插件页面会列出它们，每个都有自己的开关。", -- draft
 -- stale: ["Bags: your own kinds can hold several rules: an item matching any one of them goes in the kind (one Profession Tool kind for mining picks and fishing poles)."] = "背包：自定义类别可以有多条规则，符合任意一条的物品都归入该类别（例如一个“专业工具”类别同时收纳矿工锄和鱼竿）。", -- draft
@@ -3383,8 +3451,11 @@ Lang:Add("zhCN", {
 -- stale: ["Buckles and plate for armour, a steel slide for weapons, jewellery ticks for rings, necks and trinkets; straps loosening when something is taken off."] = "护甲用扣带和板甲声，武器用钢铁滑动声，戒指、项链和饰品用首饰叮当声；取下东西时皮带松开的声音。", -- draft
 -- stale: ["Buff, debuff and crowd control icons on nameplates. While Buffs & Debuffs puts your debuffs on enemy nameplates, those icons are MelloUI's own and show their own time: this switch does not reach them."] = "姓名板上的增益、减益和控制图标。当“增益和减益效果”把你的减益放到敌方姓名板上时，那些图标是MelloUI自己的，显示自己的时间：这个开关管不到它们。", -- draft
 -- stale: ["Buffs & Debuffs: a page of its own. Buffs and debuffs stand apart, each with its own size and rows; pick an Anchor, and Free ones show in Edit Layout at once."] = "增益和减益效果：独立的一页。增益和减益分开显示，各有自己的大小和行；选择锚点，自由的会立即显示在“编辑布局”中。", -- draft
+-- stale: ["Buffs & Debuffs: fixed an error at login since 2.1.90 that left the nameplates' auras and the target's rows half set up."] = "增益和减益效果：修复了自 2.1.90 起登录时的一个错误，该错误会让姓名板上的光环和目标的光环行只设置了一半。", -- draft
+-- stale: ["Buffs & Debuffs: hovering a target's buff or debuff shows that aura's own tooltip again, not another one's."] = "增益和减益效果：将鼠标悬停在目标的增益或减益上时，会重新显示它自己的鼠标提示，而不是别的效果的。", -- draft
 -- stale: ["Buttons, checkboxes, tabs and scroll arrows: light clicks, a heavy one for Okay/Accept, a latch releasing for Cancel, Quit and abandoning a quest."] = "按钮、复选框、标签和滚动箭头：轻点击，确定/接受用重点击，取消、退出和放弃任务用松开插销的声音。", -- draft
 -- stale: ["Calendar, clock, help, channels"] = "日历、时钟、帮助、频道", -- draft
+-- stale: ["Can I Mog It?: its transmog marks now show on the items in MelloUI's bag window and bank."] = "Can I Mog It?：它的幻化标记现在会显示在 MelloUI 背包窗口和银行中的物品上。", -- draft
 -- stale: ["Cast Bar Border"] = "施法条边框", -- draft
 -- stale: ["Cast Marks (off until turned on): your latency hatched at the end of each cast, and a mark for each tick of a channel."] = "施法标记（开启前默认关闭）：每次施法末尾的延迟斜纹，以及引导法术每一跳的标记。", -- draft
 -- stale: ["Channel the recorded lines play on; its volume slider in the game's sound settings controls them."] = "录制台词播放所用的频道；游戏声音设置中该频道的音量滑块控制它们。", -- draft
@@ -3408,12 +3479,16 @@ Lang:Add("zhCN", {
 -- stale: ["Chat: a Copy Chat button shows at the chat's top right corner while your mouse is on it; it opens the tab's lines in a window to copy, each with its time."] = "聊天：鼠标停在聊天框上时，右上角会出现复制聊天按钮；它会把该标签的消息打开在可复制的窗口中，每行带有时间。", -- draft
 -- stale: ["Chat: a Copy button on the whisper windows puts the whole conversation in a window to copy, links and long messages included."] = "聊天：密语窗口上的“复制”按钮会把整段对话放进一个可复制的窗口，包括链接和长消息。", -- draft
 -- stale: ["Chat: channels other addons use in the background no longer show up as tabs in the Minimal view."] = "聊天：其他插件在后台使用的频道不再以页签形式出现在极简视图中。", -- draft
+-- stale: ["Chat: clicking the language's name on the line you type in opens the chat menu now."] = "聊天：点击输入行上的语言名称现在会打开聊天菜单。", -- draft
+-- stale: ["Chat: in the Minimal view, click the language's name on the line you type in to switch the language you speak."] = "聊天：在极简视图中，点击输入行上的语言名称即可切换你说的语言。", -- draft
 -- stale: ["Chat: more room for your messages: smaller text, a taller chat and whisper window, more space round the lines and bubbles."] = "聊天：消息空间更大：文字更小，聊天和悄悄话窗口更高，行和气泡周围空间更多。", -- draft
 -- stale: ["Chat: more room for your messages: smaller text, a taller chat and whisper window, more space round the lines and bubbles; your text size stays after a /reload."] = "聊天：为你的消息留出更多空间：更小的文字，更高的聊天和密语窗口，行与气泡周围更宽松；/reload 后文字大小保持不变。", -- draft
 -- stale: ["Chat: right-click a person in the whisper window to remove that conversation, or all of them; they are gone from the saved history too."] = "聊天：在密语窗口中右键点击一个人，可移除该对话或全部对话；它们也会从保存的记录中删除。", -- draft
 -- stale: ["Chat: the Combat Log tab has the game's two filters back as tabs over its lines, My actions and What happened to me?"] = "聊天：战斗记录标签页的行上方重新有了游戏的两个过滤器标签：我的动作、我发生了什么？", -- draft
 -- stale: ["Chat: the Minimal Chat View's channel list folds to its icons (the small handle on its edge, or Channel List As Icons on the Chat page), leaving more room for the messages."] = "聊天：极简聊天视图的频道列表可以折叠为仅图标（点击其边缘的小把手，或在聊天页面开启“频道列表仅显示图标”），为消息留出更多空间。", -- draft
 -- stale: ["Chat: the Minimal chat takes clicks again (its lines, links and the Copy Chat button); since 2.1.24 a hidden chat window could cover it."] = "聊天：极简聊天重新可以点击（聊天行、链接和“复制聊天”按钮）；自 2.1.24 起，隐藏的聊天窗口可能会挡住它。", -- draft
+-- stale: ["Chat: the Minimal chat view has a scroll bar while a tab holds more lines than fit."] = "聊天：当标签页中的行数超出可显示范围时，简洁聊天视图会显示滚动条。", -- draft
+-- stale: ["Chat: the Minimal view's scroll bar can be dragged now."] = "聊天：极简视图的滚动条现在可以拖动了。", -- draft
 -- stale: ["Chat: the short channel tags (G, P, R ...) wear the game's own chat colours, and with Short Channel Tags on the Minimal Chat View's headers show only the tag."] = "聊天：频道简写（G、P、R……）使用游戏自己的聊天颜色，开启“频道简写”后，极简聊天视图的标题行只显示简写。", -- draft
 -- stale: ["Chat: the whisper window lists every conversation the first time it opens after logging in, not only the first two."] = "聊天：登录后第一次打开密语窗口时会列出所有对话，而不再只显示前两个。", -- draft
 -- stale: ["Chat: the whisper window now keeps your Battle.net friends' conversations over a logout too, and answering still reaches them after you log in again."] = "聊天：密语窗口现在也会在登出后保留你与 Battle.net 好友的对话，再次登录后回复仍能发给他们。", -- draft
@@ -3451,7 +3526,10 @@ Lang:Add("zhCN", {
 -- stale: ["Configurator: the side list shows every page at once, with a dot for on, partly on or off. Home, Edit Layout, Profiles, Addons and Supporters are icon buttons above it."] = "设置窗口：侧边列表一次显示所有页面，并用圆点表示开启、部分开启或关闭。主页、编辑布局、配置、插件和支持者是列表上方的图标按钮。", -- draft
 -- stale: ["Controller: Background Opacity leaves the game's hidden chat windows alone under the Minimal Chat View."] = "手柄：使用简洁聊天视图时，背景不透明度不再改动游戏隐藏的聊天窗口。", -- draft
 -- stale: ["Controller: MelloUI's buttons on the game's loot, split and mail windows stay out of the controller's cursor."] = "手柄：MelloUI 在游戏拾取、拆分堆叠和邮件窗口中的按钮不再被手柄光标选中。", -- draft
+-- stale: ["Controller: MelloUI's copy window no longer takes the keyboard from the game's chat line. Click its text to select it."] = "手柄：MelloUI 的复制窗口不再从游戏的聊天输入行抢走键盘。点击其中的文本即可选中。", -- draft
+-- stale: ["Controller: a Lua error from any addon no longer ends in blocked controller buttons. MelloUI keeps errors out of the game's error window while the controller UI is on and lists them in /mellobug."] = "手柄：任何插件的 Lua 错误都不会再导致手柄按键被阻止。手柄界面开启时，MelloUI 会把错误挡在游戏的错误窗口之外，并在 /mellobug 中列出。", -- draft
 -- stale: ["Controller: links and names in MelloUI's chat no longer open the game's windows, which blocked the controller's buttons."] = "手柄：MelloUI 聊天中的链接和名字不再打开游戏自带的窗口，此前这会导致手柄按键被阻止。", -- draft
+-- stale: ["Controller: the /mellobug report is now short enough for one comment; /mellobug full still has everything."] = "手柄：/mellobug 的报告现在一条评论就能放下；/mellobug full 仍显示全部内容。", -- draft
 -- stale: ["Controller: the D-pad skips a window's close button and its tabs (B closes, LB / RB switch tabs), and a mouse click on the MelloUI button under the Game Menu closes the menu."] = "手柄：方向键会跳过窗口的关闭按钮和标签页（B 关闭，LB / RB 切换标签页），用鼠标点击游戏菜单下方的 MelloUI 按钮会关闭菜单。", -- draft
 -- stale: ["Controller: the game's yellow pointer no longer shows over MelloUI's windows, and the button prompts are centred and easier to read."] = "手柄：游戏的黄色指针不再显示在 MelloUI 窗口之上，按键提示已居中且更易辨认。", -- draft
 -- stale: ["Cooldown Timers: Numbers In Fights can hide the game's countdown in fights, and Sweep Darkness makes the sweep darker."] = "冷却计时：战斗中显示数字可在战斗中隐藏游戏的倒计时，扫过暗度可让扫过更暗。", -- draft
@@ -3481,9 +3559,13 @@ Lang:Add("zhCN", {
 -- stale: ["Dims the whole interface. Icons and text keep their colours."] = "调暗整个界面。图标和文字保持原色。", -- draft
 -- stale: ["Dims the whole interface: MelloUI's windows and frames, the game's own art and the painted reskin. Icons and text keep their colours."] = "调暗整个界面：MelloUI 的窗口和框体、游戏自己的美术和手绘皮肤。图标和文字保持原色。", -- draft
 -- stale: ["Discard: answering Discard now throws a white item away. Before, the game refused it every time and the chat said so. An item the game itself keeps is passed over."] = "丢弃：现在回答“丢弃”会丢掉白色物品。此前游戏每次都会拒绝，聊天中也会提示。游戏自己保留的物品会被跳过。", -- draft
+-- stale: ["Discard: hold Shift at a vendor to sell the cheapest stack of everything, also what the auction pays more for."] = "丢弃：在商人处按住 Shift，可出售所有物品中最便宜的一组，包括拍卖行出价更高的物品。", -- draft
 -- stale: ["Distance from the bottom edge of the screen."] = "距屏幕下边缘的距离。", -- draft
 -- stale: ["Distance from the right edge of the screen."] = "距屏幕右边缘的距离。", -- draft
 -- stale: ["Do not show tooltips for units while in combat."] = "战斗中不显示单位的鼠标提示。", -- draft
+-- stale: ["DoesItDiePlus: its Trigger Glow and range dimming work there as well. It has its own switch on the Addons page."] = "DoesItDiePlus：它的 Trigger Glow 和超出范围变暗在那里同样有效。插件页面上有它自己的开关。", -- draft
+-- stale: ["DoesItDiePlus: its cast prediction, DoT marks, shields and heal prediction now show on MelloUI's unit and group frames."] = "DoesItDiePlus：它的施法预测、持续伤害标记、护盾和治疗预测现在会显示在 MelloUI 的单位框体和团队框体上。", -- draft
+-- stale: ["DoesItDiePlus: its damage and healing numbers now show on MelloUI's action bars, the controller's too."] = "DoesItDiePlus：它的伤害和治疗数字现在会显示在 MelloUI 的动作条上，手柄的也一样。", -- draft
 -- stale: ["Down a column then the next column across, or across a row then the next row down."] = "先向下填满一列再到下一列，或先横向填满一行再到下一行。", -- draft
 -- stale: ["Draw the nearby part of the route on the minimap."] = "在小地图上画出路线的附近部分。", -- draft
 -- stale: ["Draw the route to the waypoint on the world map, and its destination as a flag in a gold ring. A stretch where no road is known is a paler, straight guess."] = "在世界地图上画出通往路径点的路线，目的地显示为金环中的旗帜。没有已知道路的一段显示为较淡的直线估计。", -- draft
@@ -3554,8 +3636,11 @@ Lang:Add("zhCN", {
 -- stale: ["Features stay off; switch them on in /mello any time"] = "功能保持关闭；随时在/mello中开启", -- draft
 -- stale: ["Fewer empty places: tiny tabs joined, Dungeon Info now on Map, windows without settings unlisted; empty bars show slots."] = "更少空白：极小的标签页已合并，地下城信息并入地图，无设置的窗口不再列出；空动作条显示空格子。", -- draft
 -- stale: ["Fewer empty places: tiny tabs joined, windows without settings unlisted; empty bars show their slots while you set up."] = "更少空白：极小的标签页已合并，无设置的窗口不再列出；设置时空动作条会显示空格子。", -- draft
+-- stale: ["Fight History: Taken and Deaths tabs, and More for absorbs, interrupts, dispels, avoidable damage and damage to enemies."] = "战斗历史：承受和死亡标签，“更多”里有吸收、打断、驱散、可避免伤害和对敌人的伤害。", -- draft
+-- stale: ["Fight History: click anyone for their spells, and see who died, to what, and what hit them."] = "战斗历史：点击任何人查看其法术，并查看谁死了、死于什么、受到了什么攻击。", -- draft
 -- stale: ["Fill texture for every bar whose own Bar Texture is Shared (each sits with its bars, on their own page). Custom files go into MelloUI\\Media\\Textures and are listed in Media\\CustomTextures.lua."] = "每个自身“条材质”为“共享”的条的填充材质（每项都和它的条在同一页面上）。自定义文件放进MelloUI\\Media\\Textures，并列在Media\\CustomTextures.lua中。", -- draft
 -- stale: ["Fixed (Oldschool): popups that ask you to type, such as renaming a hunter pet, show their text box again."] = "修复（Oldschool）：需要输入文字的弹窗（如给猎人宠物改名）重新显示输入框。", -- draft
+-- stale: ["Fixed a Lua error from the game's party frames at login (mask textures)."] = "修复了登录时游戏小队框体的一个 Lua 错误（遮罩纹理）。", -- draft
 -- stale: ["Fixed: Holy Nova and Prayer of Mending show their heal effect on your party frames, at every rank."] = "修复：神圣新星和愈合祷言在每个等级都会在你的小队框体上显示治疗效果。", -- draft
 -- stale: ["Fixed: Holy Nova, Prayer of Mending, Holy Shock, Earth Shield and Healing Rain show their heal effect, at every rank."] = "修复：神圣新星、愈合祷言、神圣震击、大地之盾和治疗之雨在所有等级都会显示治疗效果。", -- draft
 -- stale: ["Fixed: Holy Shock, Earth Shield and Healing Rain show theirs too; Holy Shock cast at an enemy shows nothing on your frame."] = "修复：神圣震击、大地之盾和治疗之雨也会显示；对敌人施放的神圣震击不会在你的框体上显示任何效果。", -- draft
@@ -3578,6 +3663,7 @@ Lang:Add("zhCN", {
 -- stale: ["Fixed: on Oldschool's frames the power bar keeps a small gap under the health bar, and the target's lines up with it."] = "修复：Oldschool 框体上的能量条与生命条之间留出小间隙，目标的能量条也与生命条对齐。", -- draft
 -- stale: ["Fixed: party, raid and other unit frames now show empty health and power bars for dead players and ghosts."] = "修复：小队、团队及其他单位框体现在会将死亡玩家和灵魂的生命条与能量条显示为空。", -- draft
 -- stale: ["Fixed: quest givers' marks on MelloUI's map no longer show as stretched yellow blobs."] = "修复：MelloUI 地图上的任务发布者标记不再显示为拉伸的黄色色块。", -- draft
+-- stale: ["Fixed: reminders, widgets and the service buttons under the minimap light up at their full size and in their own shape, and raid frame mouseover glows fit the frame again."] = "修复：提醒、小部件和小地图下方的服务按钮以完整大小和自身形状高亮，团队框架的鼠标悬停光晕再次贴合框架。", -- draft
 -- stale: ["Fixed: the Backpack's and the Reagent Bag's tabs beside the bag window show their icons again."] = "修复：背包窗口旁的行囊和材料包标签页重新显示图标。", -- draft
 -- stale: ["Fixed: the Names setting now works in the Minimal chat view and the whisper window."] = "修复：名称设置现在对精简聊天视图和密语窗口生效。", -- draft
 -- stale: ["Fixed: the World Marker on a guide's step beside you; the Quest List's class quests; Dungeon Info's item quality and repeated bosses."] = "修复：引导步骤就在身边时的世界标记；任务列表中的职业任务；地下城信息的物品品质和重复首领。", -- draft
@@ -3746,6 +3832,7 @@ Lang:Add("zhCN", {
 -- stale: ["Load all of the reskin's artwork during the loading screen, so a window opened for the first time after a reload shows its art at once instead of a moment later. Keeps about 13 MB of artwork in memory for the whole session, including for windows you never open. Off: each piece loads the first time a window needs it."] = "在载入画面期间载入换肤的全部美术，这样重载后第一次打开的窗口会立刻显示美术，而不是稍后才出现。整个游戏过程中在内存里保留约13 MB美术，包括你从不打开的窗口。关闭：每个部分在窗口第一次需要时载入。", -- draft
 -- stale: ["Loading a profile made for another screen offers Fit to this screen."] = "载入为其他屏幕制作的配置文件时，会提供适配此屏幕。", -- draft
 -- stale: ["Loading a profile made for another screen offers Fit to this screen; Gains keeps its place on a wide screen."] = "载入为其他屏幕制作的配置文件时会提供“适配此屏幕”；收获在宽屏上保持原位。", -- draft
+-- stale: ["Logging out with Route on is quicker: what you walked is kept and added to Route's roads next time."] = "开启 Route 时登出更快：你走过的路会保留，下次再并入 Route 的道路。", -- draft
 -- stale: ["Loot All Key: one key takes everything from the loot window (Windows > Loot windows)."] = "全部拾取键：一个键拿走拾取窗口里的全部物品（窗口 > 拾取窗口）。", -- draft
 -- stale: ["Loot rolls in a window of their own: every pick and number, and the item flies to the winner."] = "拾取掷骰有了自己的窗口：每个人的选择和点数一目了然，物品会飞向赢家。", -- draft
 -- stale: ["Lueur: while its glow is on, Loot Sparkles' gathering glints step aside for it."] = "Lueur：其光效开启时，拾取闪光的采集闪烁会为它让路。", -- draft
@@ -3764,19 +3851,35 @@ Lang:Add("zhCN", {
 -- stale: ["Map with a controller: the D-pad reaches the buttons beside the quest list, Marker on your pin removes it, the crosshair is faster, and the mouse on its X closes the game's map too."] = "手柄地图：方向键可到达任务列表旁的按钮，在你的标记上按“标记”会移除它，准星移动更快，用鼠标关闭地图时也会关闭游戏自带的地图。", -- draft
 -- stale: ["Map's quest log: Show on a quest with no place on the map, such as a crafting writ, says so instead of doing nothing."] = "地图的任务日志：对没有地图位置的任务（如制作委托）点击“显示”，现在会提示，而不是毫无反应。", -- draft
 -- stale: ["Map's quest log: a tracked box on each zone and an All quests box put many quests in the Quest Tracker at once."] = "地图的任务日志：每个区域的追踪框和“所有任务”框可一次将许多任务放入任务追踪器。", -- draft
+-- stale: ["Map: Kalimdor, the Eastern Kingdoms and Zephras Isle painted anew from the game's own world, sharp at every zoom."] = "地图：卡利姆多、东部王国和泽弗拉斯岛依照游戏本身的世界重新绘制，任何缩放下都清晰。", -- draft
 -- stale: ["Map: Krol'dok Stronghold's entrance (levels 40-45) shows in the Riverglades, at the cave west of the fortress, and Route takes you there."] = "地图：克罗多克要塞的入口（等级40-45）显示在河林，位于要塞西边的洞穴处，Route会带你前往。", -- draft
 -- stale: ["Map: Only The Tracked Quests and Focused Quest Only change the open map at once."] = "地图：“仅追踪的任务”和“仅聚焦的任务”会立即改变已打开的地图。", -- draft
+-- stale: ["Map: Painted map on the map's layers page brings back the game's map art."] = "地图：地图图层页上的“手绘地图”可切换回游戏自带的地图美术。", -- draft
 -- stale: ["Map: Questie's flight master icons stay hidden while the map's Flight masters layer shows MelloUI's own."] = "地图：当地图的“飞行管理员”图层显示 MelloUI 自己的图标时，Questie 的飞行管理员图标会保持隐藏。", -- draft
+-- stale: ["Map: Zephras Isle floats in the clouds, smoother zooming, more roads and trails, swamp water dark as in the game, and walls, tents, huts and ruins up close."] = "地图：泽弗拉斯岛漂浮在云中，缩放更流畅，更多道路和小径，沼泽水像游戏中一样深色，近看时有城墙、帐篷、小屋和废墟。", -- draft
 -- stale: ["Map: a Fog Of War option keeps the places you haven't explored hidden on the map, as on the game's own world map, until you walk there."] = "地图：新增“战争迷雾”选项，你尚未探索的地方会在地图上保持隐藏，就像游戏自带的世界地图一样，直到你走到那里。", -- draft
 -- stale: ["Map: a Map Coordinates option shows your coordinates in the line under the map, and the mouse's while it is over the map."] = "地图：新增“地图坐标”选项，在地图下方的一行显示你的坐标，鼠标在地图上时还显示鼠标所在位置的坐标。", -- draft
+-- stale: ["Map: a Rares switch in Map Layers for the rares of HandyNotes plugins."] = "地图：地图图层中新增“稀有”开关，用于 HandyNotes 插件的稀有怪。", -- draft
+-- stale: ["Map: a boat's tooltip says how far off its time may be. A less sure time no longer replaces a better one."] = "地图：船只的提示会显示其时间可能偏差多少。不太可靠的时间不再取代更好的时间。", -- draft
+-- stale: ["Map: boat and zeppelin times get more accurate the more people ride, and a measured loop is kept for good."] = "地图：乘坐的人越多，船只和飞艇的时间就越准确，测得的航线周期会一直保留。", -- draft
+-- stale: ["Map: boat lines are short starts out of each dock. Point at a dock for its whole routes."] = "地图：船只航线只显示从各码头出发的一小段。指向码头可看到完整航线。", -- draft
+-- stale: ["Map: boats and zeppelins shown where they should be now, learned from your rides and other MelloUI players, with times at the docks."] = "地图：船只和飞艇显示在它们此刻应在的位置，依据你的乘坐和其他 MelloUI 玩家的数据，码头显示时间。", -- draft
+-- stale: ["Map: chests show MelloUI's chest icon alone, like the rares, from HandyNotes plugins too."] = "地图：宝箱像稀有怪一样只显示 MelloUI 的宝箱图标，HandyNotes 插件的宝箱也是如此。", -- draft
 -- stale: ["Map: drag the grip in its bottom-right corner to size the map (the quest log beside it keeps its size), and drag its title bar to move it, no Edit Layout needed."] = "地图：拖动右下角的手柄即可调整地图大小（旁边的任务日志保持原大小），拖动标题栏即可移动地图，无需编辑布局。", -- draft
+-- stale: ["Map: every entrance of a dungeon shows, such as Uldaman's side entrance."] = "地图：地下城的每个入口都会显示，比如奥达曼的侧门。", -- draft
+-- stale: ["Map: fewer marks when zoomed out, no marks piled on each other, a town's services gathered into one."] = "地图：缩小时标记更少，标记不再堆叠，城镇的服务合并为一个。", -- draft
+-- stale: ["Map: flight masters no longer show twice with HandyNotes: WoW Forever."] = "地图：使用 HandyNotes: WoW Forever 时，飞行管理员不再重复显示。", -- draft
+-- stale: ["Map: hold Shift over a quest objective for its details, its level, who takes it back and its chain, as Questie's icons do."] = "地图：在任务目标上按住 Shift 可查看详情、等级、交付对象和系列任务，与 Questie 图标相同。", -- draft
 -- stale: ["Map: in a battleground, its bases, towers and camps show who holds them, as on the game's own map."] = "地图：在战场中，据点、哨塔和营地会显示由哪一方控制，与游戏自带的地图一样。", -- draft
 -- stale: ["Map: inside a battleground, the map shows you, your group and the battleground's flags."] = "地图：在战场中，地图会显示你、你的队伍和战场的旗帜。", -- draft
+-- stale: ["Map: on a battleground's map, hover a group member's dot to see their name."] = "地图：在战场地图上，将鼠标悬停在队伍成员的圆点上即可看到其名字。", -- draft
 -- stale: ["Map: quest areas that touch now show one outline instead of a stack of rings; each objective keeps its marks where it is done, and hovering a mark shows its own area inside."] = "地图：相互接触的任务区域现在只显示一个轮廓，不再叠成一圈圈的环；每个目标的标记仍留在完成它的地方，鼠标悬停在标记上时会在里面显示它自己的区域。", -- draft
 -- stale: ["Map: quests Questie has no places for show the game's own quest area and marker, in MelloUI's look."] = "地图：Questie 没有位置数据的任务会以 MelloUI 的样式显示游戏自带的任务区域和标记。", -- draft
+-- stale: ["Map: spirit healers on the map and the minimap (Map Layers > Travel)."] = "地图：地图和小地图上显示灵魂医者（地图图层 > 旅行）。", -- draft
 -- stale: ["Map: the first time you open the map after logging in, it shows your current zone (a city's own map in a city) instead of the whole world."] = "地图：登录后第一次打开地图时，会显示你当前所在的区域（在城市里显示城市自己的地图），而不是整个世界。", -- draft
 -- stale: ["Map: the land between zones is painted in, Ahn'Qiraj and west of Dun Morogh among it; coastal zones reach the coast."] = "地图：区域之间的土地已补绘，包括安其拉和丹莫罗以西；沿海区域延伸到海岸。", -- draft
 -- stale: ["Map: the painted map stays as you zoom in; the minimap ground only fades in over it up close. The wheel zooms smoothly, and a drag glides on."] = "地图：放大时保留手绘地图；只有很近时才在其上淡入微缩地图地面。滚轮平滑缩放，拖动会继续滑行。", -- draft
+-- stale: ["Map: water in its true colours, waves rolling in, cave entrances marked."] = "地图：水呈现真实的颜色，海浪涌向岸边，标出洞穴入口。", -- draft
 -- stale: ["Map: with MelloUI's map off, the game's world map shows MelloUI's quest areas without Questie too."] = "地图：关闭 MelloUI 的地图时，没有 Questie 的情况下游戏自带的世界地图也会显示 MelloUI 的任务区域。", -- draft
 -- stale: ["Map: with Questie installed, its objective icons (swords, sacks ...) no longer show over MelloUI's quest areas and marks; MelloUI now knows Questie's icons by their kind, not their picture."] = "地图：安装 Questie 后，它的目标图标（剑、袋子等）不再显示在 MelloUI 自己的任务区域和标记上方；MelloUI 现在按类型而非图片识别 Questie 的图标。", -- draft
 -- stale: ["Map: with Questie, its quest ! and ? on MelloUI's map are bigger and follow the Icon Size slider, and a click near one starts the route there."] = "地图：使用 Questie 时，MelloUI 地图上的任务 ! 和 ? 更大，并随“图标大小”滑块变化，点击其附近即可开始前往该处的路线。", -- draft
@@ -3784,6 +3887,7 @@ Lang:Add("zhCN", {
 -- stale: ["Map: with RareScanner installed, its rares, treasures and events show on MelloUI's map as MelloUI's icons on a plate; the rim shows if you just saw one, haven't found it yet or are done."] = "地图：安装 RareScanner 后，它的稀有怪、宝藏和事件会以 MelloUI 的底座图标显示在 MelloUI 地图上；边框表示你刚刚看到、尚未找到还是已经完成。", -- draft
 -- stale: ["Map: without RareScanner, a HandyNotes plugin's rares wear MelloUI's rare seal too, on the map and the minimap."] = "地图：没有 RareScanner 时，HandyNotes 插件的稀有怪在地图和小地图上也使用 MelloUI 的稀有怪印章。", -- draft
 -- stale: ["Map: your quest log and the Quest List beside it (L), search, a pin to share in chat, layer switches; Questie, HandyNotes and GatherMate2 pins on it too."] = "地图：任务日志和旁边的任务列表（L）、搜索、可在聊天中分享的标记、图层开关；Questie、HandyNotes和GatherMate2的标记也会显示。", -- draft
+-- stale: ["Map: zone names in small capitals with a soft glow, their levels small underneath."] = "地图：区域名称更小巧，带柔和光晕，等级以小字显示在下方。", -- draft
 -- stale: ["Maps and Route: the entrance of Excavation Site: Wetlands now sits at the dwarves' dig camp east of Whelgar's Excavation Site, where its portal stands."] = "地图和路线：Excavation Site: Wetlands 的入口现在位于维尔加挖掘场以东的矮人挖掘营地，也就是传送门所在的位置。", -- draft
 -- stale: ["Maps: quest givers and turn-ins in Stormwind, Light's Hope Chapel, Lakeshire and Mulgore now sit where they stand (Sprite Jumpsprocket in the Dwarven District), as the route shows."] = "地图：暴风城、圣光之愿礼拜堂、湖畔镇和莫高雷的任务发布者与交付者现在标在他们真正所在的位置（Sprite Jumpsprocket 在矮人区），与路线所示一致。", -- draft
 -- stale: ["Mark every known quest giver on the zone map with a ! or ? coloured by what you can do there. Hover for the quests, click to track the giver. The List tab's choices apply to the pins too: where quests start (for quests not taken yet), the other faction's and other classes' quests, the levels above yours, and Events (a holiday's givers show while the list shows Events or the quest is in your log)."] = "在区域地图上用!或?标出每个已知的任务给予者，颜色表示你在那里能做什么。悬停查看任务，点击追踪该给予者。“列表”标签的选项也作用于地图标记：任务从哪里开始（对尚未接的任务）、另一阵营和其他职业的任务、高出你的等级，以及活动（节日的任务给予者在列表显示活动或任务在你的日志中时显示）。", -- draft
@@ -3844,10 +3948,15 @@ Lang:Add("zhCN", {
 -- stale: ["Nameplates designer: drag the name, CC icon, quest icon and swing badge anywhere on the plate; parts sharing a spot are outlined red."] = "姓名板设计器：可将名字、控制图标、任务图标和挥击徽章拖到姓名板的任意位置；重叠在同一处的部件会以红框标出。", -- draft
 -- stale: ["Nameplates designer: the elite icon is a part of its own to drag, size or hide; moving the raid marker no longer takes the elite icon and the enemy's buffs with it."] = "姓名板设计器：精英图标成为可单独拖动、缩放或隐藏的部件；移动团队标记不再连带移动精英图标和敌人的增益效果。", -- draft
 -- stale: ["Nameplates designer: your plate size and the parts you placed stay after a /reload, on the plates already on screen too."] = "姓名板设计器：你的姓名板尺寸和摆放的部件在 /reload 后会保留，已在屏幕上的姓名板也一样。", -- draft
+-- stale: ["Nameplates: Class Coloured Player Names. Players' names in their class colour, a switch each for enemy and friendly players."] = "姓名板：职业颜色玩家名字。玩家的名字以职业颜色显示，敌方玩家和友方玩家各有一个开关。", -- draft
 -- stale: ["Nameplates: Friendly NPCs and Friendly players have their own preview, places and sizes. What you set under Enemies no longer changes friendly plates."] = "姓名板：友方 NPC 和友方玩家有了各自的预览、位置和大小。在“敌人”下的设置不再改变友方姓名板。", -- draft
 -- stale: ["Nameplates: Health Text Size makes the health numbers smaller, and Percent Beside The Bar keeps the number in the bar."] = "姓名板：生命值文字大小可让生命值数字变小，百分比在条旁让数字留在条内。", -- draft
 -- stale: ["Nameplates: Only My Debuffs for your debuffs on enemy nameplates (on by default)."] = "姓名板：敌方姓名板上的你的减益效果新增“只显示我的减益”设置（默认开启）。", -- draft
+-- stale: ["Nameplates: With Your Pet shows the threat line and colours in solo fights while your pet is out."] = "姓名板：开启“带着宠物”后，宠物在场时单人战斗也显示仇恨线和仇恨颜色。", -- draft
+-- stale: ["Nameplates: a name hidden in the Nameplate Designer stays hidden on players shown by a short name too."] = "姓名板：在姓名板设计器中隐藏的名字，对以短名显示的玩家同样保持隐藏。", -- draft
+-- stale: ["Nameplates: a targeted enemy player's name no longer shows twice over itself (first name over full name)."] = "姓名板：选中的敌方玩家的名字不再重叠显示两次（名字叠在全名上）。", -- draft
 -- stale: ["Nameplates: friendly plates that show only the name no longer get a plate border on mouseover."] = "姓名板：只显示名字的友方姓名板在鼠标悬停时不再出现姓名板边框。", -- draft
+-- stale: ["Nameplates: names you hide for friendly NPCs, your pet's too, stay hidden after a fight or a revive."] = "姓名板：为友方NPC隐藏的名字（包括你的宠物）在战斗或复活后仍保持隐藏。", -- draft
 -- stale: ["Nameplates: the combo points can be moved with a horizontal and a vertical offset."] = "姓名板：连击点可以通过水平和垂直偏移移动。", -- draft
 -- stale: ["Nameplates: the nameplate preview shows the enemy's name centred above the bar, as the plates do."] = "姓名板：姓名板预览中敌人的名字与实际姓名板一样居中显示在血条上方。", -- draft
 -- stale: ["Nameplates: the swing badge shows in the nameplate preview, with a Swing Badge Size setting from 50 to 200 %."] = "姓名板：攻击徽章会显示在姓名板预览中，并可在50%到200%之间调整大小。", -- draft
@@ -3862,6 +3971,7 @@ Lang:Add("zhCN", {
 -- stale: ["New: Separate Debuffs on the Buffs page: your debuffs get their own place and rows."] = "新增：增益页面的“分离减益效果”：你的减益效果拥有自己的位置和行。", -- draft
 -- stale: ["New: an Action Bars switch on the Bars page."] = "新增：动作条页面上的动作条开关。", -- draft
 -- stale: ["No Edit Mode change"] = "编辑模式不变", -- draft
+-- stale: ["No kind is ticked. Right-click the button to pick the kinds."] = "没有勾选任何种类。右键点击按钮来选择种类。", -- draft
 -- stale: ["No longer used: the swing timers have a round rim and a flat bar and wear no frame, so this changes nothing."] = "不再使用：挥击计时条是圆形边缘加扁平条，没有边框，所以这一项不会改变任何东西。", -- draft
 -- stale: ["No names here yet. They show up with each MelloUI update."] = "这里还没有名字。它们会随每次 MelloUI 更新出现。", -- draft
 -- stale: ["No reskin, features on"] = "不换肤，开启功能", -- draft
@@ -3908,6 +4018,7 @@ Lang:Add("zhCN", {
 -- stale: ["Options: shorter, plainer descriptions; the Fader lists all that fades (Focus Frame, FPS too); Dark Mode: one Brightness for all, icons and text untouched."] = "选项：更短、更直白的说明；淡出列出所有会淡出的部分（焦点框体和 FPS 也在内）；暗色模式：统一的亮度，图标和文字不受影响。", -- draft
 -- stale: ["Options: shorter, plainer descriptions; the Fader lists all that fades (Focus Frame, FPS too); Dark Mode: one Brightness for the whole UI, icons and text untouched."] = "选项：描述更简短清晰；淡出列出所有可淡出的部分（焦点框体、帧数也在内）；暗色模式：一个亮度控制整个界面，图标和文字不变。", -- draft
 -- stale: ["Options: shorter, plainer descriptions; the Fader lists all that fades (Focus Frame, FPS); Dark Mode: one Brightness for all of MelloUI, all switches on its tab, new: Windows."] = "选项：更短、更直白的说明；淡出列出所有会淡出的部分（焦点框体、FPS）；暗色模式：整个 MelloUI 统一亮度，所有开关都在其标签页，新增：窗口。", -- draft
+-- stale: ["Other addons can now find MelloUI's action bars, unit frames, group frames and bags themselves, through MelloUI_API."] = "其他插件现在可以通过 MelloUI_API 自行找到 MelloUI 的动作条、单位框体、团队框体和背包。", -- draft
 -- stale: ["Out of range, too far away, too close."] = "超出范围、距离太远、距离太近。", -- draft
 -- stale: ["Outbid, sold, won and expired at the auction house, in one list. Click it for the way to the nearest mailbox."] = "拍卖行的被超出出价、已售出、已赢得和已过期，汇在一个列表里。点击查看前往最近邮箱的路线。", -- draft
 -- stale: ["Parchment and dark mode"] = "羊皮纸和暗色模式", -- draft
@@ -3939,6 +4050,7 @@ Lang:Add("zhCN", {
 -- stale: ["Pet, their targets, Party portraits"] = "宠物、它们的目标、小队头像", -- draft
 -- stale: ["Pick \"%s\" first."] = "请先选择“%s”。", -- draft
 -- stale: ["Pick an indicator above, or add one."] = "选择上方的一个指示器，或添加一个。", -- draft
+-- stale: ["Places you haven't explored stay hidden on the map, as on the game's own world map, until you walk there. Off: they show faintly."] = "你尚未探索的地方会在地图上保持隐藏，就像游戏自带的世界地图一样，直到你走到那里。关闭：它们以淡色显示。", -- draft
 -- stale: ["Play a sound when a rare is spotted."] = "发现稀有时播放音效。", -- draft
 -- stale: ["Play the recorded lines of the voice pack, MelloUI_VoicePack (a separate download in two parts that replaces the old pack), when it has one for the quest, greeting or page; the rest is read with text-to-speech unless Read Unvoiced Lines is off. Tick the pack in the addon list; it loads when needed."] = "当语音包MelloUI_VoicePack（分两部分单独下载，取代旧包）有该任务、问候或页面的录音时播放；其余用文字转语音朗读，除非关闭“朗读无配音的台词”。在插件列表中勾选该语音包；需要时才载入。", -- draft
 -- stale: ["Player, pet, target and focus cast bars in the kit."] = "玩家、宠物、目标和焦点的施法条使用套件外观。", -- draft
@@ -3970,13 +4082,20 @@ Lang:Add("zhCN", {
 -- stale: ["Quality of life"] = "便捷功能", -- draft
 -- stale: ["Quest Moments: the item picked up animation stays longer. Its icon and count stay two seconds before it flies to your tracker."] = "任务瞬间：拾取物品的动画停留更久。图标和计数会停留两秒，再飞向你的任务追踪。", -- draft
 -- stale: ["Quest Tracker: Header Text Size"] = "任务追踪器：标题文字大小", -- draft
+-- stale: ["Quest Tracker: Quest Kind shows (Dungeon), (Elite), (Raid) or (PvP) after a quest's name. Off at first."] = "任务追踪：任务类型会在任务名称后显示（地下城）、（精英）、（团队）或（PvP）。默认关闭。", -- draft
 -- stale: ["Quest Tracker: Text Size"] = "任务追踪器：文字大小", -- draft
+-- stale: ["Quest Tracker: its scroll bar works with the mouse now. Drag it or click it to scroll the list."] = "任务追踪：滚动条现在可以用鼠标操作了。拖动或点击它即可滚动列表。", -- draft
+-- stale: ["Quest Tracker: quest items can be used in a fight. The list holds still until the fight ends."] = "任务追踪：战斗中也能使用任务物品。战斗结束前列表保持不动。", -- draft
 -- stale: ["Quest areas: smooth gold areas that follow the spawns, on both maps and the minimap; their marks pop in, lift, ring on progress and tick off."] = "任务区域：柔和的金色区域跟随刷新点，在两张地图和微缩地图上；其标记弹出、升起、进度时鸣响并打勾。", -- draft
+-- stale: ["Quest log: Read reads a quest with no recording again, with Read Unvoiced Lines off too."] = "任务日志：没有录音的任务，点“朗读”也会重新朗读，即使关闭了“朗读无配音台词”。", -- draft
+-- stale: ["Quest log: a quest found with its search opens on click again (Oldschool)."] = "任务日志：通过搜索找到的任务再次可以点击打开（Oldschool）。", -- draft
+-- stale: ["Quest log: shift-click a reward to link it in chat, ctrl-click to try it on."] = "任务日志：Shift-点击奖励可在聊天中链接，Ctrl-点击可试穿。", -- draft
 -- stale: ["Questie's of the same kind hidden"] = "Questie 同类图标已隐藏", -- draft
 -- stale: ["Questie: every version of its database is read now, older and newer ones too."] = "Questie：现在可读取其数据库的任何版本，包括更旧和更新的版本。", -- draft
 -- stale: ["Questing with Questie: no more hitch each time an item is picked up, a kill counts or a quest is finished."] = "搭配 Questie 做任务：每次拾取物品、击杀计数或完成任务时不再卡顿。", -- draft
 -- stale: ["Quests, travel and your group"] = "任务、旅行和你的队伍", -- draft
 -- stale: ["Quests: the Quest Tracker in the chat's look with the game's clicks, round marks, one gem per title, short Quest List and map tips; Parchment is its own switch."] = "任务：任务追踪器采用聊天的外观和游戏的点击方式，圆形标记，每个标题一颗宝石，简短的任务列表和地图提示；羊皮纸有独立开关。", -- draft
+-- stale: ["Quests: the button that abandons a quest says Abandon Quest now. In German it said the same as Cancel."] = "任务：放弃任务的按钮现在显示“放弃任务”。德语里它和“取消”按钮写的一样。", -- draft
 -- stale: ["Race bar: a new choice, Your Pick, shows damage, healing and threat as rows, one under the other. Auto stays the default and stays one row."] = "竞速条：新增“自选”，可将伤害、治疗和仇恨分行上下显示。“自动”仍是默认设置，仍为一行。", -- draft
 -- stale: ["Raid Frames: indicators for %s"] = "团队框体：%s的指示器", -- draft
 -- stale: ["Rare Alert: a rare RareScanner finds comes up in MelloUI's Rare Alert with its place; RareScanner's own alert button is switched off once, switch it on in RareScanner to keep it."] = "稀有警报：RareScanner 找到的稀有怪会带着位置出现在 MelloUI 的稀有警报中；RareScanner 自己的警报按钮会被关闭一次，如需保留，可在 RareScanner 中重新开启。", -- draft
@@ -3999,6 +4118,7 @@ Lang:Add("zhCN", {
 -- stale: ["Remind you when your gear is wearing out. Broken gear goes to the top of the list."] = "装备快磨损时提醒你。损坏的装备排在列表最前面。", -- draft
 -- stale: ["Reminders & Widgets"] = "提醒和小部件", -- draft
 -- stale: ["Reminders: Which Buffs (Widgets tab): switch single buffs off, each with its own switch for you and one for the group, so you are only reminded about the ones you want."] = "提醒：哪些增益（小部件页）：可以单独关闭某个增益，每个都有针对你自己和针对队伍的开关，只提醒你想要的。", -- draft
+-- stale: ["Reminders: a new Tracking reminder (off at first) tells you when Find Minerals, Find Herbs or your other tracking is off."] = "提醒：新的追踪提醒（默认关闭）会在寻找矿物、寻找草药或其他追踪未开启时提示你。", -- draft
 -- stale: ["Remove the gold and bronze colours so the art becomes grey before it is darkened."] = "去掉金色和青铜色，让美术在调暗前先变成灰色。", -- draft
 -- stale: ["Repair all equipped and carried items when a merchant that can repair is opened."] = "打开可修理的商人时修理所有已装备和携带的物品。", -- draft
 -- stale: ["Repair your gear and sell junk automatically at a merchant."] = "在商人处自动修理装备并出售垃圾。", -- draft
@@ -4023,10 +4143,12 @@ Lang:Add("zhCN", {
 -- stale: ["Route: Loading navigation... shows a loading bar, and the roads take about 20 MB less memory; notices show above the world map."] = "Route：“导航读取中……”显示读取进度条，道路少占约 20 MB 内存；通知显示在世界地图上方。", -- draft
 -- stale: ["Route: a Follow Guide Addons switch (Route > General) turns off showing RestedXP's and other guides' steps in the Quest Tracker."] = "路线：新增“跟随指南插件”开关（路线 > 常规），可在任务追踪器中关闭RestedXP和其他指南的步骤显示。", -- draft
 -- stale: ["Route: a route to a place the roads don't reach starts at once; one such spot no longer blocks routes to the other continent."] = "Route：前往道路无法到达之处的路线立即开始；此类地点不再阻挡前往另一大陆的路线。", -- draft
+-- stale: ["Route: coordinates in chat become a link. Click one for the way there."] = "Route：聊天中的坐标会变成链接，点击即可显示前往该处的路线。", -- draft
 -- stale: ["Route: following a guide such as Polestar no longer gets stuck leading to an earlier step until a /reload when the game refuses a step's map pin."] = "路线：跟随 Polestar 等指南时，若游戏拒绝某一步的地图标记，不再一直卡在之前的步骤直到 /reload。", -- draft
 -- stale: ["Route: routes to the other continent are found faster and show Loading navigation... with its bar while they are."] = "Route：前往另一大陆的路线找得更快，寻找时显示“导航读取中……”及进度条。", -- draft
 -- stale: ["Route: shorter ways over open ground, out of rough hills and capitals' cliffs, never turned round mid-walk; the World Marker shows the way and follows RestedXP Guides."] = "路线：开阔地上走更短的路，避开崎岖丘陵和主城的悬崖，途中绝不掉头；世界标记指示方向并跟随RestedXP指南。", -- draft
 -- stale: ["Route: the service buttons (Repair, Innkeeper, Flight Master ...) route to the nearest one at once again."] = "Route：服务按钮（修理、旅店老板、飞行管理员……）又能立即引导到最近的一个。", -- draft
+-- stale: ["Route: type /way 45.2 63.8 to be shown the way there."] = "Route：输入 /way 45.2 63.8 即可显示前往该处的路线。", -- draft
 -- stale: ["Scale of the game tooltip, the comparison tooltips beside it and a linked item's tooltip."] = "游戏鼠标提示、旁边的对比提示以及链接物品提示的缩放。", -- draft
 -- stale: ["Screen Text"] = "屏幕文字", -- draft
 -- stale: ["Search finds your own words too (color, alpha, hotkey, hp, castbar, absorb); the row it opens is ringed in gold."] = "搜索也能找到你自己的说法（color、alpha、hotkey、hp、castbar、absorb）；打开的那一行会用金色框出。", -- draft
@@ -4078,6 +4200,9 @@ Lang:Add("zhCN", {
 -- stale: ["Someone summons you: where to, the time left, and Accept or Decline on hover. The game's own popup is see-through and click-through meanwhile."] = "有人召唤你：去哪里、剩余时间，悬停时显示接受或拒绝。此时游戏自己的弹窗透明且可点击穿透。", -- draft
 -- stale: ["Space between the name / debuff row and the crowd-control icon."] = "名字 / 减益行与控制图标之间的距离。", -- draft
 -- stale: ["Spell groups for every class: one layout for all your characters; a spell you switch off is your class's own tweak."] = "每个职业的法术组：所有角色共用一个布局；你关闭的法术只对你的职业生效。", -- draft
+-- stale: ["Spoken: MelloUI works with it. While it reads quests, MelloUI's Voice Over stays quiet."] = "Spoken：MelloUI 与它配合。它朗读任务时，MelloUI 的配音保持安静。", -- draft
+-- stale: ["Spoken: pick MelloUI as its narrator style to see its lines in the Voice Over widget."] = "Spoken：把 MelloUI 选为它的旁白样式，即可在配音小组件里看到它的台词。", -- draft
+-- stale: ["Spoken: play its recordings from the quest log, the tracker's menu and Dungeon Info."] = "Spoken：可从任务日志、追踪菜单和地下城信息播放它的录音。", -- draft
 -- stale: ["Spot"] = "位置", -- draft
 -- stale: ["Stack: a column beside the enemy"] = "堆叠：敌人旁的一列", -- draft
 -- stale: ["Star the items you want: a loot roll for one shines gold and lights Need. Pick Up Quests: Route takes you to all of a dungeon's quests in the fastest order."] = "为想要的物品加星：它的掉落掷骰会发出金光并突出“需求”。接取任务：Route 按最快顺序带你接取地下城的所有任务。", -- draft
@@ -4093,9 +4218,12 @@ Lang:Add("zhCN", {
 -- stale: ["Swing timer: Swing Ring Width (Thin, Medium, Thick) and Swing Ring Colour options for the ring that fills round the swing badge; the part still to fill is now a dark track, easier to see."] = "攻击计时：为攻击徽章周围逐渐填满的圆环新增“攻击圆环宽度”（细、中、粗）和“攻击圆环颜色”选项；尚未填满的部分现在是一条暗色轨道，更容易看清。", -- draft
 -- stale: ["Take the tour"] = "参观导览", -- draft
 -- stale: ["Take this indicator off the list (this spec only)."] = "从列表中移除此指示器（仅此专精）。", -- draft
+-- stale: ["Target of Target: move it on its own in Edit Layout."] = "目标的目标：现在可以在“编辑布局”中单独移动。", -- draft
+-- stale: ["Target: Detach Cast Bar puts your target's cast bar on its own, to move anywhere in Edit Layout."] = "目标：开启“分离施法条”后，目标的施法条独立出来，可在“编辑布局”中随意移动。", -- draft
 -- stale: ["Text Around You"] = "你周围的文字", -- draft
 -- stale: ["Text height relative to the icon size."] = "文字高度相对图标大小。", -- draft
 -- stale: ["Text size. Default follows the status bar text font of the game (and the Fonts module)."] = "文字大小。默认跟随游戏的状态栏数值字体（以及字体模块）。", -- draft
+-- stale: ["That buff is in the list already."] = "这个增益已在列表中。", -- draft
 -- stale: ["The Fight History window: every fight of this session, grouped by run, with the damage, healing and your spells of each. It opens from its button in the chat's button column and from the summary. It takes the place of the game's meter windows."] = "战斗历史窗口：本次游戏的每场战斗，按副本分组，带每场的伤害、治疗和你的法术。可从聊天按钮栏中的按钮和总结打开。它取代游戏的统计窗口。", -- draft
 -- stale: ["The HUD"] = "HUD", -- draft
 -- stale: ["The MelloUI button sits inside the Game Menu, under Options; a Supporters page under Profiles thanks the people who keep MelloUI going."] = "MelloUI 按钮位于游戏菜单中“选项”下方；配置文件下的支持者页面感谢让 MelloUI 持续运行的人们。", -- draft
@@ -4323,6 +4451,8 @@ Lang:Add("zhCN", {
 -- stale: ["Tooltip: a Border choice for the Dark background: Dark, the game's own, none, or a SharedMedia border. SharedMedia backgrounds work for tooltips, the chat and party and raid frames."] = "鼠标提示：暗色背景新增边框选项：暗色、游戏自带、无，或 SharedMedia 边框。SharedMedia 背景可用于鼠标提示、聊天框以及小队和团队框体。", -- draft
 -- stale: ["Tooltips colour guilds, factions, levels and quest objectives. Macro Backup is gone: the game keeps your settings."] = "鼠标提示为公会、阵营、等级和任务目标着色。宏备份已移除：游戏会保存你的设置。", -- draft
 -- stale: ["Tooltips: with Questie and Polestar, a creature's quest objectives are no longer listed twice. Questie's lines are the ones, and MelloUI's own item line steps aside for Questie too."] = "鼠标提示：同时使用 Questie 和 Polestar 时，生物的任务目标不再显示两遍。以 Questie 的文字为准，MelloUI 自己的物品行也会让给 Questie。", -- draft
+-- stale: ["Two buttons in the bank and the guild bank. Deposit moves every stack of the kinds you ticked from your bags in, Take Out moves its own ticked kinds out. Right-click a button to pick its kinds."] = "银行和公会银行里的两个按钮。存入会把已勾选种类的每一组物品从背包移入，取出会把它自己勾选的种类移出。右键点击按钮来选择种类。", -- draft
+-- stale: ["Type a buff, or an item that gives one such as a scroll, an elixir or food, for Your Buffs to watch too. Every rank counts. An item is reminded while you carry one, and a click uses it."] = "输入一个增益，或能提供增益的物品，例如卷轴、药剂或食物，让“你的增益效果”一并监视。任何等级都算。物品只在你带着时提醒，点击即可使用。", -- draft
 -- stale: ["Type a name for the imported profile first, then click Import as."] = "先为导入的配置输入一个名字，然后点击“导入为”。", -- draft
 -- stale: ["UI Shade now covers the Personal Display, with its own switch and the Shade Strength slider."] = "界面阴影现在覆盖个人显示，有自己的开关和阴影强度滑块。", -- draft
 -- stale: ["Under 35% health the health bar turns ember."] = "生命值低于35%时生命条变成余烬色。", -- draft
@@ -4331,8 +4461,10 @@ Lang:Add("zhCN", {
 -- stale: ["Unit Frame Tweaks"] = "单位框体调整", -- draft
 -- stale: ["Unit Frames, Nameplates and Action Bars: each switch now turns off everything MelloUI shows there, the rest keeps working."] = "单位框体、姓名板和动作条：每个开关现在都会关闭 MelloUI 在那里显示的一切，其余功能继续工作。", -- draft
 -- stale: ["Unit Frames: XP Gain -- the stretch of the experience bar you just gained lights up as a light runs along it."] = "单位框体：获得经验——经验条上刚获得的那一段在一道光划过时亮起。", -- draft
+-- stale: ["Unit Frames: with the target of target moved, the game's own portrait no longer shows at its old spot."] = "单位框体：移动目标的目标后，游戏自带的头像不再留在原来的位置。", -- draft
 -- stale: ["Unit frames: PvP badge, Status glow and Combat glow are shown and hidden with their Show switch in the Parts list."] = "单位框体：PvP 徽章、状态光效和战斗光效通过部件列表中的“显示”开关来显示或隐藏。", -- draft
 -- stale: ["Use No reskin"] = "使用“不换肤”", -- draft
+-- stale: ["Weapon Buffs watches that one."] = "这个由“武器增益”负责。", -- draft
 -- stale: ["What a button shows inside its rim where it has no icon."] = "按钮在没有图标时其边缘内显示的东西。", -- draft
 -- stale: ["What a hit takes from your health stays lit a moment, then drains away."] = "一击从你生命中拿走的部分会亮一会儿，然后流走。", -- draft
 -- stale: ["What an empty bag slot shows inside its rim. Both are chosen with pictures on Windows > Bags. The slots' rim is the Button Border (Oldschool > Borders, every window's)."] = "空背包栏位在其边缘内显示的东西。两项都在窗口 > 背包中用图片选择。栏位边缘为按钮边框（Oldschool > 边框，每个窗口通用）。", -- draft
@@ -4447,6 +4579,7 @@ Lang:Add("zhCN", {
 -- stale: ["Your unit, party and raid frames, the experience bars and the bag bar are MelloUI's own: placed by Edit Layout and your profiles."] = "你的单位、小队和团队框体、经验条和背包栏都是 MelloUI 自己的：由编辑布局和你的配置文件放置。", -- draft
 -- stale: ["Your whole setup under one name. Save it, load it, or make it the default for a fresh install."] = "你的整套设置归在一个名字下。保存、载入，或设为新安装的默认设置。", -- draft
 -- stale: ["Zephras Isle on the map, with its airship trails."] = "地图上显示 Zephras Isle 及其飞艇航线。", -- draft
+-- stale: ["a buff of this name"] = "这个名称的增益", -- draft
 -- stale: ["boss and target of target"] = "首领和目标的目标", -- draft
 -- stale: ["online"] = "在线", -- draft
 -- stale: ["the level-up: your XP bar's light and the notice"] = "升级：经验条之光和通知", -- draft

@@ -177,31 +177,40 @@ local DEFAULT_ICON = ICON .. "INV_Misc_QuestionMark"
 -- new version in, the oldest out. Tools/lint/check_whats_new.py checks it (the
 -- suite and release.py).
 local CHANGELOG = {
-	{ version = "2.1.103", lines = {
-		"DoesItDiePlus: its damage and healing numbers now show on MelloUI's action bars, the controller's too.",
-		"DoesItDiePlus: its Trigger Glow and range dimming work there as well. It has its own switch on the Addons page.",
-		"Other addons can now find MelloUI's action bars, unit frames, group frames and bags themselves, through MelloUI_API.",
-		"DoesItDiePlus: its cast prediction, DoT marks, shields and heal prediction now show on MelloUI's unit and group frames.",
-		"Can I Mog It?: its transmog marks now show on the items in MelloUI's bag window and bank.",
+	{ version = "2.1.111", lines = {
+		"Fixed (controller): after closing the map with B a stick no longer has to be let go once before it works, and the Start wheel answers the first push.",
+		"Controller, map: the crosshair answers at once, with no dead zone of MelloUI's on top of the game's.",
+		"Fixed (controller, map): the crosshair's lines, the icons and the tooltips no longer flicker, and the gray bars beside the map are gone.",
+		"Fixed (controller, quest log): the selection no longer jumps to the buttons beside the quest log after scrolling or on Down from Back, and LB / RB stay in place.",
+		"Fixed (controller): the A hint no longer covers a quest's Tracked box and is no longer cut off on Abandon.",
 	} },
-	{ version = "2.1.102", lines = {
-		"Nameplates: With Your Pet shows the threat line and colours in solo fights while your pet is out.",
-		"Logging out with Route on is quicker: what you walked is kept and added to Route's roads next time.",
-		"Quest log: shift-click a reward to link it in chat, ctrl-click to try it on.",
+	{ version = "2.1.110", lines = {
+		"Bank: Deposit and Take Out have a small arrow next to them that opens their list of kinds. Right-click still works.",
+		"Fixed (guild bank): Deposit Items and Take Out Items no longer cover the Remaining Daily Withdrawals line. They are at the top left now.",
 	} },
-	{ version = "2.1.101", lines = {
-		"Fight History: Taken and Deaths tabs, and More for absorbs, interrupts, dispels, avoidable damage and damage to enemies.",
-		"Fight History: click anyone for their spells, and see who died, to what, and what hit them.",
-		"Quest Tracker: quest items can be used in a fight. The list holds still until the fight ends.",
-		"Nameplates: names you hide for friendly NPCs, your pet's too, stay hidden after a fight or a revive.",
+	{ version = "2.1.109", lines = {
+		"Fixed (Offhand): game windows no longer jump between two places or open partly off the screen. With Offhand on two screens they stand where Offhand puts them.",
+		"Bank: Deposit and Take Out buttons in the bank and the guild bank move whole kinds at once (Cloth, Leather, Herb and the rest). Right-click a button to pick its kinds.",
+		"Unit Frames: the target and focus frames are the exact mirror of the player frame in the Modern and Oldschool looks.",
 	} },
-	{ version = "2.1.100", lines = {
-		"Bags: the currencies you tick Show on Backpack show at the bottom left of the bag window, with their counts.",
-		"Bags: point at a currency for its tooltip. Windows > Look > Currencies turns them off.",
+	{ version = "2.1.108", lines = {
+		"Map: the open sea is drawn by its depths, lighter round the coasts and darker far out. The box round each continent is gone.",
+		"Map: zoomed all the way out, a few clouds drift over the map and lie along its edges. They leave as you zoom in.",
+		"Fixed: a game window with a saved place no longer lands on top of a second open one, like the Character window over the trade window or the dressing room.",
+		"Restock: with the Legacy talent Reagent Economy your class reagents are no longer counted or asked for.",
+		"Professions: a recipe that needs no reagents, like a poison with Reagent Economy, gets a count and a second Create button.",
+		"Quest Tracker: Quest Kind shows (Dungeon), (Elite), (Raid) or (PvP) after a quest's name.",
+		"Fixed (Oldschool): a nameplate's level badge moves and resizes as the Nameplate Designer places it.",
 	} },
-	{ version = "2.1.99", lines = {
-		"Map: boat and zeppelin times get more accurate the more people ride, and a measured loop is kept for good.",
-		"Map: a boat's tooltip says how far off its time may be. A less sure time no longer replaces a better one.",
+	{ version = "2.1.107", lines = {
+		"Nameplates: Cast Timer shows the seconds left on a cast at the end of the nameplate's cast bar (off at first, on the Cast bar tab).",
+		"Controller: a Lua error from any addon no longer ends in blocked buttons. In the controller UI MelloUI keeps errors out of the game's error window and lists them in /mellobug.",
+		"Map: the quest log shows a quest's kind after its name, as the game's own log does: (Dungeon), (Elite), (Raid) or (PvP).",
+		"Map: Fog Of War works on the painted map. Unexplored places lie under dark, drifting fog that blows away when you discover them.",
+		"Map: the areas inside a zone are named again, dimmer where you haven't been, and never on top of a mark.",
+		"Action Bars: an experience or reputation bar fitted to the action bars ends where the buttons end, frame included.",
+		"Mello's layout: a new arrangement (unit frames top left, buffs and debuffs above the bars, bars 3 and 4 beside the main bars) that fits more screens. Yours stays until you fit it again.",
+		"Fixed: an error at quest progress lines in some languages.",
 	} },
 }
 
@@ -213,11 +222,11 @@ local CHANGELOG = {
 -- setup does not have (a feature addon not loaded) leaves the line plain. Kept in step with CHANGELOG above, line by
 -- line (Tools/lint/check_whats_new.py: no version and no line here that is not there)
 local NEWS_GO = {
-	["2.1.103"] = { "=compatibility", "=compatibility", "=compatibility", "=compatibility", "=compatibility" },
-	["2.1.102"] = { "Nameplates.threatPet", false, "=map" },
-	["2.1.101"] = { "Meter.history", "Meter.history", "QuestTracker.itemButtons", "=nameplates" },
-	["2.1.100"] = { "BagWindow.currencies", "BagWindow.currencies" },
-	["2.1.99"] = { "=map", "=map" },
+	["2.1.111"] = { false, false, false, false, false },
+	["2.1.110"] = { "BagWindow.bulkMove", false },
+	["2.1.109"] = { false, "BagWindow.bulkMove", false },
+	["2.1.108"] = { "=map", "Map.clouds", false, false, "Tweaks.craftSeveral", "QuestTracker.questKind", false },
+	["2.1.107"] = { "Nameplates.castTimer", false, "=map", "Map.fog", "=map", "=bars", false, false },
 }
 local LINKS = {
 	{ "GitHub", "https://github.com/MelloCro/MelloUI" },
@@ -3626,8 +3635,11 @@ local function MakeRow(sec, r)
 		-- (0.19.9) a preview drawn from its `get` (a bar's shape): no value set
 		row, control = W.ShapeRow(sec, sec.y, r.name, hint, desc, get, o)
 	elseif t == "canvas" then
-		-- (0.20.0) a frame the module builds (the Group Frames' Designer)
+		-- (0.20.0) a frame the module builds (the Group Frames' Designer); (2.1.104) on the parchment, the rows it
+		-- builds there in ink as this page's own (W.Row: CONFIG.Paper)
+		o.paper = KIT and not sec.cogFor and CONFIG.Paper or nil
 		row, control = W.CanvasRow(sec, sec.y, RowH(r, sec), opt.build, o)
+		o.paper = nil
 		row.melloSec, row.melloJob, row.melloOnHeight = sec, sec.curN, CONFIG.CanvasHeight
 	elseif t == "colour" then
 		-- (0.20.0) a colour of the player's: a swatch, the wheel in a flyout

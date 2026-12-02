@@ -782,6 +782,7 @@ function L.Define(R, Link)
 	-- (0.21.1, the user: "modification to bank aswell" -- the bank by kind, inside the game's bank window: its switch on
 	-- the Bank pick, beside the bank's look; the kinds are the bags' Kinds list)
 	R("Windows", "Windows", "General", { BankPanel = "BagWindow.bank" }, { free = true })
+	R("Windows", "Windows", "Behaviour", { BankPanel = "BagWindow.bulkMove" }, { free = true })   -- (2.1.109: Deposit By Kind)
 	R("Windows", "Windows", "Look", { from = "windows" }, { name = "Painted Skin" })
 	-- (0.19.4, the options audit: under the whole window's parchment the character window's body is its own stone)
 	R("Windows", "Windows", "Look", { CharacterPanel = "CharacterPanel.windowBackground", BackpackPanel = "BackpackPanel.windowBackground", BankPanel = "BackpackPanel.windowBackground" }, { name = "Window Background", picture = true,
@@ -811,6 +812,8 @@ function L.Define(R, Link)
 	-- (0.22.0, a player's request: the split box's mouse wheel and ½, Tweaks' -- either look)
 	R("Windows", "Windows", "Behaviour", { StackSplitPanel = "Tweaks.splitWheel" })
 	R("Windows", "Windows", "Behaviour", { StackSplitPanel = "Tweaks.splitHalf" })
+	-- (2.1.108: Create Several, the count beside Create for a recipe that needs no reagents)
+	R("Windows", "Windows", "Behaviour", { ProfessionsPanel = "Tweaks.craftSeveral" })
 	-- (0.19.4, the options audit: UI Modifications' own, working without the
 	-- Fader, so here, not under the Fader's switch; the Fader links it)
 
@@ -1050,6 +1053,8 @@ function L.Define(R, Link)
 			{ when = { key = "Auras.nameplates", value = true, line = "Only with Your Debuffs on" } })
 	end
 	R("Nameplates", "enemies:swing", "Layout", "Nameplates.swingSize")   -- (2.1.19: the user, 50 - 200 %)
+	-- (2.1.107; Wolvegrimm: "cast timer on target nameplate") Cast Timer, each kind's own on its Cast bar tab
+	R("Nameplates", "enemies:cast", "Text", "Nameplates.castTimer")
 	R("Nameplates", "enemies:cast", "Layout", "Nameplates.castHeight", { name = "Height" })   -- (2.1.53: the user)
 	R("Nameplates", "enemies:auras", "General", "CooldownText.nameplates", { gate = NP_AREA })   -- (the Bars audit: Cooldown Timers' switch here)
 	-- (2.1.83) Friendly NPCs and Friendly players: each kind's own sizes (Modules/Nameplates.lua's M.KIND_OPTS under
@@ -1065,6 +1070,7 @@ function L.Define(R, Link)
 		R("Nameplates", el .. ":healthtext", "Text", p .. "HealthTextSize", { name = "Size" })
 		R("Nameplates", el .. ":healthpct", "Text", p .. "HealthPctSize", { name = "Size" })
 		R("Nameplates", el .. ":healthpct", "Layout", p .. "HealthPercentBeside", { name = "Percent Beside The Bar" })
+		R("Nameplates", el .. ":cast", "Text", p .. "CastTimer", { name = "Cast Timer" })   -- (2.1.107)
 		R("Nameplates", el .. ":cast", "Layout", p .. "CastHeight", { name = "Height" })
 	end
 	R("Nameplates", "friendly:name", "Look", "Nameplates.allyClassNames", { name = "Class Coloured Player Names" })   -- (2.1.88)
@@ -1569,6 +1575,7 @@ function L.Define(R, Link)
 	R("QuestTracker", "Quest Tracker", "Behaviour", "QuestTracker.nearestTurnIn", { when = OWN_LINES })   -- (2.1.50, Tereith's request)
 	R("QuestTracker", "Quest Tracker", "Behaviour", "QuestTracker.showDistance", { when = OWN_LINES })
 	R("QuestTracker", "Quest Tracker", "Behaviour", "QuestTracker.showXP", { when = OWN_LINES })   -- (2.1.39: the user)
+	R("QuestTracker", "Quest Tracker", "Behaviour", "QuestTracker.questKind", { when = OWN_LINES })   -- (2.1.108)
 	R("QuestTracker", "Quest Tracker", "Behaviour", "QuestTracker.turnInLine", { when = OWN_LINES })
 	R("QuestTracker", "Quest Tracker", "Behaviour", "QuestTracker.guideNext")   -- (the guide's steps: MelloUI's in both)
 	R("QuestTracker", "Quest Tracker", "Behaviour", "QuestTracker.scrollStep", { when = OWN_LINES })
@@ -1627,6 +1634,7 @@ function L.Define(R, Link)
 	R("Map", "Map", "General", "Map.dungeonMaps")
 	R("Map", "Map", "General", "Map.coords")   -- (2.1.41: yours and the mouse's, in the footer)
 	R("Map", "Map", "General", "Map.fog")   -- (2.1.42: Fog Of War)
+	R("Map", "Map", "General", "Map.clouds")   -- (2.1.108: the clouds near the world's zoom, MapClouds)
 	R("Map", "Map", "Behaviour", "Map.boatsShare")   -- (2.1.98: the boats' times, MapBoats)
 	R("Map", "Map", "Behaviour", "Map.boatsChannel")
 	R("Map", "Dungeon Info", "General", "DungeonInfo.!enabled", { name = "Dungeon Info" })
@@ -1653,6 +1661,20 @@ function L.Define(R, Link)
 	R("QualityOfLife", "Reminders", "General", "Reminders.remind_trainer")
 	R("QualityOfLife", "Reminders", "General", "Reminders.trainerClass")
 	R("QualityOfLife", "Reminders", "General", "Reminders.trainerProfession")
+	-- (2.1.105; the user: "move the section to be under Reminders in Quality of Life", then of Which Buffs: "should be
+	-- placed somewhere in picture 1, to have all of it under 1 category") every reminder by the portrait, the Widgets
+	-- module's (asleep with its switch while it is off): the bags, talents, buffs, weapon and tracking ones
+	-- (2.1.105, the user: "select a gear slot and set a enchant that they want to have on that slot") Gear Enchants and
+	-- Which Enchants after the weapon's
+	-- (2.1.106; the user: "pick and choose which buffs they want to get notified not having") Buffs By Name after Which
+	-- Buffs
+	for _, key in ipairs({ "bags", "bagsAt", "talents", "buffs", "groupBuffs", "buffPicks", "buffNames", "wellfed",
+		"weapon", "enchants", "enchantPicks" }) do
+		R("QualityOfLife", "Reminders", "General", "Widgets." .. key)
+	end
+	R("QualityOfLife", "Reminders", "General", "Widgets.tracking")
+	R("QualityOfLife", "Reminders", "General", "Widgets.trackPicks")
+	R("QualityOfLife", "Reminders", "General", "Widgets.trackNames")
 	R("QualityOfLife", "Reminders", "Look", "Reminders.glow")
 	R("QualityOfLife", "Reminders", "Layout", "Reminders.place")
 	R("QualityOfLife", "Reminders", "Layout", "Reminders.detached")
@@ -1674,9 +1696,9 @@ function L.Define(R, Link)
 	-- (0.16.0: the widget column's users and three more portrait reminders,
 	-- Modules/Widgets.lua; the column's lock is the Reminders module's)
 	R("QualityOfLife", "Widgets", "General", "Widgets.!enabled", { name = "Widgets" })
+	-- (2.1.105: the reminders by the portrait moved to the Reminders tab, above)
 	for _, key in ipairs({ "loot", "corpse", "timed", "summon", "resurrect", "ready", "threat", "whisper", "pet", "auction",
-		"craft", "cooldown", "questItem", "healer", "rare", "rareSound",
-		"bags", "bagsAt", "talents", "wellfed", "weapon", "buffs", "groupBuffs", "buffPicks" }) do   -- (2.1.28: Which Buffs)
+		"craft", "cooldown", "questItem", "healer", "rare", "rareSound" }) do
 		-- (0.19.4: the whisper row is raised by Chat's popup alone; 0.23.0: or the Minimal Chat View's whisper window)
 		R("QualityOfLife", "Widgets", "General", "Widgets." .. key, key == "whisper"
 			and { when = { any = { { key = "Chat.whisperPopup", value = true }, { key = "Chat.view", value = "minimal" } },
@@ -1761,6 +1783,8 @@ function L.Define(R, Link)
 	R("Animations", "Travel", "General", "Route.markerWisp")
 	R("Animations", "Travel", "General", "Route.arriveLight")
 	R("Animations", "Travel", "General", "Map.waves")   -- (2.1.98: the painted map's waves)
+	R("Animations", "Travel", "General", "Map.fogMotion")   -- (2.1.107: the map fog's drift and its blowing away)
+	R("Animations", "Travel", "General", "Map.cloudMotion")   -- (2.1.108: the map clouds' drift)
 
 	-- Voice Over (header: its module's switch)
 	R("VoiceOver", "Reading", "General", "VoiceOver.gossip")
