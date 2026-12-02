@@ -2136,6 +2136,24 @@ local function LayKinds()
 	return height
 end
 
+-- (fork) the window protected in a fight (its slot buttons make it so): the game blocks its SetWidth / SetHeight /
+-- Show there, so the size waits for the fight's end (M.waiting: PLAYER_REGEN_ENABLED lays it again)
+local function Locked(frame)
+	return InCombatLockdown() and frame:IsProtected() and true or false
+end
+local function Size(frame, w, h)
+	if Locked(frame) then
+		M.waiting = true
+		return
+	end
+	if w then
+		frame:SetWidth(w)
+	end
+	if h then
+		frame:SetHeight(h)
+	end
+end
+
 -- the bag window laid: its grid, its kinds, its height, the Sell Junk button
 function M:Layout()
 	if not win.frame then
@@ -2146,7 +2164,7 @@ function M:Layout()
 	FitSearch()
 	Grid()
 	Insets()
-	win.frame:SetWidth(G.WIDTH)
+	Size(win.frame, G.WIDTH)
 	Move.Before()   -- (0.22.1: whether this layout glides)
 	local height = LayKinds()
 	Move.After()
@@ -2157,7 +2175,7 @@ function M:Layout()
 		win.expiryAt = recentEnds
 		C_Timer.After(math.max(recentEnds - GetTime(), 0) + 0.2, RecentEnded)
 	end
-	win.frame:SetHeight(G.TOP + math.max(height, G.SLOT) + G.FOOT_NOW)
+	Size(win.frame, nil, G.TOP + math.max(height, G.SLOT) + G.FOOT_NOW)
 	-- the Sell Junk button on Junk's heading, at a vendor
 	local sell = win.sell
 	if SellShown() and S.headings.junk.laid then
@@ -3342,6 +3360,15 @@ function M:Open()
 	local f = win.frame or Build()
 	if f:IsShown() then
 		self:Layout()
+		return
+	end
+	-- (fork) a protected window can't be shown in a fight: said, not tried (the game would block it)
+	if Locked(f) then
+		-- (one key opens every bag: said once a second)
+		if (M.saidLocked or 0) + 1 < GetTime() then
+			M.saidLocked = GetTime()
+			UIErrorsFrame:AddMessage("MelloUI: bags can't open in combat yet", 1, 0.1, 0.1)
+		end
 		return
 	end
 	f:Show()
