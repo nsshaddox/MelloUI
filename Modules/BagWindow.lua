@@ -2154,6 +2154,110 @@ function M.Size(frame, w, h)
 	end
 end
 
+-- (fork, diagnosis) what makes the window protected, said in chat once a session: the window itself, a piece
+-- inside it protected on its own, or a protected frame elsewhere anchored onto it or a piece of it
+function M.WhyLocked(f)
+	local out = {}
+	local function Say(s)
+		out[#out + 1] = s
+	end
+	local function Name(x)
+		return (x.GetDebugName and x:GetDebugName()) or (x.GetName and x:GetName()) or tostring(x)
+	end
+	local function Inside(x)
+		local n = 0
+		while x and n < 30 do
+			if x == f then
+				return true
+			end
+			x = x.GetParent and x:GetParent()
+			n = n + 1
+		end
+		return false
+	end
+	local p, e = f:IsProtected()
+	Say("window protected=" .. tostring(p) .. " explicit=" .. tostring(e))
+	local function Walk(x, d)
+		for _, c in ipairs({ x:GetChildren() }) do
+			local _, ce = c:IsProtected()
+			if ce then
+				Say("inside: " .. Name(c))
+			end
+			if d < 6 then
+				Walk(c, d + 1)
+			end
+		end
+	end
+	Walk(f, 1)
+	-- the protection's trail: the deepest protected pieces (none of their own children protected), then every frame
+	-- anchored on such a piece (whatever it is)
+	local leaves = {}
+	local function Trail(x, d)
+		local any = false
+		for _, c in ipairs({ x:GetChildren() }) do
+			if c:IsProtected() then
+				any = true
+				if d < 8 then
+					Trail(c, d + 1)
+				end
+			end
+		end
+		if not any and x ~= f and #leaves < 6 then
+			leaves[#leaves + 1] = x
+			Say("protected piece: " .. Name(x) .. " (parent " .. Name(x:GetParent()) .. ")")
+		end
+	end
+	Trail(f, 1)
+	if #leaves == 0 then
+		Say("no protected piece inside")
+	end
+	local fr2, seen2 = EnumerateFrames(), 0
+	while fr2 and seen2 < 200000 do
+		seen2 = seen2 + 1
+		pcall(function()
+			if fr2.IsForbidden and fr2:IsForbidden() then
+				return
+			end
+			for i = 1, (fr2:GetNumPoints() or 0) do
+				local _, rel = fr2:GetPoint(i)
+				for _, leaf in ipairs(leaves) do
+					if rel == leaf or (rel == f and fr2:IsProtected()) then
+						local pp, pe = fr2:IsProtected()
+						Say("on " .. Name(rel) .. ": " .. Name(fr2) .. " protected=" .. tostring(pp) .. "/" .. tostring(pe))
+						return
+					end
+				end
+			end
+		end)
+		fr2 = EnumerateFrames(fr2)
+	end
+	local fr, seen = EnumerateFrames(), 0
+	while fr and seen < 200000 do
+		seen = seen + 1
+		-- (the game's forbidden frames can't be asked: passed by)
+		pcall(function()
+			if fr.IsForbidden and fr:IsForbidden() then
+				return
+			end
+			local _, fe = fr:IsProtected()
+			if fe and not Inside(fr) then
+				for i = 1, (fr:GetNumPoints() or 0) do
+					local _, rel = fr:GetPoint(i)
+					if rel and rel ~= UIParent and Inside(rel) then
+						Say("anchored on it: " .. Name(fr) .. " -> " .. Name(rel))
+						break
+					end
+				end
+			end
+		end)
+		fr = EnumerateFrames(fr)
+	end
+	M.whyLocked = out
+	for i = 1, math.min(#out, 20) do
+		DEFAULT_CHAT_FRAME:AddMessage("|cffff8040MelloUI bags:|r " .. out[i])
+	end
+end
+
 -- the bag window laid: its grid, its kinds, its height, the Sell Junk button
 function M:Layout()
 	if not win.frame then
@@ -3368,6 +3472,13 @@ function M:Open()
 		if (M.saidLocked or 0) + 1 < GetTime() then
 			M.saidLocked = GetTime()
 			UIErrorsFrame:AddMessage("MelloUI: bags can't open in combat yet", 1, 0.1, 0.1)
+		end
+		if not M.toldWhy then
+			M.toldWhy = true
+			local ok, err = pcall(M.WhyLocked, f)
+			if not ok then
+				DEFAULT_CHAT_FRAME:AddMessage("|cffff8040MelloUI bags:|r check failed: " .. tostring(err))
+			end
 		end
 		return
 	end

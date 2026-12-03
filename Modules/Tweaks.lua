@@ -412,7 +412,16 @@ local function PositionBagSlots()
 		return
 	end
 	holder:ClearAllPoints()
-	holder:SetPoint("TOPRIGHT", anchor, "BOTTOMRIGHT", -4 / SLOT_SCALE, -4 / SLOT_SCALE)
+	-- (fork) under MelloUI's bag window: placed at its corner on the screen, not anchored on it -- the slots are
+	-- secure buttons, and a holder anchored on the window made the window protected, so the game blocked opening
+	-- and sizing it in a fight (laid again on each 'bagwindow' layout, so it follows the window)
+	local right, bottom = anchor:GetRight(), anchor:GetBottom()
+	if anchor == (ns.BagWindowShown and ns.BagWindowShown()) and right and bottom then
+		local k = anchor:GetEffectiveScale() / holder:GetEffectiveScale()
+		holder:SetPoint("TOPRIGHT", UIParent, "BOTTOMLEFT", right * k - 4 / SLOT_SCALE, bottom * k - 4 / SLOT_SCALE)
+	else
+		holder:SetPoint("TOPRIGHT", anchor, "BOTTOMRIGHT", -4 / SLOT_SCALE, -4 / SLOT_SCALE)
+	end
 	holder:Show()
 end
 
