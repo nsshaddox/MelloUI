@@ -2,9 +2,9 @@
 ## Title: |cff9b8cffMello|rUI Oldschool
 ## Notes: MelloUI's painted look, the hand-painted reskin: the game's windows on painted stone and parchment, the painted frames, bars, borders and minimap. Its settings are on MelloUI's Oldschool page (/mello); untick it here to not load it at all.
 ## Author: Mello
-## Version: 2.1.115
+## Version: 2.1.116
 ## Dependencies: MelloUI
-## X-MelloUI-Feature: CharacterPanel DialogPanel MacroPanel EditModePanel AddonListPanel OptionsPanel QuestDialogPanel MerchantPanel AuctionHousePanel TrainerPanel TabardPanel TaxiPanel MailPanel BankPanel GuildBankPanel TradePanel LootPanel ItemTextPanel CharterPanel InspectPanel DressUpPanel BarberShopPanel SocketingPanel StablePanel PvPPanel BattlefieldMapPanel ReadyPanel StackSplitPanel ColorPickerPanel CalendarPanel ClockPanel ChannelPanel HelpPanel ProfessionsPanel SpellBookPanel LegacyPanel QuestLogPanel GuildPanel GroupFinderPanel CollectionsPanel UnitFramePanel CastBarPanel RaidFramePanel ActionBarPanel BackpackPanel MinimapKit TrackerPanel SocialPanel ChatPanel DamageMeterPanel TooltipPanel NameplatePanel
+## X-MelloUI-Feature: CharacterPanel DialogPanel MacroPanel EditModePanel AddonListPanel OptionsPanel QuestDialogPanel MerchantPanel AuctionHousePanel TrainerPanel TabardPanel TaxiPanel MailPanel BankPanel GuildBankPanel TradePanel LootPanel ItemTextPanel CharterPanel InspectPanel DressUpPanel BarberShopPanel SocketingPanel StablePanel PvPPanel BattlefieldMapPanel ReadyPanel StackSplitPanel ColorPickerPanel CalendarPanel ClockPanel ChannelPanel HelpPanel ProfessionsPanel SpellBookPanel LegacyPanel QuestLogPanel GuildPanel GroupFinderPanel CollectionsPanel UnitFramePanel CastBarPanel RaidFramePanel ActionBarPanel BackpackPanel MinimapKit TrackerPanel SocialPanel ChatPanel DamageMeterPanel TooltipPanel ChatBubblePanel NameplatePanel
 ## X-MelloUI-Package: separate
 ## X-Curse-Project-ID: 1754359
 ## IconTexture: Interface\AddOns\MelloUI_Oldschool\Media\LogoIcon.tga
@@ -17,6 +17,9 @@ Oldschool.lua
 Media\Shipped.lua
 # (1.2.4) Oldschool's own painted icons (style B): their size copies' list, registered with MelloUI.Icons
 Media\IconSizes.lua
+# (2.1.116) the controls in the Book's look: their art's numbers (Tools/make_book_controls.py), handed to MelloUI's
+# widget set (MelloUI.Widgets.BookControls), which draws them on MelloUI's own controls while this look dresses
+Media\ControlsBook.lua
 
 # the painted engine, the painted parts of UI Modifications, Dark Mode and the quest ink, then the painted skins
 # of the game's windows and HUD (MelloUI.toc's order before stage I's step 2b)
@@ -82,11 +85,18 @@ Modules\CastBarPanel.lua
 Modules\RaidFramePanel.lua
 Modules\ActionBarPanel.lua
 Modules\BackpackPanel.lua
+# (2.1.116) the minimap's chart: its numbers (Tools/make_minimap_chart.py), then what lays them
+Media\MinimapChart.lua
 Modules\MinimapKit.lua
 Modules\TrackerPanel.lua
 Modules\SocialPanel.lua
 Modules\ChatPanel.lua
 Modules\DamageMeterPanel.lua
+# (2.1.116) the book tooltip: its numbers (Tools/make_book_tooltip.py), then what lays them
+Media\TooltipBook.lua
 Modules\TooltipPanel.lua
+# (2.1.116) the book's chat bubbles: their numbers (Tools/make_book_bubble.py), then what lays them
+Media\BubbleBook.lua
+Modules\ChatBubblePanel.lua
 Modules\NameplatePanel.lua
 Modules\WidgetPanel.lua

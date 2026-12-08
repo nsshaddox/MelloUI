@@ -1245,16 +1245,37 @@ end
 --   MelloUI.FaceGlyphs   Modules/Fonts.lua's family side (its Glyph): the face for Latin (and Cyrillic where it has
 --       those letters), the game's own faces for the other alphabets, the text's own look kept. Until it is in, or
 --       on a client without families: SetFont.
+-- (2.1.116; seen in a client started cold, 2026-12-06: "Error in module 'Chat' (OnEnable): FontString:SetText(): Font
+-- not set") A text is never left without any font: one that had none and could not take its face yet (a string made
+-- bare, the face's file not read at the login's first frames) wears `object`'s or GameFontNormal's own face until
+-- the caller's next try, so writing to it is no error. SetFont, not SetFontObject: the text's colour, shadow and
+-- alignment stay its own. The answer stays false: the face asked for is not on it.
 --------------------------------------------------------------------------------
 
 function MelloUI:SetFace(fs, face, size, flags, object)
 	flags = type(flags) == "string" and flags or ""
 	local glyphs = self.FaceGlyphs
+	local done
 	if glyphs then
-		return glyphs(fs, face, size, flags, object)
+		done = glyphs(fs, face, size, flags, object)
+	else
+		local ok, set = pcall(fs.SetFont, fs, face, size, flags)
+		done = ok and set ~= false
 	end
-	local ok, set = pcall(fs.SetFont, fs, face, size, flags)
-	return ok and set ~= false
+	if not done then
+		local ok, has = pcall(fs.GetFont, fs)
+		if ok and not Safe.IsSecret(has) and has == nil then
+			local stand = type(object) == "table" and object or rawget(_G, "GameFontNormal")
+			local okS, path, own = pcall(function() return stand:GetFont() end)
+			if okS and type(path) == "string" and not Safe.IsSecret(path) then
+				local okF, set = pcall(fs.SetFont, fs, path, size, flags)
+				if not okF or set == false then
+					pcall(fs.SetFont, fs, path, own, flags)   -- (a size the client refuses: the stand-in's own)
+				end
+			end
+		end
+	end
+	return done
 end
 
 --------------------------------------------------------------------------------
@@ -1748,6 +1769,13 @@ end
 --                       "notice_fail" (MelloUI:Announce, on the Master channel)
 --     the user's own:   "marker" (Route's World Marker as it changes), "rare"
 --                       (the Rare Alert: a rare spotted, on the Master channel)
+--     each look's own:  "dungeon_call" (2.1.116: a Dungeon Call arriving; Modern's
+--                       file, Oldschool's, the game's kit under the Default skin)
+--     the talents':     "talent_spend", "talent_refund", "talent_apply",
+--                       "talent_done", "talent_spec" (2.1.116: the book's
+--                       Talents page, the game's own kits)
+--     the book's turn:  "book_turn", "book_riffle2", "book_riffle3" (2.1.116:
+--                       a leaf, a far jump's two or three; recordings)
 -- Every MelloUI window plays its UI sounds through here, never PlaySound
 -- itself (audit, 2026-09-24: Dynamic UI, Voice Over, the Quest List and the
 -- mover each called it directly; Tools/lint/check_panels.py holds it).
@@ -1799,10 +1827,32 @@ do
 		-- is on, so its alert, as the box's OnShow played it (Custom Sounds'
 		-- hook swaps in its bell)
 		ready_check    = { kit = "READY_CHECK" },
+		-- (2.1.116) a Dungeon Call arriving (MelloUI_DungeonCall; the user's picks of 2026-12-03: Modern's "3", a
+		-- fanfare and a crowd's charge; Oldschool's "C", war drums and the same charge): each look its own sound
+		-- (skinned: Oldschool's `oldschool` file, the Default skin the game's kit: the queue horn, the user's "C",
+		-- heard in game 2026-12-04), on the Master channel so it is heard
+		dungeon_call   = { file = "SFX\\Modern_DungeonCall.ogg", oldschool = "SFX\\DungeonCall.ogg",
+			kit = "PVP_THROUGH_QUEUE", alt = "RAID_WARNING", channel = "Master", skinned = true },
+		-- (2.1.116) the book's Talents page (MelloUI_Book): the game's own talent sounds, as its talent window plays
+		-- them (a rank learned, one taken back, Apply Changes, the change done, another spec activated)
+		talent_spend   = { kit = "UI_CLASS_TALENT_NODE_SPEND", alt = "IG_MAINMENU_OPTION_CHECKBOX_ON" },
+		talent_refund  = { kit = "UI_CLASS_TALENT_NODE_REFUND", alt = "IG_MAINMENU_OPTION_CHECKBOX_OFF" },
+		talent_apply   = { kit = "UI_CLASS_TALENT_APPLY_CHANGES", alt = "IG_MAINMENU_OPTION" },
+		talent_done    = { kit = "UI_CLASS_TALENT_APPLY_COMPLETE", alt = "IG_MAINMENU_OPTION" },
+		talent_spec    = { kit = "UI_CLASS_TALENT_SPEC_ACTIVATE", alt = "IG_MAINMENU_OPTION" },
+		-- (2.1.116) the book's page turn (MelloUI_Book/BookTurn.lua; the user's picks of 2026-12-06, "T2, R3"): one
+		-- leaf, then two or three leaves of a far jump, each slap on its leaf's landing -- a CC0 recording
+		-- (pierreluclandry, Freesound 840192) cut to the leaf by the sketch's rec_cut.py
+		book_turn      = { file = "SFX\\Book_PageTurn.ogg", kit = "IG_ABILITY_PAGE_TURN", alt = "IG_MAINMENU_OPTION" },
+		book_riffle2   = { file = "SFX\\Book_PageRiffle2.ogg", kit = "IG_ABILITY_PAGE_TURN", alt = "IG_MAINMENU_OPTION" },
+		book_riffle3   = { file = "SFX\\Book_PageRiffle3.ogg", kit = "IG_ABILITY_PAGE_TURN", alt = "IG_MAINMENU_OPTION" },
 	}
 	for _, sound in pairs(SOUNDS) do
 		if sound.file then
 			sound.path = SOUND_PATH .. sound.file
+		end
+		if sound.oldschool then
+			sound.oldPath = SOUND_PATH .. sound.oldschool
 		end
 	end
 
@@ -1828,8 +1878,15 @@ do
 		-- soft clicks give way to the kit they stand for: the game's own click (Custom Sounds, which plays nothing
 		-- then, leaves the kit be)
 		local game = custom == "game" or (sound.soft and self.SoundSet and self:SoundSet() == "game")
-		if sound.path and not game then
-			local ok, played = pcall(PlaySoundFile, sound.path, "SFX")
+		local path = sound.path
+		-- (2.1.116) a sound of each look's own (skinned): Oldschool's file, the Default skin's the game's kit
+		if sound.skinned and self.Skin then
+			local skin = self.Skin.Current()
+			game = game or skin == "default"
+			path = skin == "oldschool" and sound.oldPath or path
+		end
+		if path and not game then
+			local ok, played = pcall(PlaySoundFile, path, sound.skinned and sound.channel or "SFX")
 			if ok and played then
 				return
 			end
@@ -4360,6 +4417,10 @@ local function CopyFrame()
 	scroll:SetPoint("TOPLEFT", body, "TOPLEFT", 10, -8)
 	scroll:SetPoint("BOTTOMRIGHT", body, "BOTTOMRIGHT", -30, 8)
 	f.scroll = scroll
+	-- (2.1.116: the game's classic bar, as the configurator's page has; the Book's groove and knob in Oldschool's look)
+	if W.BookScrollBar and scroll.ScrollBar then
+		W.BookScrollBar(scroll.ScrollBar)
+	end
 	local edit = CreateFrame("EditBox", "MelloUICopyEdit", scroll)
 	edit:SetMultiLine(true)
 	edit:SetAutoFocus(false)
@@ -4559,6 +4620,10 @@ MelloUI.Features = {
 	Map = { addon = "MelloUI_Map", title = "Map" },
 	-- (1.2.0, docs/plans/dungeon-info.md) Dungeon Info: the map's column, a dungeon's bosses and loot
 	DungeonInfo = { addon = "MelloUI_DungeonInfo", title = "Dungeon Info" },
+	-- (2.1.116, docs/plans/dungeon-call.md) Dungeon Call: your group finder listing calls the MelloUI players who fit
+	DungeonCall = { addon = "MelloUI_DungeonCall", title = "Dungeon Call" },
+	-- (2.1.116, docs/plans/universal-book.md) the book: MelloUI's own Character window in place of the game's
+	Book = { addon = "MelloUI_Book", title = "Book" },
 	-- (one look, stage I) the painted reskin, MelloUI_Oldschool: every module
 	-- of its painted skins (its TOC's '## X-MelloUI-Feature:' line names them)
 	CharacterPanel = { addon = "MelloUI_Oldschool", title = "Oldschool" },
@@ -4612,6 +4677,7 @@ MelloUI.Features = {
 	ChatPanel = { addon = "MelloUI_Oldschool", title = "Oldschool" },
 	DamageMeterPanel = { addon = "MelloUI_Oldschool", title = "Oldschool" },
 	TooltipPanel = { addon = "MelloUI_Oldschool", title = "Oldschool" },
+	ChatBubblePanel = { addon = "MelloUI_Oldschool", title = "Oldschool" },
 	NameplatePanel = { addon = "MelloUI_Oldschool", title = "Oldschool" },
 }
 
@@ -5239,20 +5305,21 @@ end
 -- more than 0.13.7's did (Modules/KitShade.lua: the UI shade's partners of
 -- the HUD, whose first show is the login).
 --   MelloUI:LoggingIn() -> true while they last
---   MelloUI:AfterLogin(fn)  fn() once they are over (at once outside them);
+--   MelloUI:AfterLogin(fn, label)  fn() once they are over (at once outside them);
+--                           `label`: its name in /melloperf load (each one's cost there);
 --                           each fn once however often asked, in the order
 --                           they came, each in its own pcall
 -- One timer (C_Timer.After) per session; nothing polls.
 --------------------------------------------------------------------------------
 
 local LOGIN_SETTLE = 3
-local login = { going = false, timed = false, waiting = {} }
+local login = { going = false, timed = false, waiting = {}, labels = {} }
 
 function MelloUI:LoggingIn()
 	return login.going
 end
 
-function MelloUI:AfterLogin(fn)
+function MelloUI:AfterLogin(fn, label)
 	if not login.going then
 		fn()
 		return
@@ -5264,6 +5331,7 @@ function MelloUI:AfterLogin(fn)
 		end
 	end
 	waiting[#waiting + 1] = fn
+	login.labels[#waiting] = label
 end
 
 --------------------------------------------------------------------------------
@@ -5311,7 +5379,12 @@ end
 local function LoginSettled()
 	login.Lift()   -- (the curtain's last moment, whatever happened)
 	login.going = false
-	local waiting = login.waiting
+	local waiting, labels = login.waiting, login.labels
+	-- (2.1.116: each one's cost in /melloperf load -- Core/Perf.lua's LoginStep, the clock and the heap after each)
+	local Tell = MelloUI.Perf and MelloUI.Perf.LoginStep
+	if Tell then
+		Tell("the login settled: the work that waited for it")
+	end
 	for i = 1, #waiting do
 		local fn = waiting[i]
 		waiting[i] = nil
@@ -5319,6 +5392,10 @@ local function LoginSettled()
 		if not ok then
 			geterrorhandler()(err)
 		end
+		if Tell then
+			Tell("after the login: " .. (labels[i] or ("function " .. i)))
+		end
+		labels[i] = nil
 	end
 end
 
@@ -7539,7 +7616,7 @@ MelloUI:SetScript("OnEvent", function(self, event, arg1, arg2)
 		self:CharacterProfileAtLogin()
 		self:AfterLogin(function()
 			self:ProfileEditModeAtLogin()
-		end)
+		end, "Core: the profile's Edit Mode layout")
 		-- (2.1.55) Controller Forever: MelloUI's rows in its two tables as this character's settings say, now that they
 		-- are read (Core/ControllerForever.lua put every row in while its file loaded)
 		local controller = rawget(self, "ControllerForever")

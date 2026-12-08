@@ -47,7 +47,7 @@
 --                            must be named); held while a question of
 --                            MelloUI:Confirm is shown
 --     mover = { key, anchor, default, save, reset, min, max, base, plainDrag,
---               label, page, group, placeholder, resize },
+--               label, page, group, placeholder, resize, locked },
 --                            MelloUI:RegisterMover(frame, shell.grab, ...)
 --                            with the crest kept on the screen with it; no
 --                            default: centred. label / page / group /
@@ -84,6 +84,12 @@
 --                            rail (Oldschool: its dressing's Frame, no page stone). shell:Look() -> "modern" |
 --                            "default" | "oldschool", shell:PaintingSpec() its spec; the OnKit listeners run at a
 --                            Default / Modern switch too (MelloUI.Skin), `on` unchanged
+--     bare = true,           (2.1.116, MelloUI_Book; the user, 2026-12-04: "the windows are 1 background with the stats
+--                            and functionality on top") with painting: the painting is the whole window, its edge
+--                            and corners painted in -- no rim, no shade band and no kit rail round it
+--     cover = true,          (2.1.116, MelloUI_Book's backpack: docs/plans/backpack-oldschool.md) another dressing
+--                            stands in for the kit's while the kit's look is on (shell:Cover): the kit's dressing
+--                            not made, its anchors hidden, the close and the drag band the cover's to lay
 --     fit = true,            scaled down to fit the screen (never up, not
 --                            while the mover holds the user's scale), on
 --                            every show and UI scale change
@@ -127,6 +133,15 @@
 --                                hidden window reads Kit:IsOn(area) again on
 --                                its next show
 --   shell:Fit()   shell:SetEscape(on)
+--   shell:Cover(on[, grab])      (2.1.116) another dressing stands in for the
+--                                kit's while the kit's look is on (on), or
+--                                the kit's back (off): covered, the kit's
+--                                reps are off, its dressing waits in the
+--                                queue, its anchors (shell:Painted) hide,
+--                                the close stays where the cover lays it,
+--                                the drag band reaches `grab` (a negative
+--                                y) and nothing reaches past the edges
+--                                (Overhang). shell.covered: the state
 --   shell:SetBackground(value)   the page's piece (opts.background) laid
 --                                again: `value` a new choice, nil the
 --                                window's own read again (a window without
@@ -367,7 +382,7 @@ function Shell:Replace(region, opts)
 	local rep = Kit:Replace(region, opts)
 	if rep then
 		self.reps[#self.reps + 1] = rep
-		if self.kit then
+		if self.kit and not self.covered then
 			rep:Enable()
 		end
 	end
@@ -392,7 +407,7 @@ local function Reported(ok, ...)
 end
 
 function Shell:Kit(fn, ...)
-	if self.kit then
+	if self.kit and not self.covered then
 		return Reported(pcall(fn, Kit, ...))
 	end
 	local q = self.queue
@@ -478,8 +493,8 @@ end
 -- puts it)
 function Shell:LayClose()
 	local close = self.close
-	if not close then
-		return
+	if not close or (self.kit and self.covered) then
+		return   -- (covered: where the cover lays it)
 	end
 	close:ClearAllPoints()
 	if self.game then
@@ -510,7 +525,7 @@ end
 function Shell:Painted(region)
 	if region then
 		self.paintedOnly[#self.paintedOnly + 1] = region
-		region:SetShown(self.kit)
+		region:SetShown(self.kit and not self.covered)
 	end
 	return region
 end
@@ -807,7 +822,7 @@ function Shell:LayGrab()
 	local grab = self.grab
 	grab:ClearAllPoints()
 	grab:SetPoint("TOPLEFT", self.frame, "TOPLEFT", 0, 0)
-	local foot = self.kit and self.grabBottom or self.flatGrab
+	local foot = self.kit and (self.covered and self.coverGrab or self.grabBottom) or self.flatGrab
 	if self.game then
 		foot = -MelloUI.Skin.WINDOW.bar   -- (the game's window frame: its title bar)
 	end
@@ -857,11 +872,11 @@ function Shell:BuildPainting()
 	Kit:Paint(title, "selectedTrim", "text")
 	self.title = title
 	local Rims = rawget(MelloUI, "Rims")
-	if type(Rims) == "table" and Rims.Add then
+	if type(Rims) == "table" and Rims.Add and not self.bare then
 		local shell = self
 		Rims:Add(frame, { shown = function() return not shell.kit end })
 	end
-	local shade = MelloUI.Shade and MelloUI.Shade:Band(frame, FLAT.SHADE)
+	local shade = not self.bare and MelloUI.Shade and MelloUI.Shade:Band(frame, FLAT.SHADE)
 	if shade then
 		shade:Anchor(frame)
 		self.shade = shade
@@ -915,6 +930,15 @@ function Shell:LayPainting()
 	end
 end
 
+-- (2.1.116, MelloUI_Book's pages) another painting for the same window, the same size: laid now when it is built
+-- (else at its first open)
+function Shell:SetPainting(painting)
+	self.painting = painting
+	if self.paintingBuilt then
+		self:LayPainting()
+	end
+end
+
 -- MelloUI.Skin's follower (the painted windows'): Default <-> Modern -- the look laid again, the window's listeners told
 -- (the kit's look unchanged)
 function Shell.SkinSwitched(shell)
@@ -963,7 +987,8 @@ function Shell:Switch(on)
 	if not self.game then
 		self:LevelOwn()
 	end
-	if on then
+	-- (2.1.116: covered, another dressing stands in for the kit's -- its reps off, its anchors hidden: shell:Cover)
+	if on and not self.covered then
 		-- (the kit's anchors shown first: its reps and its dressing stand on them)
 		for i = 1, #painted do
 			painted[i]:SetShown(true)
@@ -984,7 +1009,7 @@ function Shell:Switch(on)
 		for i = 1, #painted do
 			painted[i]:SetShown(false)
 		end
-		if not self.painting then
+		if not on and not self.painting then
 			self:BuildModern()
 			-- (after the plates' own switch -- off, the title and the close back where they found them: 0.20.1)
 			if self.game then
@@ -1023,6 +1048,21 @@ function Shell:SetKit(on)
 	self:Switch(on)
 	if self.fit then
 		self:Fit()
+	end
+end
+
+-- (2.1.116, MelloUI_Book's backpack) another dressing stands in for the kit's while the kit's look is on, or the kit's
+-- back; `grab`: the drag band's foot meanwhile (a negative y). Laid again now while the kit's look is on
+function Shell:Cover(on, grab)
+	on = on and true or false
+	self.coverGrab = tonumber(grab) or self.coverGrab
+	if on == (self.covered or false) then
+		self:LayGrab()
+		return
+	end
+	self.covered = on
+	if self.kit then
+		self:Switch(true)
 	end
 end
 
@@ -1078,7 +1118,7 @@ function Shell:Overhang()
 		local out = MelloUI.Skin.WINDOW.out
 		return out[1], out[2], out[3], out[4]
 	end
-	if not self.kit then
+	if not self.kit or self.covered then
 		return 0, 0, 0, 0
 	end
 	local out = Kit:OuterRailOutset()
@@ -1258,7 +1298,7 @@ function Kit:OwnWindow(frame, opts)
 		frame = frame, area = opts.area, kit = self:IsOn(opts.area) and true or false,
 		reps = {}, queue = {}, plains = {}, onKit = {}, bounds = {}, paintedOnly = {}, modernOnly = {}, game = false,
 		fit = opts.fit and true or false, sounds = opts.sounds and true or false,
-		background = opts.background,
+		background = opts.background, covered = opts.cover and true or false,
 		-- (the modern look's: its content inset, the drag band of each look)
 		inset = tonumber(opts.inset) or FLAT.IN, grabBottom = opts.grabBottom or GRAB_BOTTOM, flatGrab = -FLAT.STRIP,
 	}, Shell)
@@ -1427,7 +1467,7 @@ function Kit:OwnWindow(frame, opts)
 			key = mover.key, anchor = mover.anchor, default = mover.default or Centre, save = mover.save, reset = mover.reset,
 			min = mover.min, max = mover.max, base = mover.base, plainDrag = mover.plainDrag, with = shell.bounds,
 			label = mover.label, page = mover.page, group = mover.group, placeholder = mover.placeholder,
-			resize = mover.resize,
+			resize = mover.resize, locked = mover.locked,
 		})
 	end
 
@@ -1466,6 +1506,7 @@ end
 function Kit:OwnPaintedWindow(shell, opts)
 	local frame = shell.frame
 	shell.painting = opts.painting
+	shell.bare = opts.bare and true or false
 	shell.titleText = opts.title
 	shell.emblemTexture = opts.emblem or LOGO
 	local grab = CreateFrame("Frame", nil, frame)
@@ -1492,13 +1533,13 @@ function Kit:OwnPaintedWindow(shell, opts)
 			key = mover.key, anchor = mover.anchor, default = mover.default or Centre, save = mover.save, reset = mover.reset,
 			min = mover.min, max = mover.max, base = mover.base, plainDrag = mover.plainDrag, with = shell.bounds,
 			label = mover.label, page = mover.page, group = mover.group, placeholder = mover.placeholder,
-			resize = mover.resize,
+			resize = mover.resize, locked = mover.locked,
 		})
 	end
 	shell:BuildPainting()
 	shell.paintingBuilt = true
 	local dress = Kit.__.ShellDress
-	if dress then
+	if dress and not shell.bare then
 		shell:Kit(dress.Frame, shell)
 	end
 	shell:LayPainting()
@@ -1611,9 +1652,12 @@ end
 -- because of an AddOn" (ADDON_ACTION_BLOCKED); with the answer first it goes. The user's picture: a white scroll,
 -- "the game did not let MelloUI throw ... away" at every try -- no white item could ever go through the question.
 -- An answer that throws still closes the dialog: its error is handed to the game's handler after.
+local ConfirmSecureOff   -- (below)
+
 local function Answer(accepted, index)   -- index: the choice picked (opts.choices)
 	local opts = confirm.opts
 	confirm.opts = nil
+	ConfirmSecureOff()
 	local fn
 	if opts then
 		local choice = index and type(opts.choices) == "table" and opts.choices[index]
@@ -1737,6 +1781,103 @@ local function BuildConfirm()
 	shell:OnKit(ConfirmLay)
 end
 
+-- (2.1.116, MelloUI_Book's More: the game's Use of a worn item, from the pad's Y) a choice that acts securely
+-- (choice.secure = { attribute = value, ... }: a SecureActionButtonTemplate's, type "item" and item "13" -- the worn
+-- trinket's use, which plain code may not do): a secure button of the dialog's own (MelloUIConfirmSecure, made at the
+-- first such question) laid over that choice's row, set out of a fight. The mouse clicks it; the pad's A on the row
+-- clicks it too (the dialog's `target`, MelloUI.Gamepad); its click answers the question as the row's would. On
+-- UIParent, not in the dialog (a dialog with a protected child could not be hidden in a fight); hidden with the
+-- question, and as a fight starts (the row then does nothing). Never laid in a fight
+local function ConfirmSecure_PostClick(self)
+	if confirm.opts and self.index then
+		Answer(true, self.index)
+	end
+end
+
+local function ConfirmSecure_OnEnter(self)
+	local row = self.row
+	local fn = row and row:GetScript("OnEnter")
+	if fn then
+		fn(row)
+	end
+end
+
+local function ConfirmSecure_OnLeave(self)
+	local row = self.row
+	local fn = row and row:GetScript("OnLeave")
+	if fn then
+		fn(row)
+	end
+end
+
+local function ConfirmSecure_OnEvent(self)
+	self:Hide()   -- (PLAYER_REGEN_DISABLED: the last moment before the fight's lock)
+	self.row, self.index = nil, nil
+end
+
+ConfirmSecureOff = function()
+	local s = confirm.secure
+	if not s or InCombatLockdown() then
+		return
+	end
+	for k in pairs(s.set) do
+		s:SetAttribute(k, nil)
+	end
+	wipe(s.set)
+	s.row, s.index = nil, nil
+	s:Hide()
+end
+
+local function ConfirmTarget(c)
+	local s = confirm.secure
+	if s and s.row == c and s:IsShown() then
+		return s:GetName()
+	end
+	return nil
+end
+
+local function ConfirmSecure(opts)
+	ConfirmSecureOff()
+	local at
+	for i, choice in ipairs(type(opts.choices) == "table" and opts.choices or {}) do
+		if type(choice) == "table" and type(choice.secure) == "table" then
+			at = i
+			break
+		end
+	end
+	if not at or InCombatLockdown() then
+		return
+	end
+	local s = confirm.secure
+	if not s then
+		s = CreateFrame("Button", "MelloUIConfirmSecure", UIParent, "SecureActionButtonTemplate")
+		s:RegisterForClicks("AnyUp")
+		s:SetFrameStrata("DIALOG")
+		s.set = {}
+		s:SetScript("PostClick", ConfirmSecure_PostClick)
+		s:SetScript("OnEnter", ConfirmSecure_OnEnter)
+		s:SetScript("OnLeave", ConfirmSecure_OnLeave)
+		s:SetScript("OnEvent", ConfirmSecure_OnEvent)
+		s:RegisterEvent("PLAYER_REGEN_DISABLED")
+		s:Hide()
+		confirm.secure = s
+		local Pad = rawget(MelloUI, "Gamepad")
+		if Pad and Pad.Extend then
+			Pad.Extend(confirm.frame, { target = ConfirmTarget })
+		end
+	end
+	local row = confirm.choices[at]
+	for k, v in pairs(opts.choices[at].secure) do
+		s:SetAttribute(k, v)
+		s.set[k] = true
+	end
+	s:ClearAllPoints()
+	s:SetAllPoints(row)
+	s:SetFrameLevel(row:GetFrameLevel() + 5)
+	s.row, s.index = row, at
+	s:Show()
+end
+
 -- the pad's own reading of a question (opts.pad) for MelloUI.Gamepad, else nil (driven as any window)
 -- (and its text said anew while it shows: fn's third argument, say(text) -- a question that counts, the bag window's
 -- Split Stack)
@@ -1803,6 +1944,7 @@ function MelloUI:Confirm(opts)
 		f:Show()
 	end
 	f:Raise()
+	ConfirmSecure(opts)   -- (a choice that acts securely: its secure button over its row, laid after)
 	-- the question it took the place of: cancelled (after, so a question
 	-- its answer asks in turn comes last); the same one asked again stays
 	if replaced and replaced ~= opts and type(replaced.onCancel) == "function" then

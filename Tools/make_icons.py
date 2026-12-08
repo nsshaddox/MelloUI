@@ -71,7 +71,10 @@ for n in ("track_todo", "track_handin", "svc_repair", "svc_mail", "svc_inn", "sv
           # (2.1.53, Batch 34: the map's town marks with no icon yet -- MelloUI_Map/MapTownMarks.lua's kinds; the
           # user's pick "All A" of town_mark_icons_sketch, 2026-11-15)
           "svc_riding", "svc_mounts", "svc_battlemaster", "svc_weaponmaster", "svc_guild", "svc_transmog",
-          "svc_spirit"):
+          "svc_spirit",
+          # (2.1.116, Batch 42 / Oldschool sheet20: Dungeon Call's Services switch, the dungeon gate open and shut -- the
+          # user's pick B of dungeon_call_sketch, 2026-12-03, its masters' own names)
+          "svc_call_on_b", "svc_call_off_b"):
     SET.append(("services", n, n, 64))
 for n in ("chat_general", "chat_combat", "chat_loot", "chat_whispers", "chan_say", "chan_party", "chan_raid",
           "chan_instance", "chan_guild", "chan_yell", "chan_whisper", "chan_emote", "chat_channels", "chat_friends",
@@ -409,8 +412,10 @@ def pad_pill(edge, size):
 # power-of-two width at its own aspect and laid at the top left of a power-of-two canvas -- its picture's height
 # there is round(height * width / its width); Core/Widgets.lua's MODERN table holds those heights and the ends' widths
 # (1.2.4: the tabs' peaked pieces went with the text tabs, d46cee3)
-PIECES = [("div_diamond", 512, 32), ("dd_closed", 512, 64), ("dd_hover", 512, 64), ("dd_open", 512, 64),
-          ("dd_panel", 256, 256), ("dd_row", 256, 64), ("pill_off", 256, 64), ("pill_on", 256, 64),
+# (2026-12-06: dd_open, dd_panel and dd_row are no longer made -- Core/Widgets.lua draws only the dropdown's closed
+# and hover troughs; their art stays in out/pieces, texture_pack.py's NOT_SHIPPED names their masters)
+PIECES = [("div_diamond", 512, 32), ("dd_closed", 512, 64), ("dd_hover", 512, 64),
+          ("pill_off", 256, 64), ("pill_on", 256, 64),
           # (Batch 24) the experience and reputation bars' frame, track and notch (Modules/ActionBars.lua)
           ("bar_frame", 512, 64), ("bar_track", 512, 32), ("bar_notch", 16, 64)]
 

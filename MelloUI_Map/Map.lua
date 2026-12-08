@@ -236,6 +236,58 @@ M = MelloUI:RegisterModule("Map", {
 local win = {}
 
 --------------------------------------------------------------------------------
+-- (2.1.116; the user, 2026-12-06: "redesing the map now in the sam way we did the backpack, only the map Layers
+-- settings stays on the map"; docs/plans/map-oldschool.md) the window's look handed to another dressing -- MelloUI_Book's
+-- BookMap.lua, the Oldschool book's scroll -- while it wants it (d:Want(): the book stands in for the quest log) and the
+-- kit's look is on: the shell covered (the kit's dress stands down), the chrome round the map the dresser's (d.G), the
+-- column its Layers page only (MapQuestLog's Log.SetLook); the window keeps every function of its own. The dresser:
+-- d.G, d.LG, d.GRAB, d.pad ({ rail, first }: the pad's stop for the Layers), d:Want(), d:Dress(win, on), d:Lay(win)
+--   M.Look.Set(d)   the dresser handed over (BookMap.lua at its load; the build reads MelloUI.Book.Map too)
+--   M.Look.Sync()   on or off as it should be now, the window laid on it (the shell's switch)
+--   M.Look.on       true while it dresses the window
+--------------------------------------------------------------------------------
+M.Look = {}
+local Lay   -- (below the grip: the window's parts laid on its look)
+
+-- on or off as it should be now (the book's state and the kit's): true when it switched
+local function Relook()
+	local L, shell = M.Look, win.shell
+	if not shell or L.busy then
+		return false
+	end
+	L.busy = true
+	local d = L.d
+	local cover = (d ~= nil and d:Want()) and true or false
+	if (shell.covered or false) ~= cover then
+		shell:Cover(cover, d and d.GRAB)   -- (the kit's look on: switched again now, its listeners with it)
+	end
+	local want = (cover and shell.kit) and true or false
+	local switched = want ~= (L.on or false)
+	if switched then
+		L.on = want
+		d:Dress(win, want)
+		Log.SetLook(want, d.LG, d.G, d.pad)
+	end
+	L.busy = false
+	return switched
+end
+
+function M.Look.Sync()
+	if M.Look.busy or not win.shell then
+		return   -- (its own cover's switch: laid as it ends)
+	end
+	Relook()
+	Lay(win.shell)
+end
+
+function M.Look.Set(d)
+	M.Look.d = d
+	if win.shell then
+		M.Look.Sync()
+	end
+end
+
+--------------------------------------------------------------------------------
 -- The view kept: the centre on the world (0..1) and the zoom
 --------------------------------------------------------------------------------
 
@@ -387,7 +439,8 @@ local function ShowCoords()
 	local text = ""
 	if M.db and M.db.coords then
 		local C = MelloUI.Coords
-		local gold = MelloUI:PaletteCode("selectedTrim")
+		-- (2.1.116: the labels in ink on the Oldschool scroll's hint strip, its dresser's code: BookMap.lua)
+		local gold = win.coordsCode or MelloUI:PaletteCode("selectedTrim")
 		local _, px, py = C.Player()
 		local you = px and C.Text(px, py)
 		local mouse = win.mouseX and C.Text(win.mouseX, win.mouseY)
@@ -866,23 +919,58 @@ end
 -- The window
 --------------------------------------------------------------------------------
 
+-- (2.1.116) the chrome round the map: the kit's window's (T, the shell's inset), or the dresser's while it dresses the
+-- window (M.Look: d.G, the Oldschool book's scroll -- the map's live inside from the window's edges, the Layers' column
+-- from the map's right edge)
+local function Chrome()
+	local L = M.Look
+	return L.on and L.d and L.d.G or nil
+end
+
+-- the window's height besides the canvas's, and the canvas's inset in the body (the scroll's: none, its line on the
+-- scroll's hint strip)
+local function Rest()
+	local G = Chrome()
+	if G then
+		return G.TOP + G.BOTTOM, 0
+	end
+	return T.TOP + T.FOOT + T.PAD + 2 * T.IN, T.IN
+end
+
+-- the room left and right of the map with the column all out: the window that much wider than the map
+local function Sides()
+	local G, LT = Chrome(), Log.T
+	if G then
+		return G.LEFT + G.COL_X + LT.W + G.COL_RIGHT
+	end
+	return 2 * T.PAD + LT.GAP + LT.RAIL + LT.GAP + LT.W
+end
+
+-- the window's height for a map `w` wide (the world's 3 : 2 in its canvas), and the map's width for a window `h` high
+local function HeightFor(w)
+	local rest, inset = Rest()
+	return floor((w - 2 * inset) * 668 / 1002) + rest
+end
+
+local function WidthFor(h)
+	local rest, inset = Rest()
+	return floor((h - rest) * 1002 / 668) + 2 * inset
+end
+
 -- the map's width (its body: the canvas and the line under it) and the window's height: the map SHARE of the screen's
 -- width, the world's 3 : 2 under it, the window at most 90 % of the screen's height; (2.1.0) and with the rail and the
 -- column out beside the map at most WIDE of its width (a narrow screen: the map narrower, never under the column)
 local function Size()
 	local sw = Finite(UIParent:GetWidth()) or 1280
 	local sh = Finite(UIParent:GetHeight()) or 720
-	local LT = Log.T
-	local side = LT.GAP + LT.RAIL + LT.GAP + LT.W
 	-- (2.1.36) the share the player sized it to with its grip, else SHARE
 	local own = M.db and Finite(M.db.mapShare)
 	local share = (own and own >= 0.15 and own <= T.WIDE) and own or T.SHARE
-	local w = max(T.MIN_W, min(floor(sw * share), floor(sw * T.WIDE) - 2 * T.PAD - side))
-	local rest = T.TOP + T.FOOT + T.PAD + 2 * T.IN
-	local h = floor((w - 2 * T.IN) * 668 / 1002) + rest
+	local w = max(T.MIN_W, min(floor(sw * share), floor(sw * T.WIDE) - Sides()))
+	local h = HeightFor(w)
 	if h > sh * 0.9 then
 		h = floor(sh * 0.9)
-		w = floor((h - rest) * 1002 / 668) + 2 * T.IN
+		w = WidthFor(h)
 	end
 	return w, h
 end
@@ -897,8 +985,15 @@ local function Unfold(e, still)
 	if not edge then
 		return
 	end
-	local LT = Log.T
-	local w = floor(2 * edge + win.mapW + LT.GAP + LT.RAIL + (LT.GAP + LT.W) * e + 0.5)
+	local LT, G = Log.T, Chrome()
+	local w
+	if G then
+		-- (2.1.116: the scroll's -- the Layers' column beside the map, no rail)
+		local open = G.COL_X + LT.W + G.COL_RIGHT
+		w = floor(G.LEFT + win.mapW + G.RIGHT0 + (open - G.RIGHT0) * e + 0.5)
+	else
+		w = floor(2 * edge + win.mapW + LT.GAP + LT.RAIL + (LT.GAP + LT.W) * e + 0.5)
+	end
 	local old = Finite(f:GetWidth())
 	if old and math.abs(old - w) < 0.5 then
 		return
@@ -911,6 +1006,10 @@ local function Unfold(e, still)
 			f:SetPoint(point, rel, rp, x + (w - old) * share, y)
 		end
 	end
+	if G then
+		-- (the scroll's frame painted on the window's size: laid again on every width -- the Layers out, the grip)
+		M.Look.d:Lay(win)
+	end
 end
 
 -- (2.1.0) the window's own place until it is moved (the mover's default, and its reset): held by its left edge, the
@@ -918,23 +1017,9 @@ end
 -- pushed aside by the screen's edge
 local function Home(frame)
 	local sw = Finite(UIParent:GetWidth()) or 1280
-	local LT = Log.T
-	local wide = (win.mapW or 0) + 2 * T.PAD + LT.GAP + LT.RAIL + LT.GAP + LT.W
+	local wide = (win.mapW or 0) + Sides()
 	frame:ClearAllPoints()
 	frame:SetPoint("LEFT", UIParent, "LEFT", floor(max(0, (sw - wide) / 2)), 0)
-end
-
--- the window's parts where the look puts them, at the build and at every switch (shell:OnKit): the map at the left,
--- as wide as Size made it; the window round it, the rail and the column
-local function Lay(sh)
-	local body, f = win.body, win.frame
-	local edge, top = sh:Inset(T.PAD, -T.TOP)
-	body:ClearAllPoints()
-	body:SetPoint("TOPLEFT", f, "TOPLEFT", edge, top)
-	body:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", edge, edge)
-	body:SetWidth(win.mapW)
-	win.edge = edge
-	Unfold(win.e or 0, true)
 end
 
 --------------------------------------------------------------------------------
@@ -953,12 +1038,8 @@ local Grip = {}
 function Grip.Bounds()
 	local sw = Finite(UIParent:GetWidth()) or 1280
 	local sh = Finite(UIParent:GetHeight()) or 720
-	local LT = Log.T
-	local side = LT.GAP + LT.RAIL + LT.GAP + LT.W
-	local rest = T.TOP + T.FOOT + T.PAD + 2 * T.IN
-	local most = floor(sw * T.WIDE) - 2 * T.PAD - side
-	local tallest = floor((sh * 0.9 - rest) * 1002 / 668) + 2 * T.IN
-	return T.MIN_W, max(T.MIN_W, min(most, tallest))
+	local most = floor(sw * T.WIDE) - Sides()
+	return T.MIN_W, max(T.MIN_W, min(most, WidthFor(sh * 0.9)))
 end
 
 -- the map at width `w` (in bounds): the window's height from its 3 : 2, its width through Unfold (the column as it is)
@@ -969,8 +1050,7 @@ function Grip.Apply(w)
 		return
 	end
 	win.mapW = w
-	local rest = T.TOP + T.FOOT + T.PAD + 2 * T.IN
-	win.frame:SetHeight(floor((w - 2 * T.IN) * 668 / 1002) + rest)
+	win.frame:SetHeight(HeightFor(w))
 	win.body:SetWidth(w)
 	Unfold(win.e or 0, true)
 end
@@ -1011,6 +1091,39 @@ function Grip.Reset()
 end
 
 M.Grip = Grip   -- (read only: the tests)
+
+-- the window's parts where the look puts them, at the build and at every switch (shell:OnKit, M.Look.Sync): the map at
+-- the left, as wide as Size made it (2.1.116: in the bounds of this look's chrome, the window as high as it makes it);
+-- the window round it, the rail and the column; (2.1.116) in the Oldschool book's scroll the map in the scroll's
+-- parchment, its canvas the whole body, the dresser's parts laid after
+Lay = function(sh)
+	local body, f = win.body, win.frame
+	local G = Chrome()
+	local lo, hi = Grip.Bounds()
+	win.mapW = floor(max(lo, min(hi, win.mapW or lo)) + 0.5)
+	f:SetHeight(HeightFor(win.mapW))
+	local edge, top, foot
+	if G then
+		edge, top, foot = G.LEFT, -G.TOP, G.BOTTOM
+	else
+		edge, top = sh:Inset(T.PAD, -T.TOP)
+		foot = edge
+	end
+	body:ClearAllPoints()
+	body:SetPoint("TOPLEFT", f, "TOPLEFT", edge, top)
+	body:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", edge, foot)
+	body:SetWidth(win.mapW)
+	win.edge = edge
+	local _, inset = Rest()
+	local cf = win.canvas.frame
+	cf:ClearAllPoints()
+	cf:SetPoint("TOPLEFT", body, "TOPLEFT", inset, -inset)
+	cf:SetPoint("BOTTOMRIGHT", body, "BOTTOMRIGHT", -inset, G and 0 or T.FOOT)
+	Unfold(win.e or 0, true)
+	if G then
+		M.Look.d:Lay(win)
+	end
+end
 
 -- the view laid again on the canvas's size: the first one (the one kept, else your zone) the first time it has a
 -- size -- at the show, or at a later size change when the show came before the layout
@@ -1059,6 +1172,10 @@ local function OpenInside(mapID)
 end
 
 local function Shown()
+	-- (2.1.116) the book's look as it should be now (the book switched on or off while the map was closed)
+	if Relook() then
+		Lay(win.shell)
+	end
 	-- (2.1.0) the world's canvas first (its view, its layers), the plan after; the plan kept when it shows again now
 	local inside = Dungeon.Current()
 	Dungeon.Hide(inside ~= nil and inside == Dungeon.Shown())
@@ -1297,8 +1414,12 @@ local function Build()
 	Perf.SetScript(f, "OnEvent", Frame_OnEvent)
 	f:RegisterEvent("MAP_EXPLORATION_UPDATED")   -- (also while closed: invalidate cached exploration)
 	Perf.SetScript(f, "OnUpdate", Frame_OnUpdate)
-	Lay(win.shell)
-	win.shell:OnKit(Lay)
+	-- (2.1.116) the look another dressing may stand in for (M.Look): the one handed over, else the book's if it loaded
+	-- before this addon; laid on it now and at every switch of the shell's
+	local Book = rawget(MelloUI, "Book")
+	M.Look.d = M.Look.d or (type(Book) == "table" and Book.Map) or nil
+	win.shell:OnKit(M.Look.Sync)
+	M.Look.Sync()
 end
 
 -- the canvas and its pins (nil until the map first opens): the layers' and the tests' way in
@@ -1316,6 +1437,12 @@ function M:Search()
 	return Search
 end
 
+-- (2.1.116) whose dungeon and raid doors the map shows: "plugin" (a HandyNotes plugin's), "data" (MelloUI's own), nil
+-- until the map first opens (the Addons page's Who does what)
+function M:DoorsFrom()
+	return Layers.DoorsFrom()
+end
+
 -- (2.1.49) the Gamepad UI's cover of the game's map (MapGamepad.lua): the window's table, the map's width for a window
 -- of height h (its 3 : 2 kept, as the grip sizes it), the standard width (the player's grip size or the default), the
 -- pin under a canvas point -- its press (the pin's click, a pin of several spread) and its tooltip
@@ -1324,8 +1451,7 @@ function M:Window()
 end
 
 function M.MapWidthFor(h)
-	local rest = T.TOP + T.FOOT + T.PAD + 2 * T.IN
-	return floor((h - rest) * 1002 / 668) + 2 * T.IN
+	return WidthFor(h)
 end
 
 -- (2.1.115; a controller player's report, TheLastAlliance, 2026-12-03: "When hovering over completed quest icons or
@@ -1529,6 +1655,20 @@ function M:OpenLayers()
 	return true
 end
 
+-- (2.1.116) the Oldschool book's scroll's cog (BookMap.lua): the Layers out beside the map, or folded while they show
+function M:ToggleLayers()
+	if not win.frame then
+		return false
+	end
+	if Log.IsOn("layers") then
+		Log.SetOut(false)
+	else
+		Log.Mode("layers")
+		Log.SetOut(true)
+	end
+	return true
+end
+
 -- the map shown with Dungeon Info out (Dungeon Info's key toggles it)
 function M:DungeonInfoShown()
 	return win.frame ~= nil and win.frame:IsShown() and Log.IsDungeonInfo()
@@ -1572,6 +1712,27 @@ function M:ShowWorld(wcont, wx, wy, box)
 	return true
 end
 
+-- (2.1.116, the book's Quest List: its notice's Show) the map shown and glided to a point of a map (where a quest
+-- begins: the pin the Quest List set there); false while the map is off or the point is not on it
+function M:ShowPoint(mapID, x, y)
+	mapID, x, y = Finite(mapID), Finite(x), Finite(y)
+	if not (self.isEnabled and mapID and x and y) then
+		return false
+	end
+	self:Toggle(true)
+	local c = win.canvas
+	local wx, wy
+	if c then
+		wx, wy = c:ToWorld(mapID, x, y)
+	end
+	if not wx then
+		return false
+	end
+	Dungeon.Hide()   -- (a place on the world, not in a dungeon's plan)
+	c:Glide(wx, wy, max(c.z or 1, T.PIN_ZOOM))
+	return true
+end
+
 -- a quest's page in the map's quest log (the Quest Tracker's click: the game's map and quest log are this map
 -- while it is on). Two answers: this map shown (false: off, or no quest ID -- nothing opened), and the quest's page
 -- out (false: not in the log as this map lists it -- the quest log's list stands beside the map instead).
@@ -1596,6 +1757,16 @@ function M:OpenQuest(questID)
 	Log.Mode("log", opening)   -- (no page for it: the quest log's list, as its key shows it)
 	Log.SetOut(true, opening)
 	return true, false
+end
+
+-- (2.1.116, the book's Quest Log: its Show) the map with the quest's page out, glided to where the quest is done (its
+-- open objectives, its turn-in once it is ready: Log.ShowQuest); false while the map is off or the quest has no place
+function M:ShowQuest(questID)
+	questID = Finite(questID)
+	if not self:OpenQuest(questID) then
+		return false
+	end
+	return Log.ShowQuest(questID) and true or false
 end
 
 --------------------------------------------------------------------------------
@@ -1812,85 +1983,13 @@ end
 -- player binds other keys; given back when the map goes off.
 --------------------------------------------------------------------------------
 
--- the game's action, and the map's command (Bindings.xml) its keys run instead
+-- the game's action, and the map's command (Bindings.xml) its keys run instead (MelloUI.Keys, Core/Keys.lua: the one
+-- key takeover, the book's too)
 local KEYS = { { "TOGGLEWORLDMAP", "MELLOUI_MAP_TOGGLE" }, { "TOGGLEQUESTLOG", "MELLOUI_MAP_QUESTLOG" } }
-local Keys = { on = false, bound = {}, want = {}, cmd = {}, boundCmd = {} }
-
--- the keys to take now, sorted, and each one's command into `cmd`
-local function KeysNow(out, cmd)
-	wipe(out)
-	wipe(cmd)
-	for _, pair in ipairs(KEYS) do
-		local keys = { GetBindingKey(pair[1]) }
-		for _, key in ipairs(keys) do
-			if type(key) == "string" and key ~= "" and not cmd[key] then
-				out[#out + 1] = key
-				cmd[key] = pair[2]
-			end
-		end
-	end
-	table.sort(out)
-	return out
-end
-
-local function Same(a, b, ca, cb)
-	if #a ~= #b then
-		return false
-	end
-	for i = 1, #a do
-		if a[i] ~= b[i] or ca[a[i]] ~= cb[b[i]] then
-			return false
-		end
-	end
-	return true
-end
-
-local function ApplyKeys()
-	local f = Keys.frame
-	if InCombatLockdown() then
-		f:RegisterEvent("PLAYER_REGEN_ENABLED")
-		return
-	end
-	f:UnregisterEvent("PLAYER_REGEN_ENABLED")
-	local want, cmd = Keys.want, Keys.cmd
-	if Keys.on then
-		KeysNow(want, cmd)
-	else
-		wipe(want)
-		wipe(cmd)
-	end
-	if Keys.applied and Same(want, Keys.bound, cmd, Keys.boundCmd) then
-		return
-	end
-	ClearOverrideBindings(f)
-	local bound, boundCmd = wipe(Keys.bound), wipe(Keys.boundCmd)
-	for _, key in ipairs(want) do
-		SetOverrideBinding(f, false, key, cmd[key])
-		bound[#bound + 1] = key
-		boundCmd[key] = cmd[key]
-	end
-	Keys.applied = true
-end
-
-local function Keys_OnEvent(_, event)
-	if event == "PLAYER_REGEN_ENABLED" or event == "UPDATE_BINDINGS" then
-		ApplyKeys()
-	end
-end
+local Keys = MelloUI.Keys.New(KEYS)
 
 local function TakeKeys(on)
-	Keys.on = on and true or false
-	if not Keys.frame then
-		Keys.frame = CreateFrame("Frame")
-		Perf.SetScript(Keys.frame, "OnEvent", Keys_OnEvent)
-	end
-	if Keys.on then
-		Keys.frame:RegisterEvent("UPDATE_BINDINGS")
-	else
-		Keys.frame:UnregisterEvent("UPDATE_BINDINGS")
-	end
-	Keys.applied = false
-	ApplyKeys()
+	Keys:Take(on)
 end
 
 -- the keys this map holds now (the tests and the dump), and each one's command
@@ -1925,10 +2024,14 @@ local function HeaderTip(self)
 	GameTooltip:Show()
 end
 
-local function HeaderLevel()
-	local cover, button = Header.cover, Header.button
-	if cover and button then
-		cover:SetFrameLevel((button:GetFrameLevel() or 0) + 2)
+-- from the button's left edge to the clock's (the clock keeps its own click)
+local function HeaderLay(cover, button)
+	local clock = rawget(_G, "TimeManagerClockButton")
+	cover:SetPoint("BOTTOMLEFT", button, "BOTTOMLEFT")
+	if clock and clock:IsShown() then
+		cover:SetPoint("TOPRIGHT", clock, "TOPLEFT", -1, 0)
+	else
+		cover:SetPoint("TOPRIGHT", button, "TOPRIGHT")
 	end
 end
 
@@ -1946,29 +2049,13 @@ local function TakeHeader(on)
 	end
 	if not cover then
 		Header.button = button
-		cover = CreateFrame("Button", nil, button)
-		cover:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-		Perf.SetScript(cover, "OnClick", function()
+		-- (MelloUI.Keys.Cover: one level over the button, again after each time MinimapPanel lifts the zone row)
+		cover = MelloUI.Keys.Cover(button, { onClick = function()
 			M:Toggle()
-		end)
-		Perf.SetScript(cover, "OnEnter", HeaderTip)
-		Perf.SetScript(cover, "OnLeave", function()
-			GameTooltip:Hide()
-		end)
-		Perf.SetScript(cover, "OnShow", HeaderLevel)
+		end, onEnter = HeaderTip, lay = HeaderLay })
 		Header.cover = cover
-		-- (MinimapPanel lifts the zone row over the map by its levels: one over the button again after each)
-		;(Perf.hooksecurefunc or hooksecurefunc)(button, "SetFrameLevel", HeaderLevel)
 	end
-	cover:ClearAllPoints()
-	local clock = rawget(_G, "TimeManagerClockButton")
-	cover:SetPoint("BOTTOMLEFT", button, "BOTTOMLEFT")
-	if clock and clock:IsShown() then
-		cover:SetPoint("TOPRIGHT", clock, "TOPLEFT", -1, 0)
-	else
-		cover:SetPoint("TOPRIGHT", button, "TOPRIGHT")
-	end
-	HeaderLevel()
+	cover:Lay()
 	cover:Show()
 end
 

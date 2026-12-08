@@ -91,6 +91,14 @@ QI.INK = {
 	faded = { 0.310, 0.255, 0.200 },   -- #4F4133, a trivial or done quest: 5 : 1, still readable
 	                                   -- (user, 2026-09-23: the first, #7E6C54 at 2.5 : 1, was hard to read)
 	mark  = { 0.500, 0.110, 0.050 },   -- #801C0D, a red ink for what is picked (1.2.4: the configurator's chips in ink)
+	rule  = { 0.588, 0.439, 0.157 },   -- #967028, a gilt rule under a link's words (2.1.116: the configurator's links)
+	lit   = { 1.000, 0.929, 0.761 },   -- #FFEDC2, the paper's lip catching the light under an engraved name (QI.Engrave)
+	-- (2.1.116, the book's backpack; the user's pick, 2026-12-05: "Concept's, ivory") light inks on the book's dark
+	-- painted plates and banner, fixed as the parchment's are: a name, the title on the banner, a count or a hint
+	plate      = { 0.910, 0.886, 0.827 },   -- #E8E2D3, ivory
+	plateTitle = { 0.973, 0.914, 0.769 },   -- #F8E9C4, cream
+	plateFaint = { 0.639, 0.612, 0.549 },   -- #A39C8C
+	plateLit   = { 0.965, 0.871, 0.620 },   -- #F6DE9E, light gold: a picked or lit name (the books' ribbons and rows)
 }
 -- a tier's pip: the game's difficulty colours, deep enough to stand on parchment
 QI.TIER_COLOUR = {
@@ -169,6 +177,70 @@ function QI.InkOf(r, g, b, sheet)
 	end
 	local k = target / L
 	return Srgb(R * k), Srgb(G * k), Srgb(B * k)
+end
+
+-- (2.1.116, the book's chat bubbles: concept D's name line, the class colour
+-- standing on the paper as it is drawn) a NAME's ink: its own hue, kept vivid
+-- (saturation at least NAME_SAT), at linear luminance NAME_TARGET: about
+-- 4 : 1 on the book's page, enough for a large, heavy face, where InkOf's
+-- deeper text ink turns a class colour to a dull shade. A colourless one (a
+-- priest's white) is the title ink.
+local NAME_TARGET, NAME_SAT = 0.09, 0.75
+
+local function HueRGB(p, q, t)
+	if t < 0 then
+		t = t + 1
+	elseif t > 1 then
+		t = t - 1
+	end
+	if t < 1 / 6 then
+		return p + (q - p) * 6 * t
+	elseif t < 1 / 2 then
+		return q
+	elseif t < 2 / 3 then
+		return p + (q - p) * (2 / 3 - t) * 6
+	end
+	return p
+end
+
+local function FromHSL(h, s, l)
+	local q = l < 0.5 and l * (1 + s) or l + s - l * s
+	local p = 2 * l - q
+	return HueRGB(p, q, h + 1 / 3), HueRGB(p, q, h), HueRGB(p, q, h - 1 / 3)
+end
+
+function QI.NameInkOf(r, g, b)
+	r, g, b = r or 1, g or 1, b or 1
+	local mx, mn = math.max(r, g, b), math.min(r, g, b)
+	if mx <= 0 or (mx - mn) / mx < 0.25 then
+		local c = QI.INK.title
+		return c[1], c[2], c[3]
+	end
+	-- its hue and saturation (HSL)
+	local l = (mx + mn) / 2
+	local d = mx - mn
+	local s = l > 0.5 and d / (2 - mx - mn) or d / (mx + mn)
+	local h
+	if mx == r then
+		h = ((g - b) / d) % 6
+	elseif mx == g then
+		h = (b - r) / d + 2
+	else
+		h = (r - g) / d + 4
+	end
+	h, s = h / 6, math.max(s, NAME_SAT)
+	-- the lightness that gives the luminance (it grows with the lightness)
+	local lo, hi = 0, 1
+	for _ = 1, 20 do
+		local mid = (lo + hi) / 2
+		local R, G, B = FromHSL(h, s, mid)
+		if 0.2126 * Lin(R) + 0.7152 * Lin(G) + 0.0722 * Lin(B) > NAME_TARGET then
+			hi = mid
+		else
+			lo = mid
+		end
+	end
+	return FromHSL(h, s, lo)
 end
 
 -- The |cAARRGGBB codes in a text inked alike (a chat line's names, links,
@@ -674,6 +746,101 @@ end
 
 local inkRole = setmetatable({}, { __mode = "k" })   -- [font string] = its ink role
 local inkSaved = setmetatable({}, { __mode = "k" })   -- [font string] = its font, shadow and colour before the ink
+
+-- The ink's font (2.1.116; the user, 2026-12-06: "so that it actually changes the font setting where you want them to
+-- appear"; measured in the client the same day: with the three size sliders at 130 % the configurator's option names
+-- and the Spellbook's rows stood at their old size, closed and opened again too). The ink put the text's face on again
+-- with no flags at every call (MelloUI:SetFace), outline or none: the text then stood on a family of that one face and
+-- size and followed its font object no more -- a face, a size or a Font Style reached nothing inked until a /reload.
+-- Now a text with no flags to drop keeps its font object (and follows it as any text does); one with an outline takes
+-- its face without it, the font object it came from remembered, and takes it again at every 'fonts' Fire (below
+-- QI.Engrave); the outline switched off since: its own font object again.
+local inkFont = {
+	source = setmetatable({}, { __mode = "k" }),   -- [font string] = the font object its face and size come from
+	family = setmetatable({}, { __mode = "k" }),   -- [font string] = the family the ink put on it, its outline dropped
+}
+
+-- a font object's or a text's face, size and flags; nil while one of them is missing or reads secret
+function inkFont.Of(from)
+	local IsSecret = MelloUI.Safe.IsSecret
+	local ok, path, size, flags = pcall(from.GetFont, from)
+	if not ok or IsSecret(path) or IsSecret(size) or IsSecret(flags) or type(path) ~= "string" or type(size) ~= "number" then
+		return nil
+	end
+	return path, size, type(flags) == "string" and flags or ""
+end
+
+-- the text's font object as it reads now (nil: none, or it reads secret)
+function inkFont.Object(fs)
+	local ok, object = pcall(fs.GetFontObject, fs)
+	return ok and not MelloUI.Safe.IsSecret(object) and type(object) == "table" and object or nil
+end
+
+-- the text's face without its flags. Its font object first: the family this put on at an earlier call is the ink's
+-- own (the source stays); any other is the text's own font object, or a face its owner gave it since (a family of
+-- MelloUI:SetFace's: no source, its owner gives it its face again)
+function inkFont.Lay(fs)
+	local source, family = inkFont.source, inkFont.family
+	local object = inkFont.Object(fs)
+	if object ~= family[fs] then
+		family[fs] = nil
+		local IsFamily = rawget(MelloUI, "IsFaceFamily")
+		source[fs] = object and not (IsFamily and IsFamily(object)) and object or nil
+	end
+	local src = source[fs]
+	local path, size, flags = inkFont.Of(src or fs)
+	if not path then
+		return
+	end
+	if flags == "" then
+		-- nothing to drop; on the family of an earlier ink (the outline switched off since): its own font object again
+		if src and object ~= src then
+			local Back = rawget(MelloUI, "FaceObject")
+			QI.inking = true
+			if Back and Back(fs, src) then
+				family[fs] = nil
+			end
+			QI.inking = false
+		end
+		return
+	end
+	-- (2.1.1: the other alphabets kept, MelloUI:SetFace; its font object switch and colour put back are ours, not the
+	-- game's: QI.inking)
+	QI.inking = true
+	MelloUI:SetFace(fs, path, size, "", src)
+	QI.inking = false
+	local now = inkFont.Object(fs)
+	family[fs] = now ~= src and now or nil
+end
+
+-- the ink off: the text's own font object again where the ink took it off; a text with a font of its own (no font
+-- object to go back to), the flags it had before the ink
+function inkFont.Back(fs, flags)
+	local src = inkFont.source[fs]
+	if src then
+		if inkFont.Object(fs) ~= src then
+			local Back = rawget(MelloUI, "FaceObject")
+			QI.inking = true
+			local done = Back and Back(fs, src)
+			if not done then
+				local path, size, own = inkFont.Of(src)
+				if path then
+					MelloUI:SetFace(fs, path, size, own, src)
+				end
+			end
+			QI.inking = false
+		end
+	else
+		local path, size = inkFont.Of(fs)
+		if path then
+			QI.inking = true
+			MelloUI:SetFace(fs, path, size, flags)
+			QI.inking = false
+		end
+	end
+	inkFont.family[fs] = nil
+end
+
 function QI.Ink(fs, role)
 	if not (fs and fs.GetFont) then
 		return
@@ -687,14 +854,7 @@ function QI.Ink(fs, role)
 		local tr, tg, tb = fs:GetTextColor()
 		inkSaved[fs] = { path = path, size = size, flags = flags or "", shadow = { sr, sg, sb, sa }, colour = { tr, tg, tb } }
 	end
-	local ok, path, size = pcall(fs.GetFont, fs)
-	if ok and path and size then
-		-- (2.1.1: the other alphabets kept, MelloUI:SetFace; its font object switch and colour put back are ours,
-		-- not the game's: QI.inking)
-		QI.inking = true
-		MelloUI:SetFace(fs, path, size, "")
-		QI.inking = false
-	end
+	inkFont.Lay(fs)
 	fs:SetShadowColor(0, 0, 0, 0)
 	inkRole[fs] = role or "title"
 	local gr, gg, gb = QI.GameColour(fs)
@@ -704,6 +864,56 @@ function QI.Ink(fs, role)
 	QI.inking = false
 	inkOn[fs] = true
 end
+
+-- A name engraved in the parchment (2.1.116; the user, 2026-12-05, on the book's Spellbook pages: "engrave the Names
+-- of the pages just directly onto the Parchment ... we are going for a OldSchool RPG Look"): the letters' floor in
+-- the title ink, the paper's lip under them catching the light (the string's shadow, `depth` units down and right,
+-- default 1); the string's own face kept, its outline dropped (it would fill the cut), and again when a font object
+-- is set on it (that brings the outline back). The book carves its English page names in its painting; this is
+-- their stand-in in other languages
+QI.ENGRAVE_LIT_ALPHA = 0.6
+local engraved = setmetatable({}, { __mode = "k" })   -- [font string] = its depth
+local OnEngravedFont = Shared("SetFontObject on engraved strings", function(self)
+	if engraved[self] and not QI.inking then
+		QI.Engrave(self, engraved[self])
+	end
+end)
+function QI.Engrave(fs, depth)
+	if not (fs and fs.SetShadowColor) then
+		return
+	end
+	local cut, lit, d = QI.INK.title, QI.INK.lit, depth or 1
+	inkFont.Lay(fs)
+	QI.inking = true
+	fs:SetTextColor(cut[1], cut[2], cut[3])
+	QI.inking = false
+	fs:SetShadowColor(lit[1], lit[2], lit[3], QI.ENGRAVE_LIT_ALPHA)
+	fs:SetShadowOffset(d, -d)
+	noInk[fs] = true
+	if not engraved[fs] and fs.SetFontObject then
+		hooksecurefunc(fs, "SetFontObject", OnEngravedFont)
+	end
+	engraved[fs] = d
+end
+
+-- (2.1.116) the fonts changed (a face, a size, the Outline, a Font Style): every inked or engraved text whose font
+-- object the ink remembers takes its face from it again -- a text still on its font object followed by itself and is
+-- only asked for its flags (the Outline switched on: its outline comes off); one on the ink's family takes the new
+-- face and size. Taken when this file loads: after the widgets' own fonts (Core/Widgets.lua) and the Fonts module's
+-- own strings, which give the font objects their faces, and before every window's own listener that measures
+MelloUI:On("fonts", function()
+	local source, family = inkFont.source, inkFont.family
+	for fs in pairs(inkOn) do
+		if source[fs] or family[fs] then
+			inkFont.Lay(fs)
+		end
+	end
+	for fs in pairs(engraved) do
+		if source[fs] or family[fs] then
+			inkFont.Lay(fs)
+		end
+	end
+end, "QuestInk: the ink's fonts")
 
 -- A role's ink; "auto" inks the game's own colour (QI.InkOf)
 -- `sheet`: the string lies on a kit parchment SHEET (darker than the vellum
@@ -797,12 +1007,7 @@ function QI.Plain(fs, restoreColour)
 	if not (saved and inkOn[fs]) then
 		return
 	end
-	local ok, path, size = pcall(fs.GetFont, fs)
-	if ok and path and size then
-		QI.inking = true
-		MelloUI:SetFace(fs, path, size, saved.flags)
-		QI.inking = false
-	end
+	inkFont.Back(fs, saved.flags)
 	local s = saved.shadow
 	if s and s[1] then
 		fs:SetShadowColor(s[1], s[2], s[3], s[4] or 1)

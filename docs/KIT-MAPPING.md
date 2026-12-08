@@ -370,6 +370,11 @@ User's picks from `kit_raw/unitframe_catalog.png` (`UITest/tools/unitframe_catal
 `/ufdump [player|target|focus|pet|tot|party] [frames|reps]` (reps also prints the portrait, mask, bars and
 ring cover with their levels). Covers the Dark Mode group `unitframes` while on.
 
+**2026-12-06:** the rows `UnitFramePortraitRing`, `UnitFrameBar` / `UnitFrameBarMirrored` and the tuck below describe
+the look from before the Frame Sets. Its code went with 2.1.116's clean-up and these keys (with `UnitFrameHealthBar` /
+`UnitFrameHealthBarMirrored`) are out of `Kit.Replacements`: the Frame Sets draw the frame as one picture
+(`KitSets.lua`). The party's ring key `UnitFramePortraitRingParty` stays (the ready check's).
+
 | game art | where | kit piece |
 |---|---|---|
 | `UI-HUD-UnitFrame-Player-PortraitOn` / `-Target-PortraitOn` / `-TargetofTarget-PortraitOn` (`FrameTexture`, `PetFrameTexture`; the vehicle / class-resource / rare / minus variants are the same region re-atlased) | the frame's ONE picture: ring, name band, both bar rims | faded; the pieces below stand on the frame's own sub-rects, as regions in this picture's layer or of the bars |
@@ -643,6 +648,64 @@ the party's on top of each party frame, the game's Show Party Pets giving them r
 `meterbar`), the summary (a widget column row) and the Fight History window (Kit:OwnWindow, the meter's parchment
 area). None of them writes a game region (CLAUDE.md hard rule 1, the cover rule). The header's small diamonds for the
 game's windows (meter-and-gains.md section 3) are not done yet (low priority).
+
+## The tooltips (MelloUI_Oldschool/Modules/TooltipPanel.lua; MelloUI's own tooltip, 2.1.116)
+
+Every GameTooltip that is not forbidden or embedded, by the user's picks (2026-12-05, docs/plans/book-tooltip.md,
+step 12, sketch 6): **B** (paper in a carved iron frame, the name on a plate) with the Parchment background, **C**
+(dark stone, the crimson banner, the gem in the name's colour) without. **Not a reskin and no `Kit:Replace`:** a panel of
+MelloUI's own (a child frame of the tooltip, 20 levels over it, opaque) laid from the concept's measured sizes, the
+game's lines copied onto it after every show and data post-call, and once more on the next frame (the PrettyTooltip
+way). The game's tooltip stays shown under it (addons keep writing to it); its box is made the panel's with SetPadding.
+ChatGPT's pieces, cut by `Tools/make_book_tooltip.py` into ONE texture each: the fill cut by the client
+(`SetTextureSliceMargins`, Tiled, `SetScale`); every strip (frame and shade edges, the plate's middle, the rule, the
+trough) laid as crops of its art side by side at sizes given (this client's slicing measures a tile otherwise than
+its box: the banner's cloth repeated in its depth, 2026-12-05); the fonts Alegreya (lining figures, OFL) in `Media/Tooltip/`, numbers in
+`Media/TooltipBook.lua`. Covers `tooltip`.
+
+| game part | while the panel shows | the panel's |
+|---|---|---|
+| `NineSlice` (the box) | alpha 0 | fill (BACKGROUND -8: one density on the screen), shade (MOD, -6 / -5), iron frame (BORDER 0 / 1) |
+| TextLeft / TextRight lines, money frames, line pictures (AddTexture) | alpha 0 (a side table; alpha 1 when the panel goes) | the name on the plate / banner, a row per line by its capitals' tops, wraps, the rule before the first Use / Equip line, the sell price's coins, each picture on its line's row |
+| `StatusBar` (the unit's health, a fraction 0 to 1) | alpha 0 | its own StatusBar in the trough, the game bar's values passed on (secrets as they are), an enemy's red, a player's in the class colour (Tooltip's Class / Reaction Health Colour); the unit's health written on it (UnitHealth in AbbreviateNumbers) |
+| `CompareHeader` ("Equipped") | alpha 0 | a tab of the plate's pieces over the frame's top |
+| `CloseButton`, other addons' frames on the tooltip | raised over the panel | -- |
+| `ItemTooltip`, `BottomFontString`, `widgetContainer`, status / progress bar pools, a picture on no body line | -- | none: the game's own tooltip shows (nothing lost) |
+| `Tooltip-NineSlice-CornerTopLeft` (TT1, `frame`) | the tabard window's box only now | the single rail and stone |
+
+A unit's tooltip is a card (the plan's step 13, the user's pick C; `CARD` in TooltipPanel.lua): the game's own
+lines (the tooltip data's `lineIndex`) centred under the name, a player's guild, level, class and faction lines composed
+into three, the class emblem on C's gem (`gemBox`) or beside B's name, the unit frame's frame-settings hint left out,
+other addons' and quest lines left-aligned under the rule. Any of its lines read secret: the game's lines as they come.
+
+Past what a string reads of itself (`FIT`, the user's game 2026-12-06): a width that reads secret on a plain text (a tooltip placed on a
+minimap icon) is measured on an unseen twin of the same face and size (`FIT.Twin`, on a frame of our own on UIParent); a text with
+line breaks takes that many lines (word wrap on at no width); a title the game wraps (or one with line breaks, or a wrappable one
+over `FIT.NAME_LONG`) is the body's first line with no plate; a secret name is centred in a room from the game's box (`FIT.NameEst`).
+A secret text on the body (a fight) and nothing the panel lays itself (bar, card, pictures, money): each row stands on its game line
+in the line's own font (TOPLEFT, and TOPRIGHT + 1 where it may wrap), the game's box padded left / top / bottom so its lines sit where
+the rows go (`FIT.Follow`, `FIT.MirrorPads`); a game line without a font object: the game's own tooltip.
+
+## The chat bubbles (MelloUI_Oldschool/Modules/ChatBubblePanel.lua; MelloUI's own bubbles, 2.1.116)
+
+Every chat bubble the game hands to addons (`C_ChatBubbles.GetAllChatBubbles(false)`), by the user's pick (2026-12-06,
+docs/plans/chat-bubbles.md): concept **D with the name line**: a thin gold edge with rivets, the books' crimson ribbon
+hanging under it in place of a tail, paper (`b`) with Parchment: Chat Bubbles, dark stone (`c`) without; the speaker's
+name on its own top line in the class colour (QuestInk's `NameInkOf` on the paper), a gold rule under it, the text
+centred below in the tooltip's Alegreya. **Not a reskin:** a frame of MelloUI's made the bubble's child (it shows, hides
+and follows the head with the game's bubble), scaled to the UI's units, centred on the game's box (the game's `Tail` is
+a hook standing left of its middle), its ribbon's tip where the box meets the tail (the tail's top: the whole bubble
+above the head; the box as tall as the text draws, `GetStringHeight`).
+The speaker comes from the chat line that made the bubble (its sender and GUID), matched by the text; a line never heard
+has no name line. ChatGPT's piece sheet of concept D, cut by `Tools/make_book_bubble.py` into `Media/Bubble/` (corners
+whole, each edge and the fill one repeat, wrapped by the client with `SetTexture(file, "REPEAT", ...)`), its numbers in
+`Media/BubbleBook.lua`. No event names a bubble: looked at a frame after each chat line that makes one, and once more a
+little later.
+
+| game part (ChatBubbleTemplate) | while ours shows | ours |
+|---|---|---|
+| the template frame (`NineSlice` "ChatBubble", `String`, `Tail`) | its alpha 0 (alpha 1 when ours goes) | fill (BACKGROUND -7), edges and corners (BORDER 0 / 1), ribbon (BACKGROUND -8), rule (ARTWORK), name and text (OVERLAY) |
+| a forbidden bubble (dungeons and raids, as far as known), a secret text | -- | none: the game's own bubble shows |
 
 ## The whole UI's shade (Modules/KitShade.lua, 0.14.0)
 

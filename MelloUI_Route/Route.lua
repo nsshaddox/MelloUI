@@ -368,6 +368,19 @@ end
 local PlayerYards
 do
 	local askedAt, askedCont, askedX, askedY, askedMap
+	-- (2.1.116) asked of the one reader of your place (MelloUI.Coords.Player, Core/Coords.lua): the game's own call
+	-- made a 1.8 KB table at every ask, 480 KB a second from the minimap layer's every-frame ask (measured in game)
+	-- (a core without that reader -- an older MelloUI beside this Route, the suite's Route worlds: the game's own call)
+	local Where = MelloUI.Coords and MelloUI.Coords.Player or function()
+		local ok, mapID = pcall(C_Map.GetBestMapForUnit, "player")
+		mapID = ok and Plain(mapID) or nil
+		local okP, pos = pcall(C_Map.GetPlayerMapPosition, mapID, "player")
+		local mx, my = VectorXY(mapID and okP and pos or nil)
+		if mx and my then
+			return mapID, mx, my
+		end
+		return nil
+	end
 	-- (route-ground) and the map the game names for the player: Search.UnderMap's
 	PlayerYards = function(sameFrame)
 		local now = GetTime()
@@ -375,16 +388,9 @@ do
 			return askedCont, askedX, askedY, askedMap
 		end
 		local cont, x, y
-		local ok, mapID = pcall(C_Map.GetBestMapForUnit, "player")
-		mapID = ok and Plain(mapID) or nil
+		local mapID, mx, my = Where()
 		if mapID then
-			local okP, pos = pcall(C_Map.GetPlayerMapPosition, mapID, "player")
-			if okP then
-				local mx, my = VectorXY(pos)
-				if mx and my then
-					cont, x, y = ToYards(mapID, mx, my)
-				end
-			end
+			cont, x, y = ToYards(mapID, mx, my)
 		end
 		askedAt, askedCont, askedX, askedY, askedMap = now, cont, x, y, cont and mapID
 		return cont, x, y, askedMap
@@ -512,9 +518,9 @@ do
 		told[mapID] = true
 		local name = info and MelloUI.Safe.Text(info.name) or ("map " .. mapID)
 		if what == "you" then
-			M:Notify("Route can't place you on this map (" .. name .. "), so there is no route from here.", "info")
+			M:Notify(M.Tr("Route can't place you on this map (%s), so there is no route from here."):format(name), "info")
 		else
-			M:Notify("Route can't place that point on its map (" .. name .. "), so there is no route to it.", "info")
+			M:Notify(M.Tr("Route can't place that point on its map (%s), so there is no route to it."):format(name), "info")
 		end
 	end
 end
@@ -6580,7 +6586,9 @@ local function CheckArrival()
 		end
 		-- with Travel Time, how long the way took: "Arrived: Stormwind (2:48)"
 		local took = Travel.Took(destination)
-		M:Notify("Arrived: " .. (destination.label or "destination") .. (took and (" (" .. took .. ")") or ""), "arrive")
+		local label = destination.label or M.Tr("destination")
+		local notice = took and M.Tr("Arrived: %s (%s)"):format(label, took) or M.Tr("Arrived: %s"):format(label)
+		M:Notify(notice, "arrive")
 		if destination.fromWaypoint and C_Map.ClearUserWaypoint then
 			pcall(C_Map.ClearUserWaypoint)
 		end
@@ -7616,7 +7624,7 @@ do
 		end
 		if not trip.arrived then
 			trip.arrived = true
-			M:Notify("Arrived: " .. (s.label or "destination"), "arrive")
+			M:Notify(M.Tr("Arrived: %s"):format(s.label or M.Tr("destination")), "arrive")
 			TR.Changed(trip)
 		end
 		return true
@@ -7810,6 +7818,10 @@ function M.PlaceDistanceLine()
 	local rel, relPoint, x, y, justify, maxW
 	if mp and mp.ColumnSlot then
 		rel, relPoint, x, y, justify, maxW = mp:ColumnSlot("route")
+	end
+	-- (2.1.116) in ink on the minimap's chart parchment, its gold again off it
+	if mp and mp.ColumnInkText then
+		mp:ColumnInkText(text)
 	end
 	rel, relPoint, x, y = rel or Minimap, relPoint or "BOTTOM", x or 0, y or -2
 	local at = mm.lineAt
@@ -11661,7 +11673,7 @@ do
 		if M.db.learn and a.from and a.to and took >= F.SHORTEST and took <= F.LONGEST then
 			F.Learn(a.from, a.to, took)
 		end
-		M:Notify("Landed at " .. a.name .. " (" .. Clock(took) .. ")", "arrive")
+		M:Notify(M.Tr("Landed at %s (%s)"):format(a.name, Clock(took)), "arrive")
 	end
 
 	-- Route's tick, while a flight is asked for or under way

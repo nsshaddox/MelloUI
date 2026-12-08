@@ -177,6 +177,20 @@ local DEFAULT_ICON = ICON .. "INV_Misc_QuestionMark"
 -- new version in, the oldest out. Tools/lint/check_whats_new.py checks it (the
 -- suite and release.py).
 local CHANGELOG = {
+	{ version = "2.1.116", lines = {
+		"New: Dungeon Call. Your Group Finder listing calls the other MelloUI players who fit the dungeon; they pick a role and join.",
+		"Dungeon Call: the caller gets one list of everyone who joined, with an Invite button each; a new Services button under the minimap switches it off and on.",
+		"New (Oldschool): the Character window is a book, with each piece's durability on its slot and your item level.",
+		"Character book: with Equipment Sets open, an arrow on each gear slot (or Alt over it) swaps in a piece from your bags; right-click a trinket to use it, in a fight too.",
+		"Character book: Reputation and Currency are pages of their own now, opened by their ribbons or the game's keys; Show on Backpack puts a currency on your bag window's foot.",
+		"Character book: Skills, PvP and Statistics are pages too: a weapon skill's hit and crit, your rank on the game's dial, money in gold. Each page's picked name is carved in.",
+		"New (Oldschool): the Spellbook, Talents, Professions, Quest Log, Legacy, Guild, Group Finder and Collections are books too, with mounts, pets and looks on a stage and pages that really turn.",
+		"New (Oldschool): tooltips match the books: paper with the Parchment background, stone without, in the books' font and ink with room between the lines.",
+		"New (Oldschool): your bags, the map and Dungeon Call match the books, the minimap is square in a chart frame with the Services buttons under it, and chat bubbles name the speaker on top.",
+		"New (Oldschool): MelloUI's buttons, sliders, dropdowns, tick boxes and fields match the books; large text fits its window.",
+		"Controller: in the Gamepad UI both books open over the game's windows. A swaps gear or casts a spell, X puts a spell on your bars, Y opens More; LB and RB turn pages.",
+		"Fixed: the Default skin's role pictures were cut off-centre, switching a pet ability's autocast on your bars was blocked, and right-click selling at a vendor could be blocked for a session.",
+	} },
 	{ version = "2.1.115", lines = {
 		"Controller, map: D-pad Right from the map lands on the buttons beside the quest log first, not straight in the quest list.",
 		"Controller, map: pressing the left stick on a quest icon routes to that quest, the same as A.",
@@ -200,13 +214,6 @@ local CHANGELOG = {
 		"Fixed: the target's and the focus's portrait was missing since 2.1.109, in Modern and Oldschool.",
 		"Unit Frames: the mirrored target and focus frames of 2.1.109 are off for now. Both are back on their 2.1.108 layout.",
 	} },
-	{ version = "2.1.111", lines = {
-		"Fixed (controller): after closing the map with B a stick no longer has to be let go once before it works, and the Start wheel answers the first push.",
-		"Controller, map: the crosshair answers at once, with no dead zone of MelloUI's on top of the game's.",
-		"Fixed (controller, map): the crosshair's lines, the icons and the tooltips no longer flicker, and the gray bars beside the map are gone.",
-		"Fixed (controller, quest log): the selection no longer jumps to the buttons beside the quest log after scrolling or on Down from Back, and LB / RB stay in place.",
-		"Fixed (controller): the A hint no longer covers a quest's Tracked box and is no longer cut off on Abandon.",
-	} },
 }
 
 -- (2.1.84; the user, 2026-11-24, of "What's new that opens the setting": "continue with 3, 4, 5, 6, 7") where a What's
@@ -217,12 +224,12 @@ local CHANGELOG = {
 -- setup does not have (a feature addon not loaded) leaves the line plain. Kept in step with CHANGELOG above, line by
 -- line (Tools/lint/check_whats_new.py: no version and no line here that is not there)
 local NEWS_GO = {
+	["2.1.116"] = { "DungeonCall.!enabled", false, false, "Book.!enabled" },
 	["2.1.115"] = { false, false, false, false },
 	["2.1.114"] = { false, "PersonalDisplay.followJump", "Widgets.buffNames", "Widgets.enchantPicks", "Widgets.enchantMarks",
 		false, false, false },
 	["2.1.113"] = { false },
 	["2.1.112"] = { false, false },
-	["2.1.111"] = { false, false, false, false, false },
 }
 local LINKS = {
 	{ "GitHub", "https://github.com/MelloCro/MelloUI" },
@@ -1003,7 +1010,7 @@ end
 -- configurator, left you in the world, where Edit Layout and Keybind Mode brought you back) a window opened from the
 -- configurator brings it back on its page as it closes: CONFIG.Away(frame, was) -- `was`, the configurator shown as the
 -- window was asked for. Its hide opens the configurator again when it is not on screen; opening the configurator
--- meanwhile (OpenConfig) lets go. A button option names its window in `opens` (a global name)
+-- meanwhile (OpenConfig) lets go. A button option names its window in `opens` (a global name, or a function giving one)
 CONFIG.awayHooked = setmetatable({}, { __mode = "k" })
 CONFIG.AwayHidden = Shared("OnHide on a window opened from the configurator", function(f)
 	if CONFIG.away ~= f then
@@ -1032,7 +1039,12 @@ local RowButtonClick = Shared("OnClick on the configurator's row buttons", funct
 		opt.onClick(self.melloModule, MelloUI:GetModuleDB(self.melloModule.name))
 	end
 	if opt.opens then
-		CONFIG.Away(rawget(_G, opt.opens), was)
+		-- (a window's global name, or a function that says it: Dungeon Info's, the book's or the map's)
+		local name = opt.opens
+		if type(name) == "function" then
+			name = name()
+		end
+		CONFIG.Away(type(name) == "string" and rawget(_G, name) or nil, was)
 	end
 end, "script")
 
@@ -3843,8 +3855,9 @@ function CONFIG.LinkGroup(line, i)
 	if paper then
 		CONFIG.InkOn(g.label, "title")
 	end
+	-- (2.1.116: on parchment a link, ink words over a gilt rule -- W.Chips' ink "link"; a boxed chip before)
 	g.chips = W.Chips(g, { select = false, height = CONFIG.LINKS.CHIP_H, onPick = CONFIG.LinkChipPick,
-		ink = paper and "box" or nil })
+		ink = paper and "link" or nil })
 	g.chips.melloLine = line
 	g.items = {}
 	line.groups[i] = g
@@ -9429,7 +9442,12 @@ local Window_OnShow = Shared("OnShow on the configurator", function()
 		RefreshNav()
 	end
 	CONFIG.Lay()
-	CONFIG.SideFootRefresh()
+	if window.fontsStale then
+		window.fontsStale = nil
+		CONFIG.Relabel()   -- (the fonts changed while it was closed: the foot fitted again; its last line reads the foot)
+	else
+		CONFIG.SideFootRefresh()
+	end
 	-- (the look's motion over the painting: Core/ConfigMotion.lua)
 	MelloUI.ConfigMotion:Show(window, shell:Look())
 	MelloUI:Fire("configurator", true)
@@ -9529,6 +9547,19 @@ end
 -- 'fonts' (a Font Style or a font size changed): every built page's header
 -- and tab row are laid again (Home's What's new and Help too: page.relay),
 -- on its next show or tab click; the page on show at once
+-- (2.1.116, room for large text) the foot too: its buttons, its Language box and its version line are fitted
+-- again (CONFIG.Relabel), and the page's controls read again (a dropdown fits its value: W.MeasureStamp) -- a
+-- size slider moved with the window up made the texts larger and laid nothing (seen in the client at 150 %: the
+-- version under the numbers, "Engl...", "Reset this page" out of its button). Once a frame however many steps the
+-- slider took; a closed window: at its next show (Window_OnShow)
+local function Config_FontsFit()
+	window.fontsAsked = nil
+	if window:IsShown() then
+		CONFIG.Relabel()
+	else
+		window.fontsStale = true
+	end
+end
 local function Config_OnFonts()
 	for _, set in pairs(pagesBy) do
 		for _, page in pairs(set) do
@@ -9542,6 +9573,11 @@ local function Config_OnFonts()
 			PageHeight(page, page.current)
 		end
 	end
+	if not window.fontsAsked then
+		window.fontsAsked = true
+		C_Timer.After(0, Config_FontsFit)
+	end
+	AskPageRefresh()
 end
 
 -- 'language' (the Language dropdown, Core.lua's Languages section): every text made again in the language now in use -- the
@@ -9726,6 +9762,7 @@ do
 	-- (read on each show: the profiler's session average, the memory at most once a minute -- reading it walks every
 	-- addon's heap)
 	local MEMORY_GAP = 60
+	CONFIG.SIDE_FOOT_GAP = 8   -- (the version's end to the numbers' start, at least)
 	local function SideFoot()
 		local foot = CreateFrame("Frame", nil, window)
 		foot:SetFrameLevel(window:GetFrameLevel() + 6)
@@ -9798,6 +9835,21 @@ do
 			parts[#parts + 1] = string.format(FOOT_TEXT.memory, foot.kb / 1024)
 		end
 		foot.stats:SetText(table.concat(parts, "  ·  "))
+		-- (2.1.116, room for large text: at 130 % text the version lay under the numbers) the two side by side in the
+		-- foot's width (CONFIG.Lay: the side column's less 18 and 14), both drawn smaller before they would meet; still
+		-- too long at the smallest: the numbers give way from their left (the CPU's, then the memory's), the version
+		-- stays (the foot's tooltip names the numbers)
+		local spec = shell and shell:PaintingSpec()
+		if spec then
+			local room = spec.side - 18 - 14
+			for drop = 1, #parts + 1 do
+				local _, fits = W.FitTexts(room, CONFIG.SIDE_FOOT_GAP, nil, foot.version, foot.stats)
+				if fits then
+					break
+				end
+				foot.stats:SetText(table.concat(parts, "  ·  ", drop + 1))
+			end
+		end
 	end
 
 	-- the parts made with the window (CreateWindow)
@@ -9870,7 +9922,30 @@ do
 		if flavour then
 			local width = WINDOW_WIDTH - spec.side - CONFIG.HEAD_IN - CONFIG.HEAD_CLOSE - (page.headRight or 0)
 			flavour:SetWidth(math.max(200, width))
+			CONFIG.FitFlavour(page, spec)
 		end
+	end
+
+	-- (2.1.116, room for large text: at 130 % text the Look page's line was three lines and its last ran into the
+	-- tabs) the header's line keeps to its room -- from under the title to over the tabs' row (their foot on the
+	-- painting's line, CONFIG.TAB_LINE, a tab's height over it) -- drawn smaller before it loses a line (W.FitHeight).
+	-- A page without tabs has the header's foot for its line
+	CONFIG.FLAVOUR_GAP = 2   -- (the line's foot to the tabs' top)
+	function CONFIG.FitFlavour(page, spec)
+		local flavour, title = page.flavour, page.titleText
+		local titleH = title and Num(title:GetStringHeight())
+		if not (flavour and titleH) then
+			return
+		end
+		local tabs = page.tabs
+		local tab = tabs and tabs[1]
+		local tabsTop = 0
+		if tab then
+			local up = CONFIG.TAB_LINE[shell and shell:Look() or "modern"] or CONFIG.TABS_UP
+			tabsTop = up + (Num(tab:GetHeight()) or 24)
+		end
+		-- (the title's top at HEAD_TOP, the line 4 under the title: BuildPageHeader)
+		W.FitHeight(flavour, spec.head - CONFIG.HEAD_TOP - titleH - 4 - tabsTop - CONFIG.FLAVOUR_GAP)
 	end
 
 	-- a page's tabs (1.2.4, text tabs: the user's pick A of the tabs sketch, 2026-10-28; the user: "keep them in 1
@@ -9922,6 +9997,7 @@ do
 		row.clip:ClearAllPoints()
 		row.clip:SetPoint("BOTTOMLEFT", page.head, "BOTTOMLEFT", CONFIG.HEAD_IN - row.pad, up - row.below)
 		row:Lay(tabs, room, tabs[1] and tabs[1]:GetHeight() or 24)
+		CONFIG.FitFlavour(page, spec)   -- (2.1.116: the header's line over the tabs as they stand now)
 	end
 
 	-- The shell laid as the look on show has it (the build, every show, every look switch): the side column's fixed

@@ -43,7 +43,7 @@ from features import feature_files  # noqa: E402  (0.19.9: the feature addons' f
 # KitShade at 0). Lower one when the script says so; never
 # raise one to make a copy pass.
 CEILINGS = {
-    "replace-fn": 50,
+    "replace-fn": 49,
     "follow-fn": 15,
     "later-pending": 0,
     "portrait-759": 5,
@@ -53,10 +53,13 @@ CEILINGS = {
     "secret-helper": 0,
     "plain-helper": 0,
     "self-hook": 0,
-    "dump-slash": 57,
+    # (2026-12-06: /fontdump, Modules/Fonts.lua -- which face every text on the screen wears and which Fonts role it
+    # follows; a census of texts, not a frame's art, so no mode of Kit:DumpWindow)
+    "dump-slash": 58,
     "start-moving": 0,
     "animation-group": 3,
-    "new-ticker": 9,   # (2026-11-06: Zygor's reader: no hook on its methods can be used, they yield. Opt-in, with Zygor only)
+    "new-ticker": 10,  # (2026-11-06: Zygor's reader: no hook on its methods can be used, they yield. Opt-in, with Zygor only)
+    # (2026-12-04: the book's PvP page, the game's own one-second season countdown, run only while the page shows)
     # (2026-11-15: #23's post-hook on C_Container.SplitContainerItem, raised to 1 for it, is gone again -- the bag
     # window's + slot tells a held bag item by its locked slot, M.Plus.FromView -- so back to none)
     "hook-bag-call": 0,
@@ -334,7 +337,18 @@ CHECKS = {
                                 # in the game's own secure click (the Game Menu's close under MelloUI's pill, the
                                 # game's map's close under MelloUI's map's X) -- one helper, G.ClickThrough, made
                                 # lazily out of a fight, laid by Reminders.OverlayPlace, one click phase (AnyDown)
-                                "Core/Gamepad.lua"]},
+                                "Core/Gamepad.lua",
+                                # (2.1.116) the book's slots' use, its close and its bookmarks' doors to the game's
+                                # windows: made lazily out of a fight on a secure holder of the book's on UIParent,
+                                # laid by Reminders.OverlayPlace; the doors hidden in a fight by a secure state driver,
+                                # the slots and the close kept up, the book then closed by its secure toggle only
+                                # (MelloUI_Book/BookFight.lua's Book.Secure)
+                                "MelloUI_Book/BookFight.lua",
+                                # (2.1.116, the book's pad: More's Use of a worn piece) MelloUI:Confirm's one secure
+                                # choice button, MelloUIConfirmSecure: made at the first such question out of a fight
+                                # on UIParent, laid over its choice's row, any click up, hidden as a fight starts and
+                                # with the question (Modules/KitWindow.lua's ConfirmSecure)
+                                "Modules/KitWindow.lua"]},
                       "a secure button: made lazily out of combat, laid by rect on UIParent, one click phase "
                       "(Core/Reminders.lua's Attach / OverlayPlace, Core/EditLayoutBridge.lua)"),
     # (0.17.0) a column of lines made by hand: a new line put first in a list

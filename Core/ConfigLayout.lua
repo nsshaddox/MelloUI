@@ -148,6 +148,7 @@ do
 			["Combat Text"] = "CombatText.!enabled", Gains = "Gains.!enabled",
 			["Error Messages"] = "UIModifications.qol_ErrorFilter", Reminders = "Reminders.!enabled",
 			Widgets = "Widgets.!enabled", Mail = "MailRecipients.!enabled", ["Role Picker"] = "RolePicker.!enabled",
+			["Dungeon Call"] = "DungeonCall.!enabled",   -- (2.1.116)
 			["FPS / Latency"] = "UIModifications.qol_Stats", Tooltip = "UIModifications.qol_Tooltip" },
 	}
 	-- the bar's one line where the setting's own first sentence is too long for it (the whole text stays the
@@ -211,7 +212,7 @@ L.pages = {
 		tabs = { "General", "Frames", "Nameplates", "Bars & Windows", "Travel" },
 		cards = { Frames = { "Heal Effects", "Cooldown Effects", "MelloUI Players", "Personal Display" },
 			["Bars & Windows"] = { "Action Bars", "XP Bar", "Bag Window", "Quest Tracker", "Quest Moments", "Role Picker",
-				"Services Bar" } } },
+				"Dungeon Call", "Book", "Services Bar" } } },
 	-- (one look C8, the user 2026-10-15: one designer per family) the player, target, focus, pet, your buffs, the
 	-- party and raid frames (MelloUI's own) and the Personal Display: pick a frame, then a part of it; its own
 	-- options under the part's (docs/plans/onelook-designer/c7-lite.md, ugf-audit.md)
@@ -440,7 +441,8 @@ L.pages = {
 					line = "MelloUI's own notices: on screen, in chat, and their sound." },
 				{ key = "combattext", label = "Combat Text", tab = "Combat Text" },
 				{ key = "gains", label = "Gains", tab = "Gains" },
-				{ key = "errors", label = "Error Messages", tab = "Error Messages" } } },
+				{ key = "errors", label = "Error Messages", tab = "Error Messages" },
+				{ key = "dungeoncall", label = "Dungeon Call", tab = "Dungeon Call" } } },   -- (2.1.116, MelloUI_DungeonCall)
 			{ key = "reminders", label = "Reminders and widgets", parts = {
 				{ key = "reminders", label = "Reminders", tab = "Reminders" },
 				{ key = "widgets", label = "Widgets", tab = "Widgets" },
@@ -510,6 +512,7 @@ L.words = {
 	backdrops = { "ActionBars", "actionbars:element" },
 	minimappanel = { "Minimap", "minimap:element" },
 	minimapkit = { "Oldschool", "Painted Skins" },   -- (onelook D7: the painted minimap; one look stage G: Oldschool's)
+	chatbubblepanel = { "Oldschool", "Painted Skins" },   -- (2.1.116: the book's chat bubbles)
 	services = { "Minimap", "services:element" },
 	stats = { "QualityOfLife", "FPS / Latency" },
 	fps = { "QualityOfLife", "FPS / Latency" },
@@ -764,6 +767,10 @@ function L.Define(R, Link)
 	R("Oldschool", "Parchment", "Look", "UIModifications.parchment_character")
 	R("Oldschool", "Parchment", "Look", "UIModifications.parchment_tooltip", { gate = "UIModifications.TooltipPanel" })
 	R("Oldschool", "Parchment", "Look", "UIModifications.parchment_dialog")
+	-- (2.1.116) the minimap's Chart frame, with its parchment margin or without
+	R("Oldschool", "Parchment", "Look", "UIModifications.parchment_minimap", { gate = "UIModifications.MinimapKit" })
+	-- (2.1.116) the book's chat bubbles: paper or stone
+	R("Oldschool", "Parchment", "Look", "UIModifications.parchment_bubble", { gate = "UIModifications.ChatBubblePanel" })
 
 	-- Windows (the picker: the registry's windows). A kit panel's row here is
 	-- live on the CURRENT pick's Painted Skin, not on the panel owning the
@@ -773,6 +780,9 @@ function L.Define(R, Link)
 	-- (0.19.0) the bag window by kind, MelloUI's own (either look; works with UI Modifications off)
 	-- (2.1.49; pmyszczynski, GitHub issue #8: the switch read as a sorting option; it is the whole window)
 	R("Windows", "Windows", "General", { BackpackPanel = "BagWindow.!enabled" }, { name = "MelloUI Bag Window", free = true })
+	-- (2.1.116, MelloUI_Book; the user, 2026-12-04: on by default, a switch gives the game's window back) the book on
+	-- the Character pick: its module's switch
+	R("Windows", "Windows", "General", { CharacterPanel = "Book.!enabled" }, { name = "MelloUI Character Book", free = true })
 	-- (its kinds, the user's picks of 2026-10-04 -- since 0.20.4 one list, Kinds, their order, lines and groups; since
 	-- 0.21.1 own kinds and each kind's settings in it, Split Trade Goods Trade Goods' own Split By Type there; its
 	-- layout's below, after Bag Slots On Bag Window)
@@ -881,13 +891,9 @@ function L.Define(R, Link)
 	-- (the configurator walk, 2026-11-04: two rows named "Elite and Rare Marks", one "UI Shade" beside "UI Shade: Action
 	-- Bars": each says whose it is)
 	R("Oldschool", "Frame Art", "Look", "UnitFramePanel.marks", { name = "Elite and Rare Marks: Unit Frames" })
-	-- (0.19.8, the border library's stage 3: a backdrop round the frame, the kit's one backdrop system)
-	R("Oldschool", "Frame Art", "Look", "UnitFramePanel.backdrop")
 	-- (one look C13e, the user's yes to the audit's correction: UI Shade's Unit Frames area is the painted unit
 	-- frames' -- KitShade.lua's OLDSCHOOL block, UnitFramePanel's SHADE_AREA -- so its switch is Oldschool's)
 	R("Oldschool", "Frame Art", "Look", "UIModifications.shade_unitframes", { free = true, name = "UI Shade: Unit Frames" })
-	R("Oldschool", "Frame Art", "Look", "UnitFramePanel.backdropBackground",
-		{ when = { key = "UnitFramePanel.backdrop", notValue = "none", line = "Only with a Frame Backdrop" } })
 	-- (0.21.3, the animations: the level badge turning over, the XP bar's light, the notice;
 	-- one-look D5: the Unit Frames module's, Unit Frame Tweaks')
 	-- (one look C11, Q2: each text part its own face -- MelloUI.FontFaces, "Shared" today's)
@@ -1089,6 +1095,8 @@ function L.Define(R, Link)
 	R("Nameplates", "objects:element", "General", "Sparkles.questObjects")
 	-- (one look stage G: the painted Nameplate Kit's own rows, Oldschool's)
 	R("Oldschool", "Painted Skins", "Look", "UIModifications.NameplatePanel", { name = "Nameplates" })
+	-- (2.1.116) MelloUI's own chat bubbles in the book's look, over the game's (Oldschool's ChatBubblePanel)
+	R("Oldschool", "Painted Skins", "Look", "UIModifications.ChatBubblePanel", { name = "Chat Bubbles" })
 	R("Oldschool", "Frame Art", "Look", "NameplatePanel.marks", { name = "Elite and Rare Marks: Nameplates" })
 	-- (stage G, Q12: Name Shade's Whole plate, the kit's own switch; it needs the UI Shade)
 	R("Oldschool", "Frame Art", "Look", "NameplatePanel.plateShade", { when = { key = "UIModifications.uiShade", value = true,
@@ -1158,6 +1166,8 @@ function L.Define(R, Link)
 	Link("ActionBars", "xprep:element", "Look", "BarTextures.statusbarsTexture", "Bar Texture")
 	-- (0.22.1, the animations: the stretch of the XP bar just gained lit)
 	R("ActionBars", "xprep:xp", "Look", "Tweaks.xpGain", { gate = AB_AREA })
+	-- (2.1.116, the user 2026-12-05: the XP of quests ready to turn in, yellow on the XP bar)
+	R("ActionBars", "xprep:xp", "Look", "Tweaks.questXP", { gate = AB_AREA })
 	-- (an-06, the user, 2026-10-30: "study it and i would want us to implement something similar", then the picks)
 	R("ActionBars", "xprep:xp", "Look", "Tweaks.levelCard")
 	R("ActionBars", "xprep:xp", "Look", "ActionBars.backdropXP", { name = "Backdrop" })
@@ -1201,10 +1211,24 @@ function L.Define(R, Link)
 	R("Minimap", "minimap:element", "Layout", "MinimapPanel.height", { when = SQUARE })
 	-- (the frame round the square map: only the minimap wears it -- a link on Oldschool > Borders)
 	R("Minimap", "minimap:border", "Look", "MinimapPanel.squareBorder", { picture = true, when = SQUARE })
+	-- (2.1.116: the Chart frame's parchment, its one place on Oldschool > Parchment)
+	Link("Minimap", "minimap:border", "Look", "UIModifications.parchment_minimap", "Parchment",
+		{ when = { key = "MinimapPanel.squareBorder", value = "chart", line = "Only with the Chart frame" } })
 	R("Minimap", "services:element", "General", "Services.!enabled", { name = "Services Bar" })
 	R("Minimap", "services:element", "General", "Services.showBar")
 	R("Minimap", "services:element", "Layout", "Services.buttonLayout")
-	R("Minimap", "services:element", "Layout", "Services.barOffset")
+	-- (2.1.116: the distance only moves a bar standing on its own -- MinimapPanel's WantsServices takes it into the
+	-- square frame or onto the Chart frame's rail otherwise: Merge With Services off, the painted round ring, or a frame
+	-- that doesn't take it, the heavy red / iron ones or None)
+	local PAINTED = { all = { { key = "UIModifications.MinimapKit", notValue = false },
+		{ key = "UIModifications.reskin", notValue = false } } }
+	R("Minimap", "services:element", "Layout", "Services.barOffset", { when = { any = {
+		{ key = "MinimapPanel.servicesMerge", value = false },
+		{ all = { PAINTED, { key = "MinimapPanel.shape", notValue = "square" } } },
+		{ key = "MinimapPanel.squareBorder", value = "none" },
+		{ all = { PAINTED, { any = { { key = "MinimapPanel.squareBorder", value = "red" },
+			{ key = "MinimapPanel.squareBorder", value = "iron" } } } } } },
+		line = "Only while the Services bar stands on its own, not joined to the minimap's frame" } })
 	R("Minimap", "services:element", "Layout", "MinimapPanel.servicesMerge", { when = SQUARE })
 	R("Minimap", "services:button", "General", "Services.showButton")
 	R("Minimap", "services:button", "Look", "Services.roundIcons")
@@ -1724,6 +1748,12 @@ function L.Define(R, Link)
 	R("QualityOfLife", "Gains", "Look", "Gains.qualityNames")
 	R("QualityOfLife", "Gains", "Behaviour", "Gains.hold")
 
+	-- (2.1.116, MelloUI_DungeonCall; the user, 2026-12-03: on by default, "a easy way to opt in and out of this
+	-- feature": its switch here and its button on the Services bar) Dungeon Call (header: its module's switch)
+	R("QualityOfLife", "Dungeon Call", "General", "DungeonCall.!enabled", { name = "Dungeon Call" })
+	R("QualityOfLife", "Dungeon Call", "General", "DungeonCall.#Show A Call")
+	R("QualityOfLife", "Dungeon Call", "Sound", "DungeonCall.sound")
+
 	-- (2.1.20, the Animations page) every animation MelloUI plays: Reduce Motion first (it stops them all), then a tab
 	-- for each place they play, a card per part. Each row's Play is its module's (an option's `play`, CONFIG.Play)
 	R("Animations", "General", "General", "UIModifications.reduceMotion", { free = true })
@@ -1782,6 +1812,8 @@ function L.Define(R, Link)
 	R("Animations", "Bars & Windows", "Look", "QuestMoments.quest", { card = "Quest Moments" })
 	-- (2.1.55; the user, 2026-11-16: the role picker above the character, "A, but make it animated", the pick "B, 4, B")
 	R("Animations", "Bars & Windows", "Look", "RolePicker.motion", { card = "Role Picker" })
+	R("Animations", "Bars & Windows", "Look", "DungeonCall.motion", { card = "Dungeon Call" })   -- (2.1.116: the call's arrival)
+	R("Animations", "Bars & Windows", "Look", "Book.pageTurn", { card = "Book" })   -- (2.1.116: the book's page turn)
 	R("Animations", "Bars & Windows", "Look", "Services.trayDrawer", { card = "Services Bar" })   -- (0.22.1: the trays slide out)
 	R("Animations", "Travel", "General", "Route.drawIn")
 	R("Animations", "Travel", "General", "Route.markerWisp")

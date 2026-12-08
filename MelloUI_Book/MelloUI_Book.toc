@@ -1,0 +1,38 @@
+## Interface: 16001
+## Title: |cff9b8cffMello|rUI Book
+## Notes: MelloUI's book: its own Character window in place of the game's, opened by the game's Character key and button. Switch it on or off in MelloUI (/mello); untick it here to not load it at all.
+## Author: Mello
+## Version: 2.1.116
+## Dependencies: MelloUI
+## OptionalDeps: MelloUI_Oldschool
+## X-MelloUI-Feature: Book
+## IconTexture: Interface\AddOns\MelloUI\Media\Textures\LogoIcon.tga
+
+Book.lua
+BookFight.lua
+BookTurn.lua
+BookStats.lua
+BookCharacter.lua
+BookLists.lua
+BookFlyout.lua
+BookTree.lua
+BookReputation.lua
+BookSkills.lua
+BookPvP.lua
+BookCurrency.lua
+BookStatistics.lua
+BookSpells.lua
+BookTalents.lua
+BookLegacy.lua
+BookProfessions.lua
+BookQuestLog.lua
+BookQuestList.lua
+BookDungeonInfo.lua
+BookGuild.lua
+BookGroupFinder.lua
+BookCollections.lua
+BookPad.lua
+Media\BackpackBook.lua
+BookBag.lua
+Media\MapBook.lua
+BookMap.lua

@@ -14,7 +14,7 @@ globals = {
 	"SlashCmdList", "SLASH_MELLOUI1", "SLASH_MELLOUI2", "SLASH_MELLOPERF1", "SLASH_MELLOBUG1", "SLASH_MELLOAURA1", "SLASH_MELLOHEAL1", "SLASH_MELLOFX1", "SLASH_MELLOQUESTMAP1", "SLASH_MELLOROUTE1", "SLASH_MELLOWAY1",
 	"SLASH_MELLOSERVICES1", "SLASH_MELLOTRDUMP1", "SLASH_MELLOSBDUMP1", "SLASH_MELLOPROFDUMP1", "SLASH_MELLOLEGDUMP1", "SLASH_MELLOGFDUMP1", "SLASH_MELLOVOICEOVER1", "SLASH_MELLOVOICEOVER2", "SLASH_MELLOICONDUMP1",
 	"SLASH_MELLOABDUMP1", "SLASH_MELLOINKWHY1", "SLASH_MELLODIALOGDUMP1", "SLASH_MELLOUISCALEDUMP1", "SLASH_MELLOCHATINK1", "SLASH_MELLOCHATSCROLL1", "SLASH_MELLOBAGDUMP1", "SLASH_MELLOMMDUMP1", "SLASH_MELLOUFDUMP1", "SLASH_MELLOUFTEST1", "SLASH_MELLORFDUMP1", "SLASH_MELLOCBDUMP1",
-	"SLASH_MELLOSOCDUMP1", "SLASH_MELLOTTDUMP1", "SLASH_MELLONPDUMP1", "SLASH_MELLOADDONLISTDUMP1",
+	"SLASH_MELLOSOCDUMP1", "SLASH_MELLOTTDUMP1", "SLASH_MELLOFONTDUMP1", "SLASH_MELLONPDUMP1", "SLASH_MELLOADDONLISTDUMP1",
 	"SLASH_MELLODMDUMP1", "SLASH_MELLOCHDUMP1", "SLASH_MELLOKITDEMO1", "SLASH_MELLOKITWHAT1", "SLASH_MELLOPMDUMP1", "SLASH_MELLOSFX1", "SLASH_MELLOSFXDUMP1", "SLASH_MELLOCPDUMP1", "SLASH_MELLOLOG1", "SLASH_MELLOQLDUMP1", "SLASH_MELLOGDUMP1", "SLASH_MELLOCOLDUMP1", "SLASH_MELLOBTDUMP1",
 	"SLASH_MELLOMACRODUMP1", "SLASH_MELLOEDITMODEDUMP1",
 	"SLASH_MELLOOPTIONSDUMP1",
@@ -22,7 +22,7 @@ globals = {
 	"SLASH_MELLOTRAINERDUMP1",
 	"SLASH_MELLOQUESTDIALOGDUMP1",
 	"SLASH_MELLOMERCHANTDUMP1",
-	"SLASH_MELLOMAP1", "SLASH_MELLOMAP2", "BINDING_HEADER_MELLOUI", "BINDING_NAME_MELLOUI_MAP_TOGGLE", "BINDING_NAME_MELLOUI_MAP_QUESTLOG",
+	"SLASH_MELLOMAP1", "SLASH_MELLOMAP2", "BINDING_HEADER_MELLOUI", "BINDING_NAME_MELLOUI_MAP_TOGGLE", "BINDING_NAME_MELLOUI_MAP_QUESTLOG", "BINDING_NAME_MELLOUI_BOOK_CHARACTER",
 	"SLASH_MELLOTRACKERPAD1", "SLASH_MELLONEXTQUEST1", "BINDING_NAME_MELLOUI_TRACKER_PAD", "BINDING_NAME_MELLOUI_TRACKER_NEXT",
 	"SLASH_MELLODUNGEONINFO1", "SLASH_MELLODUNGEONINFO2", "BINDING_NAME_MELLOUI_DUNGEONINFO_TOGGLE", "MelloUIDungeonInfoSaved", "MelloUIDungeonInfoChar",
 	"SLASH_MELLOMAILDUMP1",
@@ -43,6 +43,8 @@ globals = {
 
 -- WoW API, Blizzard frames and the addon's own data files and named frames.
 read_globals = {
+	-- (2.1.116) MelloUI_Book: the Character page's reads (the game's own Character window's)
+	"AutoEquipCursorItem", "C_EquipmentSet", "C_PaperDollInfo", "C_SpecializationInfo", "CooldownFrame_Set", "CursorHasItem", "GameTooltip_Hide", "GetArmorPenetration", "GetAverageItemLevel", "GetBlockChance", "GetCombatRatingBonus", "GetCritChance", "GetCurrentTitle", "GetDodgeChance", "GetExpertise", "GetHitModifier", "GetInventoryItemBroken", "GetInventoryItemCooldown", "GetInventoryItemCount", "GetInventoryItemDurability", "GetInventoryItemEquippedUnusable", "GetInventoryItemQuality", "GetInventorySlotInfo", "GetMeleeHaste", "GetNumTitles", "GetParryChance", "GetRangedCritChance", "GetRangedHaste", "GetRangedHitModifier", "GetShieldBlock", "GetSpellBonusDamage", "GetSpellBonusHealing", "GetSpellCritChance", "GetSpellHitModifier", "GetSpellPenetration", "GetTitleName", "GetUnitSpeed", "HandleModifiedItemClick", "IsDualWielding", "IsInventoryItemLocked", "IsRangedWeapon", "IsSwimming", "IsTitleKnown", "PLAYER_LEVEL", "PLAYER_LEVEL_NO_SPEC", "PLAYER_TITLE_NONE", "PickupInventoryItem", "SetCurrentTitle", "SocketInventoryItem", "UnitArmor", "UnitAttackPower", "UnitAttackSpeed", "UnitDamage", "UnitDefenseSkill", "UnitPVPName", "UnitRangedAttackPower", "UnitRangedDamage", "UnitResistance", "UnitSpellHaste", "UnitStat",
 	"HelpTip", "StaticPopup_Show", "GetActionTexture", "OpenAllBags", "CloseAllBags", "CVarCallbackRegistry",
 	"BagItemAutoSortButton", "BagItemSearchBox", "MainMenuBarBackpackButton", "BagBarExpandToggle", "MainMenuBarBagManager",
 	"ADDONS", "EXIT_GAME", "GAMEMENU_ADDONS", "GAMEMENU_EDIT_MODE", "GAMEMENU_HELP", "GAMEMENU_OPTIONS", "GAMEMENU_SUPPORT", "HELP_LABEL", "HUD_EDIT_MODE_MENU", "LOGOUT", "MACROS", "OPTIONS", "QUIT", "RETURN_TO_GAME",
@@ -118,6 +120,8 @@ read_globals = {
 	"CHAT_FRAMES", "CHAT_FRAME_TAB_NORMAL_MOUSEOVER_ALPHA", "CHAT_FRAME_TAB_SELECTED_MOUSEOVER_ALPHA",
 	"FCFDock_GetSelectedWindow", "FCF_OpenTemporaryWindow", "FCFTab_UpdateColors", "UnitEffectiveLevel", "UnitQuestTrivialLevelRange", "GENERAL_CHAT_DOCK", "ChatTypeInfo",
 	"Ambiguate", "C_BattleNet", "C_ChatInfo", "SetItemRef", "YOU",
+	-- the game's chat bubbles, dressed by MelloUI_Oldschool's ChatBubblePanel (2.1.116)
+	"C_ChatBubbles",
 	-- a community channel line's author (the chat's class gems on parchment, 0.14.0)
 	"C_Club",
 	"C_ClassColor", "C_FriendList", "GetGuildRosterInfo", "GetNumGuildMembers", "GetPlayerInfoByGUID",
