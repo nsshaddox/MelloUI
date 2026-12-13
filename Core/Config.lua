@@ -177,42 +177,21 @@ local DEFAULT_ICON = ICON .. "INV_Misc_QuestionMark"
 -- new version in, the oldest out. Tools/lint/check_whats_new.py checks it (the
 -- suite and release.py).
 local CHANGELOG = {
-	{ version = "2.1.116", lines = {
-		"New: Dungeon Call. Your Group Finder listing calls the other MelloUI players who fit the dungeon; they pick a role and join.",
-		"Dungeon Call: the caller gets one list of everyone who joined, with an Invite button each; a new Services button under the minimap switches it off and on.",
-		"New (Oldschool): the Character window is a book, with each piece's durability on its slot and your item level.",
-		"Character book: with Equipment Sets open, an arrow on each gear slot (or Alt over it) swaps in a piece from your bags; right-click a trinket to use it, in a fight too.",
-		"Character book: Reputation and Currency are pages of their own now, opened by their ribbons or the game's keys; Show on Backpack puts a currency on your bag window's foot.",
-		"Character book: Skills, PvP and Statistics are pages too: a weapon skill's hit and crit, your rank on the game's dial, money in gold. Each page's picked name is carved in.",
-		"New (Oldschool): the Spellbook, Talents, Professions, Quest Log, Legacy, Guild, Group Finder and Collections are books too, with mounts, pets and looks on a stage and pages that really turn.",
-		"New (Oldschool): tooltips match the books: paper with the Parchment background, stone without, in the books' font and ink with room between the lines.",
-		"New (Oldschool): your bags, the map and Dungeon Call match the books, the minimap is square in a chart frame with the Services buttons under it, and chat bubbles name the speaker on top.",
-		"New (Oldschool): MelloUI's buttons, sliders, dropdowns, tick boxes and fields match the books; large text fits its window.",
-		"Controller: in the Gamepad UI both books open over the game's windows. A swaps gear or casts a spell, X puts a spell on your bars, Y opens More; LB and RB turn pages.",
-		"Fixed: the Default skin's role pictures were cut off-centre, switching a pet ability's autocast on your bars was blocked, and right-click selling at a vendor could be blocked for a session.",
+	{ version = "2.1.122", lines = {
+		"Fixed: Loot Sparkles kept the game's Self Highlight (the circle and outline around you) from showing.",
 	} },
-	{ version = "2.1.115", lines = {
-		"Controller, map: D-pad Right from the map lands on the buttons beside the quest log first, not straight in the quest list.",
-		"Controller, map: pressing the left stick on a quest icon routes to that quest, the same as A.",
-		"Fixed (controller, map): the crosshair could start in the bottom-right corner instead of the middle of the map.",
-		"Fixed (controller, map): with Questie, the icons of available and completed quests could not be selected with the crosshair.",
+	{ version = "2.1.121", lines = {
+		"Fixed (Oldschool): with Parchment off, the frame around Questie's tracker was too wide, with a see-through strip on the left.",
 	} },
-	{ version = "2.1.114", lines = {
-		"Action Bars: a pet ability on your own bars shows the autocast sparkle, and a right-click switches its autocast, as on the pet bar.",
-		"Personal Display: new switch Follow Your Jump. Off, the bars and the Shield Column stay still when you jump.",
-		"Reminders: the buffs, trackings and enchants you pick are each character's own now. A new character starts with empty lists.",
-		"Reminders: Which Enchants' lists show an enchant's tooltip when you point at it.",
-		"Reminders: Enchant Marks. On the character window a cog on each gear slot picks its enchant; then a tick or a cross shows whether it is on.",
-		"Fixed: pressing a pet key in combat could end in a blocked action from the pet bar.",
-		"Fixed: a quest clicked in the Quest Tracker could open the game's own map next to MelloUI's map.",
-		"Fixed (controller): after closing the map, a stick could do nothing until it was let go once.",
+	{ version = "2.1.120", lines = {
+		"Fixed: the bank's Deposit and Take Out buttons were missing if you use the game's own bags. They show up for everyone now.",
 	} },
-	{ version = "2.1.113", lines = {
-		"Fixed (controller): with Bank By Kind on, opening the bank in the controller UI could end in blocked actions afterwards.",
+	{ version = "2.1.119", lines = {
+		"Fixed: with the Legacy talent Reagent Economy, rogues can make poisons in the Character Book again, with Create Several there too.",
+		"Fixed: Create Several now shows in the game's own professions window for those poisons.",
 	} },
-	{ version = "2.1.112", lines = {
-		"Fixed: the target's and the focus's portrait was missing since 2.1.109, in Modern and Oldschool.",
-		"Unit Frames: the mirrored target and focus frames of 2.1.109 are off for now. Both are back on their 2.1.108 layout.",
+	{ version = "2.1.118", lines = {
+		"Fixed: a rogue's Poisons was still missing from the Book's Professions. It has its own green ribbon at the bottom now.",
 	} },
 }
 
@@ -224,12 +203,7 @@ local CHANGELOG = {
 -- setup does not have (a feature addon not loaded) leaves the line plain. Kept in step with CHANGELOG above, line by
 -- line (Tools/lint/check_whats_new.py: no version and no line here that is not there)
 local NEWS_GO = {
-	["2.1.116"] = { "DungeonCall.!enabled", false, false, "Book.!enabled" },
-	["2.1.115"] = { false, false, false, false },
-	["2.1.114"] = { false, "PersonalDisplay.followJump", "Widgets.buffNames", "Widgets.enchantPicks", "Widgets.enchantMarks",
-		false, false, false },
-	["2.1.113"] = { false },
-	["2.1.112"] = { false, false },
+	["2.1.120"] = { "BagWindow.bulkMove" },
 }
 local LINKS = {
 	{ "GitHub", "https://github.com/MelloCro/MelloUI" },
@@ -1919,6 +1893,7 @@ do
 			end
 			r.sharedWith = extra.sharedWith
 			r.free = (extra.free or (first.opt and first.opt.free)) and true or nil
+			r.always = extra.always   -- (2.1.120: its own module's switch never puts it to sleep: Gate)
 			-- (one-look D6) the module whose switches the row sleeps with while
 			-- its key's own module is off (any-of: Gate)
 			if extra.owner then
@@ -2831,7 +2806,7 @@ local function Gate(page, r)
 		return false, TEXT.uim, SwitchLine(TEXT.uim, PageTitle("Look")), "!page:Look"
 	end
 	-- 3: the module's own switch (a feature with one)
-	local own = not driven and b.kind ~= "module" and gm or nil
+	local own = not driven and b.kind ~= "module" and not r.always and gm or nil
 	if own and not MelloUI:IsModuleEnabled(own.name) then
 		local sw = Lay.Get().switchOf[own.name]
 		if sw and sw.id then
